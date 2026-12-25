@@ -4,6 +4,8 @@ import sqlite3
 from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+MAX_QUANTITY = 2 ** 63 - 1  # the largest integer SQLite stores
+
 
 def create_server(database, port=0):
     """Return a server bound to the local machine; port 0 lets the system choose."""
@@ -36,7 +38,7 @@ def create_server(database, port=0):
                 sku, quantity = item["sku"], item["quantity"]
             except (ValueError, KeyError, TypeError):
                 return self.reply(422, {"error": "sku and quantity are required"})
-            if not isinstance(sku, str) or not sku or type(quantity) is not int or quantity < 0:
+            if not isinstance(sku, str) or not sku or type(quantity) is not int or not 0 <= quantity <= MAX_QUANTITY:
                 return self.reply(422, {"error": "invalid sku or quantity"})
             try:
                 with closing(sqlite3.connect(database)) as connection, connection:
