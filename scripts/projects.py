@@ -2,8 +2,7 @@
 import re
 
 from scripts.assessments import LOCALES, answer_files, from_disk
-
-FENCE = re.compile(r"^```(\w*)\n(.*?)^```$", re.MULTILINE | re.DOTALL)
+from scripts.pages import FENCE, format_errors
 
 SECTIONS = {
     "en": ("Context", "Requirements", "Start", "What the checker sees", "Rubric", "Extensions"),
@@ -30,6 +29,7 @@ def project_errors(slug, read=from_disk):
         for path, sections in ((statement, SECTIONS[locale]), (solution, SOLUTION[locale])):
             if headings(read(path)) != sections:
                 errors.append("%s: expected the sections %s" % (path, ", ".join(sections)))
+            errors += format_errors(path, read)
             codes.setdefault(path.replace(suffix + ".md", ".md"), []).append(FENCE.findall(read(path)))
         for command in ("start", "check"):
             if "python practice/exercise.py %s %s ../%s\n" % (command, name, slug) not in read(statement):

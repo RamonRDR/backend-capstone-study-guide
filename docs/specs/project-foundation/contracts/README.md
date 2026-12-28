@@ -47,4 +47,4 @@ The files of [`assessments`](../../../../assessments/quizzes.json) are the sourc
 
 ## Learning Hub
 
-The consumer, the lock and the negative cases arrive in Sprint 7.
+A site uses one approved commit, with a lock that it keeps itself. The [contract](../../../../integration/contract.json) lists the data files and the frozen paths, the [handoff page](../../../learning-hub/handoff.md) has the rules, and the [reference consumer](../../../../scripts/consumer.py) applies them. CI checks that it refuses each invalid case.

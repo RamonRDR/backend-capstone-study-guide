@@ -47,4 +47,4 @@ Los archivos de [`assessments`](../../../../assessments/quizzes.json) son la fue
 
 ## Learning Hub
 
-El consumidor, el lock y los casos negativos llegan en el Sprint 7.
+Un sitio usa un único commit aprobado, con un lock que guarda él mismo. El [contrato](../../../../integration/contract.json) lista los archivos de datos y las rutas congeladas, la [página de entrega](../../../learning-hub/handoff.es.md) tiene las reglas, y el [consumidor de referencia](../../../../scripts/consumer.py) las aplica. La CI comprueba que rechaza cada caso inválido.
