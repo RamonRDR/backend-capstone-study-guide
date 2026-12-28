@@ -4,7 +4,7 @@
 
 ## Objetivo
 
-Comparar dos diseños por los requisitos que cumplen y por el coste de cambiar después
+Comparar dos diseños por los requisitos que cumplen y por el costo de cambiar después
 
 ## Prerrequisitos
 

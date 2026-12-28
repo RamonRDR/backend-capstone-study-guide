@@ -664,7 +664,7 @@
               "Comparar dois desenhos pelos requisitos que atendem e pelo custo de mudar depois"
             ],
             "es": [
-              "Comparar dos diseños por los requisitos que cumplen y por el coste de cambiar después"
+              "Comparar dos diseños por los requisitos que cumplen y por el costo de cambiar después"
             ]
           },
           "prerequisites": [
@@ -1677,7 +1677,7 @@
               "Escolher o nível de cada teste pelo risco que ele cobre e pelo custo"
             ],
             "es": [
-              "Elegir el nivel de cada prueba por el riesgo que cubre y por su coste"
+              "Elegir el nivel de cada prueba por el riesgo que cubre y por su costo"
             ]
           },
           "prerequisites": [

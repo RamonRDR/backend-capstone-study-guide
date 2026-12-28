@@ -4,7 +4,7 @@
 
 ## Objetivo
 
-Elegir el nivel de cada prueba por el riesgo que cubre y por su coste
+Elegir el nivel de cada prueba por el riesgo que cubre y por su costo
 
 ## Prerrequisitos
 

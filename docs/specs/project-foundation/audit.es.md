@@ -83,3 +83,20 @@ Verificado localmente el 28/12/2026 en Linux, con Python 3.13 y PostgreSQL 17 en
 No verificado: los proyectos y desafíos en una máquina Windows, paso a paso como un estudiante; allí CI ejecuta solo sus pruebas. Ninguna otra persona hizo un proyecto de principio a fin, y ninguna persona externa revisó las respuestas modelo. Las horas de cada proyecto son estimaciones. Pasar el verificador no demuestra que el trabajo es bueno: cada página dice lo que el verificador no ve.
 
 Dos límites conocidos quedan para la revisión final. El workflow de ejemplo `release.yml` prueba una imagen y publica otra, construida de nuevo desde el mismo commit; un quiz lo dice abiertamente. La suite de 1.0 no mira el segundo almacén después de una reserva, y un proyecto enseña con ese hueco.
+
+## Sprint 7
+
+El Sprint 6 se cerró el 28/12/2026: el PR 7 entró por squash como `70c1dc2`. El pull request tenía los cuatro checks obligatorios en verde.
+
+Verificado localmente el 28/12/2026 en Linux:
+
+- Leídos en portugués: las lecciones y respuestas de M00 a M08 y la referencia. Los ejemplos largos de código se cortaron en esta lectura, porque los verificadores y las ejecuciones de los sprints anteriores los cubren. Leídos en inglés, durante el Sprint 6 y ahora: los proyectos, quizzes, desafíos, preguntas y simulacros de entrevista. Leídos por muestra: lecciones y respuestas de M02 y M05, un quiz, la mayor parte de los desafíos, un simulacro de entrevista, un proyecto y una página de la referencia en español, y lecciones y respuestas de M04 y M07 en inglés.
+- Una comparación de las 142 páginas que existen en tres idiomas encontró el mismo código, los mismos títulos, listas y tablas. Las 4 diferencias que quedan son un nombre de ejemplo traducido, en dos registros de decisiones. Todas se revisaron.
+- Corregido: el workflow de release de los hitos 0.6 y 1.0 publicaba una imagen que ninguna prueba había iniciado. Ahora la construye una vez, la inicia, comprueba la respuesta y el usuario sin root, y solo entonces la publica. Los pasos de construir, iniciar y comprobar se ejecutaron localmente en los dos hitos. El inicio de sesión y la publicación no se ejecutaron en ningún lugar, porque eso necesita una etiqueta real en un repositorio del estudiante.
+- Corregido: las páginas en portugués y español llamaban a los dos almacenes "North" y "South" en algunos módulos y por los nombres traducidos en otros. Ahora usan los nombres traducidos en el texto y los códigos en los ejemplos.
+- Los 102 archivos de otras guías de estudio a los que esta guía enlaza existen en la etiqueta publicada de cada guía.
+- El consumidor de referencia acepta los archivos congelados de esta versión y rechaza cada caso inválido de las pruebas. Lee el contenido y nunca lo ejecuta.
+
+Un límite queda a propósito: la suite de 1.0 no mira el segundo almacén después de una reserva, y un proyecto enseña con ese hueco.
+
+No verificado: los enlaces externos de documentación se leyeron en los sprints anteriores y no se abrieron de nuevo. Ningún sitio usa el contenido todavía, así que nadie lo vio allí. Ninguna persona siguió la guía de principio a fin, y pueden quedar errores en las páginas en español e inglés que no se releyeron.

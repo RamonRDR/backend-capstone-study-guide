@@ -11,8 +11,8 @@ Each sprint is one PR with its own review and squash authorization.
 | 3 | M01, M02 and M03, and Stockhouse 0.2 | Done |
 | 4 | M04, M05 and M06, and Stockhouse 0.3 to 0.5 | Done |
 | 5 | M07, M08 and M10, and Stockhouse 0.6 and 1.0 | Done |
-| 6 | M09 projects and M11 assessments | In progress |
-| 7 | Final curriculum QA and integration contract | Planned |
+| 6 | M09 projects and M11 assessments | Done |
+| 7 | Final curriculum QA and integration contract | In progress |
 | 8 | Visual identity and README | Planned |
 | 9 | Release v1.0.0 | Planned |
 
