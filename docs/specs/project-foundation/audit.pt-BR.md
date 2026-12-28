@@ -83,3 +83,20 @@ Conferido localmente em 28/12/2026 no Linux, com Python 3.13 e PostgreSQL 17 no 
 Não verificado: os projetos e desafios em uma máquina Windows, passo a passo como um aluno; lá o CI executa só os testes deles. Nenhuma outra pessoa fez um projeto do início ao fim, e nenhuma pessoa externa revisou as respostas-modelo. As horas de cada projeto são estimativas. Passar no verificador não prova que o trabalho é bom: cada página diz o que o verificador não vê.
 
 Dois limites conhecidos ficam para a revisão final. O workflow de exemplo `release.yml` testa uma imagem e publica outra, construída de novo a partir do mesmo commit; um quiz diz isso abertamente. A suíte do 1.0 não olha para o segundo depósito depois de uma reserva, e um projeto ensina com essa lacuna.
+
+## Sprint 7
+
+O Sprint 6 foi encerrado em 28/12/2026: o PR 7 entrou por squash como `70c1dc2`. O pull request tinha os quatro checks obrigatórios verdes.
+
+Conferido localmente em 28/12/2026 no Linux:
+
+- Lidos em português: as aulas e respostas do M00 ao M08 e a referência. Exemplos longos de código foram cortados nesta leitura, porque os verificadores e as execuções dos sprints anteriores os cobrem. Lidos em inglês, durante o Sprint 6 e agora: os projetos, quizzes, desafios, perguntas e entrevistas simuladas. Lidos por amostra: aulas e respostas do M02 e do M05, um quiz, a maior parte dos desafios, uma entrevista simulada, um projeto e uma página da referência em espanhol, e aulas e respostas do M04 e do M07 em inglês.
+- Uma comparação das 142 páginas que existem em três idiomas encontrou o mesmo código, os mesmos títulos, listas e tabelas. As 4 diferenças que restam são um nome de exemplo traduzido, em dois registros de decisão. Todas foram revisadas.
+- Corrigido: o workflow de release dos marcos 0.6 e 1.0 publicava uma imagem que nenhum teste havia iniciado. Agora ele constrói uma vez, inicia essa imagem, confere a resposta e o usuário sem root, e só então a publica. As etapas de construir, iniciar e conferir rodaram localmente nos dois marcos. O login e a publicação não rodaram em lugar nenhum, porque isso precisa de uma tag real em um repositório do aluno.
+- Corrigido: as páginas em português e espanhol chamavam os dois depósitos de "North" e "South" em alguns módulos e pelos nomes traduzidos em outros. Agora usam os nomes traduzidos no texto e os códigos nos exemplos.
+- Os 102 arquivos de outros guias de estudo para os quais este guia aponta existem na tag publicada de cada guia.
+- O consumidor de referência aceita os arquivos congelados desta versão e recusa cada caso inválido dos testes. Ele lê o conteúdo e nunca o executa.
+
+Um limite fica de propósito: a suíte do 1.0 não olha para o segundo depósito depois de uma reserva, e um projeto ensina com essa lacuna.
+
+Não verificado: os links externos de documentação foram lidos nos sprints anteriores e não foram abertos de novo. Nenhum site usa o conteúdo ainda, então ninguém o viu lá. Nenhuma pessoa seguiu o guia do início ao fim, e podem restar erros nas páginas em espanhol e inglês que não foram relidas.

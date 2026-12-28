@@ -12,7 +12,7 @@ Mover estoque entre depósitos de modo que os dois lados mudem ou nenhum mude
 
 ## Conceitos
 
-O `docs/api.md` ainda tem uma questão aberta do M02: qual é o motivo das duas movimentações de uma transferência? Uma opção não precisa de nada novo: uma venda em North e uma compra em South. Então pergunte o que o relatório de novembro diria. Dez lâmpadas que só mudaram de prateleira contariam como vendidas, e a Marina decide o que comprar com esse número.
+O `docs/api.md` ainda tem uma questão aberta do M02: qual é o motivo das duas movimentações de uma transferência? Uma opção não precisa de nada novo: uma venda no Norte e uma compra no Sul. Então pergunte o que o relatório de novembro diria. Dez lâmpadas que só mudaram de prateleira contariam como vendidas, e a Marina decide o que comprar com esse número.
 
 Então uma transferência ganha o próprio motivo, `transfer`. A migração 0003 já faz a tabela aceitar esse valor. O cliente não pode enviá-lo para `POST /movements`, porque uma movimentação sozinha seria meia transferência. Só `POST /transfers` grava esse motivo, sempre em pares.
 
@@ -73,9 +73,9 @@ product_id  warehouse_id  balance  history
 (0 rows)
 ```
 
-O cliente lê "recusado", e dez lâmpadas sumiram. Nem `disagreements.sql` acha algo: North tem 15, e o histórico dele explica 15. Cada lado está certo sozinho, e o par está errado. Só uma das cinco transferências recusadas nos testes mostra isso, a que falha no segundo lado. Um teste com 26 unidades falha no primeiro lado e não muda nada nas duas versões.
+O cliente lê "recusado", e dez lâmpadas sumiram. Nem `disagreements.sql` acha algo: o Norte tem 15, e o histórico dele explica 15. Cada lado está certo sozinho, e o par está errado. Só uma das cinco transferências recusadas nos testes mostra isso, a que falha no segundo lado. Um teste com 26 unidades falha no primeiro lado e não muda nada nas duas versões.
 
-Depois do conserto, todos os 84 testes passam, e a mesma requisição deixa North com 25.
+Depois do conserto, todos os 84 testes passam, e a mesma requisição deixa o Norte com 25.
 
 ## Erros comuns
 
@@ -87,7 +87,7 @@ Depois da primeira transferência, `alembic downgrade 0002` termina com um erro,
 
 ## Atividade guiada
 
-1. Volte à versão errada e perca 10 lâmpadas de novo. Escreva uma consulta que ache meias transferências, já que `disagreements.sql` não consegue. Depois conserte o código, recomece os dados, faça uma transferência correta para South e confira que a consulta não devolve nada.
+1. Volte à versão errada e perca 10 lâmpadas de novo. Escreva uma consulta que ache meias transferências, já que `disagreements.sql` não consegue. Depois conserte o código, recomece os dados, faça uma transferência correta para o Sul e confira que a consulta não devolve nada.
 2. Envie uma movimentação com `reason=transfer`. Qual camada recusa, e por que não só a tabela?
 3. Feche a questão aberta em `docs/api.md` e em `docs/domain.md`. Registre a opção que você recusou como uma escolha pequena.
 

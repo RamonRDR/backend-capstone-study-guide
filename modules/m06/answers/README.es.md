@@ -27,7 +27,7 @@ Un buen plan tiene un orden que puedes defender con una pérdida, un nivel con m
 
 1. Cuando todo está apartado, todo se puede vender otra vez. En Python, `0 or balance` da `balance`, así que una cantidad disponible de cero se convierte en la estantería completa. La tabla solo tenía cero disponible con la estantería vacía, donde el resultado es el mismo, y en una compra, que nunca se rechaza.
 
-2. North tiene 25 lámparas, todas apartadas, y alguien quiere una: `(25, 25, -1, 0)`. El bucle se detuvo en un saldo de 1, lo que es correcto y dice poco. Este ejemplo puede ir a `docs/acceptance.md`.
+2. El Norte tiene 25 lámparas, todas apartadas, y alguien quiere una: `(25, 25, -1, 0)`. El bucle se detuvo en un saldo de 1, lo que es correcto y dice poco. Este ejemplo puede ir a `docs/acceptance.md`.
 
 ```text
 FAILED tests/test_rules.py::test_the_refusal_says_how_many_are_available[25-25--1-0]
@@ -168,7 +168,7 @@ Milestone 0.5, database running: 0 problem(s).
 
 La comparación nombra `test_rules.py`, con tu caso de las 25 lámparas todas apartadas, cualquier otra prueba que escribiste y conservaste, y quizá carpetas `__pycache__`.
 
-4. Las unidades apartadas en North bloquearían ventas en South. Marina vería cajas en la estantería de South y un servicio que dice que no hay ninguna disponible. La línea nueva de la lista, después de una coma:
+4. Las unidades apartadas en el Norte bloquearían ventas en el Sur. Marina vería cajas en la estantería del Sur y un servicio que dice que no hay ninguna disponible. La línea nueva de la lista, después de una coma:
 
 ```json
 {"name": "units set aside in North block South", "file": "app/stock.py", "old": "product_id=product, warehouse_id=warehouse, state=rules.OPEN", "new": "product_id=product, state=rules.OPEN"}
@@ -179,7 +179,7 @@ MISSED  units set aside in North block South
 0 of 1 defects caught.
 ```
 
-El juez muestra que se escapa, incluso con la suite terminada: todas las pruebas de reservas usan solo North. Una prueba posible, en `tests/test_stock.py`:
+El juez muestra que se escapa, incluso con la suite terminada: todas las pruebas de reservas usan solo el Norte. Una prueba posible, en `tests/test_stock.py`:
 
 ```python
 def test_units_set_aside_in_north_do_not_block_south(shop):

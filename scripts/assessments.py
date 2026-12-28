@@ -16,7 +16,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from practice.exercise import MILESTONES, PRACTICE, exercises, files_in, read_exercise
+from practice.exercise import MILESTONES, NAME, files_in
 from scripts.validate import ROOT
 
 LOCALES = {"en": "", "pt-BR": ".pt-BR", "es": ".es"}
@@ -66,21 +66,30 @@ WORDS = {
 }
 
 
-def from_disk(path):
-    """Read a file of this repository. The consumer gives another function, which reads a snapshot."""
-    return (ROOT / path).read_text(encoding="utf-8")
+class Disk:
+    """The files of this repository. The consumer gives the files of a snapshot in the same way."""
+
+    def __call__(self, path):
+        return (ROOT / path).read_text(encoding="utf-8")
+
+    def under(self, folder):
+        return files_in(ROOT / folder)
+
+
+from_disk = Disk()
 
 
 def answer_files(name, read=from_disk):
     """Show the answer of an exercise: a difference for a file that already existed, and the text of a new file."""
-    exercise, shown = read_exercise(name), []
-    started = set(files_in(PRACTICE / name / "start"))
+    exercise, shown = json.loads(read("practice/%s/exercise.json" % name)), []
+    started = read.under("practice/%s/start" % name)
     milestone = "stockhouse/%s/" % exercise.get("milestone", "none")
-    for file in files_in(PRACTICE / name / "answer"):
+    kept = set(read.under(milestone[:-1])) - set(exercise.get("remove", []))
+    for file in read.under("practice/%s/answer" % name):
         after = read("practice/%s/answer/%s" % (name, file))
         if file in started:
             before = read("practice/%s/start/%s" % (name, file))
-        elif file not in exercise.get("remove", []) and (ROOT / milestone / file).exists():
+        elif file in kept:
             before = read(milestone + file)
         else:
             short = after.count("\n") <= LONG and "```" not in after
@@ -128,7 +137,7 @@ def quiz_errors(record):
     return errors
 
 
-def record_errors(kind, record, lessons):
+def record_errors(kind, record, lessons, read):
     missing = KEYS[kind] - set(record)
     unknown = set(record) - KEYS[kind] - OPTIONAL.get(kind, set())
     if missing or unknown:
@@ -145,7 +154,8 @@ def record_errors(kind, record, lessons):
         errors.extend(quiz_errors(record))
     if kind == "questions" and len(record["rubric"]) != 4:
         errors.append("a question needs a rubric of four lines")
-    if kind == "challenges" and record["exercise"] not in exercises():
+    if kind == "challenges" and (not NAME.fullmatch(record["exercise"])
+                                  or "exercise.json" not in read.under("practice/" + record["exercise"])):
         errors.append("unknown exercise: " + record["exercise"])
     if kind == "mocks":
         if any(not STAGE <= set(stage) <= STAGE | {"code", "language"} or len(stage["rubric"]) < 4 for stage in parts):
@@ -157,7 +167,7 @@ def record_errors(kind, record, lessons):
     return errors
 
 
-def data_errors(data, entries):
+def data_errors(data, entries, read=from_disk):
     lessons = {name for name, entry in entries.items() if entry["type"] == "lesson" and entry["status"] == "published"}
     errors, seen = [], set()
     for kind, count in COUNTS.items():
@@ -170,7 +180,7 @@ def data_errors(data, entries):
             if name in seen or not re.fullmatch(r"(quiz|challenge|question|mock)-[a-z0-9]+(-[a-z0-9]+)*", name):
                 errors.append(name + ": invalid or repeated id")
             seen.add(name)
-            errors.extend(name + ": " + error for error in record_errors(kind, record, lessons))
+            errors.extend(name + ": " + error for error in record_errors(kind, record, lessons, read))
     return errors
 
 

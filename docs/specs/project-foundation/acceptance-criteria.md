@@ -74,6 +74,18 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-06.04 · The project with documents only is checked for open parts, and its page says that the rest needs a person and the rubric
 - [x] AC-06.05 · The pages of the assessments are equal to their data, and 15 quizzes are proved by running them
 - [x] AC-06.06 · Tests fail when a count, a language, an answer or a link to a lesson is missing
-- [ ] AC-06.07 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-06.08 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-06.09 · Authorized squash and check of main after the merge
+- [x] AC-06.07 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-06.08 · Codex Review and separate audit on the exact HEAD
+- [x] AC-06.09 · Authorized squash and check of main after the merge
+
+## Sprint 7
+
+- [x] AC-07.01 · The Portuguese lessons, answers and reference were read in full, the English projects and assessments were read, and the other pages were read as samples
+- [x] AC-07.02 · The three languages have the same code, headings, lists and tables in every published page, and each remaining difference was reviewed
+- [x] AC-07.03 · The contract, the external lock and the frozen paths are defined, and the handoff page exists in three languages
+- [x] AC-07.04 · The reference consumer refuses floating versions, links, submodules, unsafe paths, changed, missing or extra files, and invalid content
+- [x] AC-07.05 · The consumer executes nothing from the snapshot, and the return to the previous snapshot is tested
+- [x] AC-07.06 · The release workflow of milestones 0.6 and 1.0 starts and checks the exact image that it publishes
+- [ ] AC-07.07 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-07.08 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-07.09 · Authorized squash and check of main after the merge

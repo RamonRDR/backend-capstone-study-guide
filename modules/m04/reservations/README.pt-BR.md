@@ -119,7 +119,7 @@ Tirar as unidades do saldo ao separá-las: a prateleira e o sistema discordam at
 | `delivered` | | |
 
 2. Em `close_reservation`, mova para baixo do `if` a linha que atualiza o estado. Preveja o que responde uma entrega de 20 com 25 na prateleira e depois execute os testes. Desfaça.
-3. North tem 25 lâmpadas, 20 delas separadas. Alguém conta a prateleira e acha só 19. O que o serviço responde a uma correção de -6? Está certo? Diga o que a pessoa precisa fazer e registre a escolha.
+3. O Norte tem 25 lâmpadas, 20 delas separadas. Alguém conta a prateleira e acha só 19. O que o serviço responde a uma correção de -6? Está certo? Diga o que a pessoa precisa fazer e registre a escolha.
 4. O seu `docs/api.md` diz ao cliente que recebe `reservation-closed` para ler a reserva de novo. Quais duas coisas de hoje melhoram esse conselho? Corrija a página.
 
 Compare com a [resposta](../answers/README.pt-BR.md#reservas).

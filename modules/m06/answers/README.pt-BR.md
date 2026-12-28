@@ -27,7 +27,7 @@ Um bom plano tem uma ordem que você consegue defender com um prejuízo, um nív
 
 1. Quando tudo está separado, tudo pode ser vendido de novo. Em Python, `0 or balance` dá `balance`, então uma quantidade disponível de zero vira a prateleira inteira. A tabela só tinha zero disponível com a prateleira vazia, em que o resultado é o mesmo, e em uma compra, que nunca é recusada.
 
-2. North tem 25 lâmpadas, todas separadas, e alguém quer uma: `(25, 25, -1, 0)`. O laço parou em um saldo de 1, o que é correto e diz pouco. Este exemplo pode ir para `docs/acceptance.md`.
+2. O Norte tem 25 lâmpadas, todas separadas, e alguém quer uma: `(25, 25, -1, 0)`. O laço parou em um saldo de 1, o que é correto e diz pouco. Este exemplo pode ir para `docs/acceptance.md`.
 
 ```text
 FAILED tests/test_rules.py::test_the_refusal_says_how_many_are_available[25-25--1-0]
@@ -168,7 +168,7 @@ Milestone 0.5, database running: 0 problem(s).
 
 A comparação cita `test_rules.py`, com o seu caso das 25 lâmpadas todas separadas, qualquer outro teste que você escreveu e manteve, e talvez pastas `__pycache__`.
 
-4. Unidades separadas em North bloqueariam vendas em South. A Marina veria caixas na prateleira de South e um serviço dizendo que nenhuma está disponível. A linha nova da lista, depois de uma vírgula:
+4. Unidades separadas no Norte bloqueariam vendas no Sul. A Marina veria caixas na prateleira do Sul e um serviço dizendo que nenhuma está disponível. A linha nova da lista, depois de uma vírgula:
 
 ```json
 {"name": "units set aside in North block South", "file": "app/stock.py", "old": "product_id=product, warehouse_id=warehouse, state=rules.OPEN", "new": "product_id=product, state=rules.OPEN"}
@@ -179,7 +179,7 @@ MISSED  units set aside in North block South
 0 of 1 defects caught.
 ```
 
-O juiz mostra que ele escapa, mesmo com a suíte pronta: todos os testes de reserva usam só North. Um teste possível, em `tests/test_stock.py`:
+O juiz mostra que ele escapa, mesmo com a suíte pronta: todos os testes de reserva usam só o Norte. Um teste possível, em `tests/test_stock.py`:
 
 ```python
 def test_units_set_aside_in_north_do_not_block_south(shop):

@@ -216,7 +216,7 @@ O conserto compara com números contados à mão: 25 e 0 viram 15 e 10. A quanti
          ],
 ```
 
-O filtro rodava em Python, depois que o banco já tinha cortado a página. As duas movimentações mais novas da lâmpada são do South, então a primeira página do North com limite 2 não tinha nada, e `next` ainda apontava para mais. Nenhuma linha se perdia para um cliente que segue todas as páginas, e por isso parecia certo em uma máquina com poucas linhas. A condição pertence à consulta, antes do `LIMIT`, para que a página e a linha extra sejam contadas entre as linhas certas.
+O filtro rodava em Python, depois que o banco já tinha cortado a página. As duas movimentações mais novas da lâmpada são do Sul, então a primeira página do Norte com limite 2 não tinha nada, e `next` ainda apontava para mais. Nenhuma linha se perdia para um cliente que segue todas as páginas, e por isso parecia certo em uma máquina com poucas linhas. A condição pertence à consulta, antes do `LIMIT`, para que a página e a linha extra sejam contadas entre as linhas certas.
 
 A função `warehouse_id` ainda dá o 404 de graça, enquanto uma comparação com o texto do código transformaria um erro de digitação em uma lista vazia. O tipo `schemas.Code` dá o 422. O verificador não mede nada: em uma tabela grande, um depósito com poucas movimentações faz o PostgreSQL ler muitas linhas dos outros. Meça antes de criar um índice com `warehouse_id`.
 

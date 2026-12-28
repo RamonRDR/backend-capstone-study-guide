@@ -16,7 +16,7 @@ A Marina não pede tabelas. Ela pergunta "onde está tudo?", "por que o Norte te
 
 Uma consulta que executa não é uma consulta certa. Antes de escrever, conte a resposta à mão com as sete movimentações de `app/seed.py`. Assim a consulta tem com o que ser comparada. Inclua o que é fácil perder: um produto que nunca entrou, um saldo que chegou a zero.
 
-Os meses escondem uma armadilha. `timestamptz` guarda um momento, não uma data de calendário de parede. A última noite de novembro na loja pode já ser dezembro em UTC. Então um mês é um início e um fim, e os dois precisam de fuso horário. Escreva o fim como "antes de primeiro de dezembro". Assim nenhum último segundo se perde, e a consulta não depende de quantos dias o mês tem.
+Os meses escondem uma armadilha. `timestamptz` guarda um momento, não uma data do calendário. A última noite de novembro na loja pode já ser dezembro em UTC. Então um mês é um início e um fim, e os dois precisam de fuso horário. Escreva o fim como "antes de primeiro de dezembro". Assim nenhum último segundo se perde, e a consulta não depende de quantos dias o mês tem.
 
 ## Exemplos
 

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "guide": "backend-capstone",
+  "repository": "https://github.com/RamonRDR/backend-capstone-study-guide",
+  "locales": ["en", "pt-BR", "es"],
+  "manifest": "curriculum/manifest.json",
+  "manifestSchema": "schemas/curriculum-manifest.schema.json",
+  "assessments": [
+    "assessments/challenges.json",
+    "assessments/mocks.json",
+    "assessments/questions.json",
+    "assessments/quizzes.json"
+  ],
+  "execution": "local_only",
+  "frozenPaths": [
+    "LICENSE",
+    "assessments",
+    "challenges",
+    "curriculum",
+    "integration",
+    "interviews",
+    "modules",
+    "practice",
+    "projects",
+    "quizzes",
+    "reference",
+    "schemas",
+    "stockhouse"
+  ]
+}

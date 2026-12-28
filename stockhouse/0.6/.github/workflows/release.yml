@@ -33,13 +33,22 @@ jobs:
           version=$(python tools/version.py "$GITHUB_REF_NAME")
           echo "VERSION=$version" >> "$GITHUB_ENV"
           echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
-      - name: Build and publish the image
+      - name: Build the image
         run: |
-          echo "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          docker build --tag "$IMAGE:$VERSION" \
+          docker build --tag "$IMAGE:$VERSION" --tag "stockhouse:$VERSION" \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             --label "org.opencontainers.image.version=$VERSION" .
+      # The pipeline tested another image, built on another machine. This one is the delivery.
+      - name: This exact image starts, answers and does not run as root
+        run: |
+          STOCKHOUSE_VERSION=$VERSION docker compose up --no-build --detach --wait
+          curl --fail --silent --show-error http://127.0.0.1:8000/ready
+          test "$(docker compose exec -T api id -u)" = 10001
+          docker compose down --volumes
+      - name: Publish the image
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           docker push "$IMAGE:$VERSION"
       - name: Create the release
         run: |

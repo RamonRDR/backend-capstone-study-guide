@@ -83,3 +83,20 @@ Checked locally on 2026-12-28 on Linux, with Python 3.13 and PostgreSQL 17 in Do
 Not verified: the projects and challenges on a Windows machine, step by step as a learner; CI there runs only their tests. Nobody else has followed a project from start to end, and no external person reviewed the model answers. The hours of each project are estimates. Passing the checker does not prove that the work is good: each page says what the checker does not see.
 
 Two known limits stay for the final review. The example workflow `release.yml` tests one image and publishes another one, built again from the same commit; a quiz says it openly. The suite of 1.0 does not look at the second warehouse after a reservation, and a project teaches with this hole.
+
+## Sprint 7
+
+Sprint 6 closed on 2026-12-28: PR 7 squashed as `70c1dc2`. The pull request had the four required checks green.
+
+Checked locally on 2026-12-28 on Linux:
+
+- Read in Portuguese: the lessons and answers of M00 to M08 and the reference. Long code examples were cut in this reading, because the checkers and the runs of the earlier sprints cover them. Read in English, during Sprint 6 and now: the projects, quizzes, challenges, questions and mock interviews. Read as samples: lessons and answers of M02 and M05, a quiz, most of the challenges, a mock interview, a project and a reference page in Spanish, and lessons and answers of M04 and M07 in English.
+- A comparison of the 142 pages that exist in three languages found the same code, headings, lists and tables. The 4 differences left are a placeholder with a translated name, in two decision records. All were reviewed.
+- Corrected: the release workflow of milestones 0.6 and 1.0 published an image that no test had started. It now builds once, starts that image, checks the answer and the user without root, and only then publishes it. The build, start and check steps ran locally for both milestones. The login and the publication ran nowhere, because that needs a real tag in a repository of the learner.
+- Corrected: the Portuguese and Spanish pages called the two warehouses "North" and "South" in some modules and by the translated names in others. They now use the translated names in the text and the codes in the examples.
+- The 102 files of other study guides that this guide links to exist in the published tag of each guide.
+- The reference consumer accepts the frozen files of this version and refuses each invalid case in the tests. It reads the content and never executes it.
+
+One limit stays on purpose: the suite of 1.0 does not look at the second warehouse after a reservation, and a project teaches with this hole.
+
+Not verified: the external documentation links were read in the earlier sprints and were not opened again. A site does not use the content yet, so nobody saw it there. No person has followed the guide from start to end, and mistakes may remain in the Spanish and English pages that were not read again.

@@ -46,7 +46,7 @@ Five rows prove what the migration does to the data, and say nothing about time.
 
 **Answer:** C. That the image which was published starts, because nobody ever ran that one.
 
-The hashes prove the packages, and the commit proves the code. But the second build is another object: files receive other times, so its digest is normally different, and a full disk or a changed step of that job would reach only the shop. The chance is small, and closing it is cheap: publish the image that was tested, identified by its digest, or start the published one before announcing it. The guide's own workflow builds twice, so this is a real point for a review.
+The hashes prove the packages, and the commit proves the code. But the second build is another object: files receive other times, so its digest is normally different, and a full disk or a changed step of that job would reach only the shop. The chance is small, and closing it is cheap: publish the image that was tested, identified by its digest, or start the exact image that will be published. The `release.yml` of Stockhouse does the second: it starts the image that it is going to publish, before the push.
 
 **Lessons:** [From Commit to Version](../../../modules/m07/from-commit-to-version/README.md), [An Image for Stockhouse](../../../modules/m07/an-image-for-stockhouse/README.md)
 

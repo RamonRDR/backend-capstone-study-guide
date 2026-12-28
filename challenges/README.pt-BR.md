@@ -104,7 +104,7 @@ python practice/exercise.py check m11/tests-that-notice-nothing ../tests-that-no
 
 **Mid-level** · **Dificuldade:** intermediária · 30 minutos
 
-`GET /products/{sku}/movements` recebeu um parâmetro opcional, `warehouse`. Funciona na máquina de quem o escreveu. Na loja, a tela do North abre vazia, embora o North tenha vendido lâmpadas na semana passada, e um botão "próxima página" espera embaixo da página vazia. Conserte a lista.
+`GET /products/{sku}/movements` recebeu um parâmetro opcional, `warehouse`. Funciona na máquina de quem o escreveu. Na loja, a tela do Norte abre vazia, embora o Norte tenha vendido lâmpadas na semana passada, e um botão "próxima página" espera embaixo da página vazia. Conserte a lista.
 
 - Com `warehouse`, cada página traz só movimentações daquele depósito, da mais nova para a mais antiga. Cada página vem cheia até a última, e `next` é `null` na última.
 - Um cliente que segue `next` com o mesmo `warehouse` lê cada movimentação uma vez.
