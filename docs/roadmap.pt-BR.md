@@ -13,7 +13,7 @@ Cada sprint é um PR, com revisão e autorização de squash próprias.
 | 5 | M07, M08 e M10, e Stockhouse 0.6 e 1.0 | Concluído |
 | 6 | Projetos do M09 e avaliações do M11 | Concluído |
 | 7 | QA final do currículo e contrato de integração | Concluído |
-| 8 | Identidade visual e README | Em andamento |
-| 9 | Release v1.0.0 | Planejado |
+| 8 | Identidade visual e README | Concluído |
+| 9 | Release v1.0.0 | Concluído |
 
 A integração com o Learning Hub vem depois da release e exige aprovação separada.

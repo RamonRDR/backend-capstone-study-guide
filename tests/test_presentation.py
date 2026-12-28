@@ -38,6 +38,18 @@ class PresentationTests(unittest.TestCase):
         readme.write_text(readme.read_text(encoding="utf-8") + "\n[Other](missing.md)\n", encoding="utf-8")
         self.assertEqual(presentation.errors_of(root), ["README.md: invalid local link missing.md"])
 
+    def test_the_release_notes_and_the_version_are_checked(self):
+        root = self.copy()
+        for name, old, new in (("docs/releases/v1.0.0.pt-BR.md", "| Quizzes | 36 |", "| Quizzes | 35 |"),
+                               ("docs/localized/README.es.md", "Versión 1.0.0", "Versión 0.9.0")):
+            path = root / name
+            text = path.read_text(encoding="utf-8")
+            self.assertEqual(text.count(old), 1)
+            path.write_text(text.replace(old, new), encoding="utf-8")
+        self.assertEqual(presentation.errors_of(root), [
+            "docs/releases/v1.0.0.pt-BR.md: the numbers differ from the manifest",
+            "docs/localized/README.es.md: the version differs from scripts/presentation.py"])
+
     def test_languages_and_guides(self):
         for locale, name in presentation.READMES.items():
             with self.subTest(locale=locale):

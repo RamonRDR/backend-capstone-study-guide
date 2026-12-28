@@ -116,3 +116,16 @@ Checked locally on 2026-12-28 on Linux:
 - The README does not link the Docker and CI/CD guides, because their versions 1.0.0 are not published yet.
 
 Not verified by this record: the README on GitHub itself, how each site shows the preview image, which the maintainer uploads in the settings of GitHub, and Windows and Codex Review, which belong to the PR.
+
+## Sprint 9
+
+Sprint 8 closed on 2026-12-28: the maintainer approved the art and the README, and PR 9 was squashed as `e059ba4`, with the four required checks green on `main`.
+
+Checked on 2026-12-28:
+
+- The README now uses the numbers of that run on `main`: 83 repository tests, 204 tests of Stockhouse 1.0, 142 proofs of the exercises and 15 proved quizzes.
+- The numbers of the release notes are compared with the curriculum and the assessments, and a test proves that a wrong number is found.
+- The description, the website, the MIT license and the 20 topics of the repository match the content and need no change.
+- This sprint changes only the presentation, the notes, the records and their checks. The frozen paths are equal to the ones of `e059ba4`.
+
+This record is part of the version, so it was written before the tag. The tag, the release and the preview image are checked after the publication, outside this file.
