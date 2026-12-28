@@ -10,6 +10,7 @@ Usage, with your service running:
 It needs Python only. It sends requests to your own machine and never reads or runs your code.
 From 0.3 on it also records data: one product with a code such as CHECK-4F2A91C0 each time, in the
 warehouses CHECK-A and CHECK-B. It never changes your other products.
+From 0.4 on it logs in as marina and ana, the sample people that python -m app.seed creates.
 """
 import argparse
 import http.client
@@ -34,6 +35,7 @@ class Client:
         parts = urlsplit(url)
         if parts.scheme != "http" or parts.hostname not in LOCAL or parts.path not in ("", "/"):
             raise ValueError("the address must look like http://127.0.0.1:8000")
+        self.token = None
         self.url, self.host, self.port = url.rstrip("/"), parts.hostname, parts.port or 80
 
     def get(self, path):
@@ -46,6 +48,8 @@ class Client:
         """Return the status and the decoded JSON body, or None when the body is not JSON."""
         data = None if body is None else json.dumps(body)
         headers = {name.replace("_", "-"): value for name, value in (headers or {}).items()}
+        if self.token:
+            headers.setdefault("Authorization", "Bearer " + self.token)
         if data is not None:
             headers["Content-Type"] = "application/json"
         connection = http.client.HTTPConnection(self.host, self.port, timeout=TIMEOUT)
@@ -264,11 +268,88 @@ def milestone_0_3(client, database):
         yield from Shop(client).expect("GET /products without the database", client.get("/products"), 503, type="/problems/unavailable")
 
 
+PASSWORD = "practice-only"  # public on purpose, and only for the sample people
+LOGIN = {("POST", "/login"): [200, 401, 422], ("POST", "/logout"): [204, 401]}
+OPEN = [("GET", "/health"), ("GET", "/ready"), ("POST", "/login")]
+CONTRACT_0_4 = {operation: statuses if operation in OPEN else statuses + [401]
+                for operation, statuses in (CONTRACT_0_3 | LOGIN).items()}
+for only_managers in (("POST", "/products"), ("POST", "/warehouses"), ("POST", "/movements")):
+    CONTRACT_0_4[only_managers] = CONTRACT_0_4[only_managers] + [403]
+
+
+def closed_operations(client):
+    """Without a token, every operation of the running contract must refuse, also one that this file does not know."""
+    paths = field(client.get("/openapi.json")[1], "paths")
+    for path, methods in (paths if isinstance(paths, dict) else {}).items():
+        for method in (methods if isinstance(methods, dict) else {}):
+            method = method.upper()
+            if method in ("GET", "POST", "PUT", "PATCH", "DELETE") and (method, path) not in OPEN:
+                status = client.send(method, path.replace("{sku}", "CHECK").replace("{id}", "1"))[0]
+                if status != 401:
+                    yield "%s %s without a token: expected 401, got %d" % (method, path, status)
+
+
+def log_in(client, username, role):
+    """Yield the problem, or keep the token in client.token."""
+    label = "POST /login as %s" % username
+    status, body = client.post("/login", {"username": username, "password": PASSWORD})
+    if status != 200 or field(body, "role") != role or not isinstance(field(body, "token"), str):
+        yield label + ": expected 200 with a token and the role %s, got %d. Did you run python -m app.seed?" % (role, status)
+    else:
+        client.token = body["token"]
+
+
+def access_rules(client, seller):
+    """The table of docs/roles.md. The first client is a manager, and the second one is a seller."""
+    shop, theirs = Shop(client), Shop(seller)
+    theirs.sku = shop.sku
+    expect = shop.expect
+    yield from expect("a wrong password", client.post("/login", {"username": "ana", "password": "wrong"}, Authorization=""),
+                      401, type="/problems/not-authenticated")
+    yield from expect("a seller adds a product", seller.post("/products", {"sku": shop.sku, "name": "Checked"}),
+                      403, type="/problems/not-allowed")
+    yield from expect("a manager adds a product", client.post("/products", {"sku": shop.sku, "name": "Checked"}), 201)
+    yield from expect("a seller buys 5", theirs.move("purchase", 5), 201, balance=5)
+    yield from expect("a seller corrects", theirs.move("correction", -1), 403, type="/problems/not-allowed")
+    yield from expect("a manager corrects", shop.move("correction", -1), 201, balance=4)
+    if [field(line, "by") for line in shop.history()] != ["marina", "ana"]:
+        yield "the history for a manager: expected the names marina and ana"
+    if any(field(line, "by") for line in theirs.history()):
+        yield "the history for a seller shows who did each movement"
+    yield from expect("an unknown field", client.post("/movements", {
+        "sku": shop.sku, "warehouse": "CHECK-A", "reason": "sale", "quantity": 1, "discount": 5}), 422, type="/problems/invalid-request")
+    yield from expect("a quantity with 13 digits", shop.move("purchase", 10**12), 422, type="/problems/invalid-request")
+    yield from expect("a body of 20000 characters", client.post("/login", {"username": "a" * 20000, "password": "x"}),
+                      413, type="/problems/too-large")
+    status, _ = seller.post("/logout")
+    if status != 204:
+        yield "POST /logout: expected 204, got %d" % status
+    yield from expect("a token after the logout", seller.get("/products"), 401, type="/problems/not-authenticated")
+
+
+def milestone_0_4(client, database):
+    yield from alive(client, "0.4.")
+    yield from ready(client, database)
+    yield from operations(client, CONTRACT_0_4)
+    if database == "running":
+        yield from closed_operations(client)
+        seller = Client(client.url)
+        refused = [*log_in(client, "marina", "manager"), *log_in(seller, "ana", "seller")]
+        yield from refused
+        if not refused:
+            yield from stock_rules(client)
+            yield from access_rules(client, seller)
+    elif database == "stopped":
+        answer = client.post("/login", {"username": "ana", "password": PASSWORD})
+        yield from Shop(client).expect("POST /login without the database", answer, 503, type="/problems/unavailable")
+
+
 # The check of each milestone, and the states of the database that it knows.
 MILESTONES = {
     "0.1": (milestone_0_1, ("running", "stopped")),
     "0.2": (milestone_0_2, ("running", "empty", "stopped")),
     "0.3": (milestone_0_3, ("running", "empty", "stopped")),
+    "0.4": (milestone_0_4, ("running", "empty", "stopped")),
 }
 
 
