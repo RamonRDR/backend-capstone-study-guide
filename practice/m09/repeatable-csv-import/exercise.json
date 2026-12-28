@@ -1,0 +1,118 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_broken_line_refuses_only_itself",
+    "test_a_file_has_a_limit_of_lines",
+    "test_a_file_has_a_limit_of_size_and_the_other_bodies_keep_theirs",
+    "test_a_file_of_a_spreadsheet_is_accepted",
+    "test_a_file_with_another_shape_records_nothing",
+    "test_a_known_reference_with_other_values_is_refused",
+    "test_a_longer_file_records_only_the_new_lines",
+    "test_a_quantity_that_is_not_plain_digits_is_refused",
+    "test_a_refused_line_can_be_corrected_and_sent_again",
+    "test_a_refused_line_does_not_stop_the_others",
+    "test_a_repeated_line_in_the_same_file_counts_once",
+    "test_a_seller_cannot_correct_with_a_file",
+    "test_every_line_becomes_a_movement_with_its_author",
+    "test_nobody_imports_without_a_login",
+    "test_the_same_file_again_changes_nothing",
+    "test_the_same_file_twice_at_once_is_recorded_once"
+  ],
+  "suite": [
+    "tests/test_imports.py",
+    "tests/test_layers.py",
+    "tests/test_limits.py"
+  ],
+  "defects": [
+    {
+      "name": "a line is recorded each time",
+      "file": "app/stock.py",
+      "old": "                raise rules.KeyReused(f\"The reference {reference} was already recorded with other values.\")\n            return False",
+      "new": "                raise rules.KeyReused(f\"The reference {reference} was already recorded with other values.\")",
+      "fails": [
+        "test_a_longer_file_records_only_the_new_lines",
+        "test_a_repeated_line_in_the_same_file_counts_once",
+        "test_the_same_file_again_changes_nothing",
+        "test_the_same_file_twice_at_once_is_recorded_once"
+      ]
+    },
+    {
+      "name": "other values are taken for a repetition",
+      "file": "app/stock.py",
+      "old": "!= content:",
+      "new": "is None:",
+      "fails": [
+        "test_a_known_reference_with_other_values_is_refused"
+      ]
+    },
+    {
+      "name": "a refused line uses its reference",
+      "file": "app/stock.py",
+      "old": "            return False\n        change_balance(session, person, sku, warehouse, change, reason)",
+      "new": "            return False\n    with transaction(engine) as session:\n        change_balance(session, person, sku, warehouse, change, reason)",
+      "fails": [
+        "test_a_refused_line_can_be_corrected_and_sent_again",
+        "test_the_same_file_twice_at_once_is_recorded_once"
+      ]
+    },
+    {
+      "name": "the reference is searched first and inserted later",
+      "file": "app/stock.py",
+      "old": "        new = insert(ImportedLine).values(reference=reference, content=content).on_conflict_do_nothing()\n        if session.scalar(new.returning(ImportedLine.reference)) is None:\n            if session.scalar(select(ImportedLine.content).filter_by(reference=reference)) != content:\n                raise rules.KeyReused(f\"The reference {reference} was already recorded with other values.\")\n            return False\n        change_balance(session, person, sku, warehouse, change, reason)\n",
+      "new": "        found = session.scalar(select(ImportedLine.content).filter_by(reference=reference))\n        if found is not None:\n            if found != content:\n                raise rules.KeyReused(f\"The reference {reference} was already recorded with other values.\")\n            return False\n        change_balance(session, person, sku, warehouse, change, reason)\n        session.execute(insert(ImportedLine).values(reference=reference, content=content))\n",
+      "fails": [
+        "test_the_same_file_twice_at_once_is_recorded_once"
+      ]
+    },
+    {
+      "name": "the numbers of the lines start at the data",
+      "file": "app/files.py",
+      "old": "enumerate(lines, 2)",
+      "new": "enumerate(lines, 1)",
+      "fails": [
+        "test_a_broken_line_refuses_only_itself",
+        "test_a_file_of_a_spreadsheet_is_accepted",
+        "test_a_known_reference_with_other_values_is_refused",
+        "test_a_refused_line_can_be_corrected_and_sent_again",
+        "test_a_refused_line_does_not_stop_the_others",
+        "test_a_seller_cannot_correct_with_a_file"
+      ]
+    },
+    {
+      "name": "the quantity is read with int",
+      "file": "app/files.py",
+      "old": "    if NUMBER.fullmatch(fields[\"quantity\"]):\n        fields[\"quantity\"] = int(fields[\"quantity\"])",
+      "new": "    try:\n        fields[\"quantity\"] = int(fields[\"quantity\"])\n    except ValueError:\n        pass",
+      "fails": [
+        "test_a_quantity_that_is_not_plain_digits_is_refused"
+      ]
+    },
+    {
+      "name": "a forgotten quote swallows the file",
+      "file": "app/files.py",
+      "old": "    filled = [(number, line) for number, line in enumerate(lines, 2) if line]",
+      "new": "    joined = [\",\".join(row) for row in csv.reader(lines)]\n    filled = [(number, line) for number, line in enumerate(joined, 2) if line]",
+      "fails": [
+        "test_a_broken_line_refuses_only_itself"
+      ]
+    },
+    {
+      "name": "the invisible mark of a spreadsheet is refused",
+      "file": "app/files.py",
+      "old": "\"utf-8-sig\"",
+      "new": "\"utf-8\"",
+      "fails": [
+        "test_a_file_of_a_spreadsheet_is_accepted"
+      ]
+    },
+    {
+      "name": "every operation accepts a large body",
+      "file": "app/limits.py",
+      "old": "LARGEST_FILE if scope[\"path\"] == \"/imports\" else LARGEST",
+      "new": "LARGEST_FILE",
+      "fails": [
+        "test_a_file_has_a_limit_of_size_and_the_other_bodies_keep_theirs"
+      ]
+    }
+  ]
+}

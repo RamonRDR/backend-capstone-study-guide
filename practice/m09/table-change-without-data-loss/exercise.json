@@ -1,0 +1,97 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_after_going_back_from_the_first_step_the_text_is_as_it_was_typed",
+    "test_after_going_back_one_step_the_previous_version_works_again",
+    "test_both_versions_write_the_same_new_order_at_once",
+    "test_every_old_reservation_receives_its_order",
+    "test_the_first_step_changes_nothing_that_the_previous_version_reads",
+    "test_the_last_step_keeps_every_link_and_removes_the_column",
+    "test_the_last_step_refuses_when_something_was_not_copied",
+    "test_the_new_version_sees_what_the_previous_one_writes",
+    "test_the_new_version_works_after_the_last_step_too",
+    "test_the_previous_version_sees_what_the_new_one_writes",
+    "test_the_previous_version_still_writes_reads_and_closes"
+  ],
+  "suite": [
+    "tests/test_migrations.py",
+    "tests/test_stock.py"
+  ],
+  "defects": [
+    {
+      "name": "the spaces make another order",
+      "file": "migrations/versions/0005_orders_expand.py",
+      "old": "        SELECT DISTINCT coalesce(nullif(upper(btrim(reference)), ''), 'NO-NUMBER') AS number FROM reservations ORDER BY number\n    \"\"\")\n    op.execute(\"\"\"\n        UPDATE reservations SET order_id = orders.id FROM orders\n        WHERE orders.number = coalesce(nullif(upper(btrim(reference)), ''), 'NO-NUMBER')",
+      "new": "        SELECT DISTINCT upper(reference) FROM reservations WHERE reference = btrim(reference) AND reference <> ''\n    \"\"\")\n    op.execute(\"\"\"\n        UPDATE reservations SET order_id = orders.id FROM orders\n        WHERE orders.number = upper(reference)",
+      "fails": [
+        "test_after_going_back_one_step_the_previous_version_works_again",
+        "test_every_old_reservation_receives_its_order",
+        "test_the_last_step_keeps_every_link_and_removes_the_column",
+        "test_the_last_step_refuses_when_something_was_not_copied",
+        "test_the_new_version_works_after_the_last_step_too"
+      ]
+    },
+    {
+      "name": "nobody translates what the previous version writes",
+      "file": "migrations/versions/0005_orders_expand.py",
+      "old": "    op.execute(TRANSLATE)\n",
+      "new": "",
+      "fails": [
+        "test_after_going_back_from_the_first_step_the_text_is_as_it_was_typed",
+        "test_after_going_back_one_step_the_previous_version_works_again",
+        "test_both_versions_write_the_same_new_order_at_once",
+        "test_the_last_step_keeps_every_link_and_removes_the_column",
+        "test_the_new_version_sees_what_the_previous_one_writes",
+        "test_the_new_version_works_after_the_last_step_too",
+        "test_the_previous_version_sees_what_the_new_one_writes"
+      ]
+    },
+    {
+      "name": "the last step does not look before it removes",
+      "file": "migrations/versions/0006_orders_contract.py",
+      "old": "    if wrong:",
+      "new": "    if False:",
+      "fails": [
+        "test_the_last_step_refuses_when_something_was_not_copied"
+      ]
+    },
+    {
+      "name": "the last step counts only the empty ones",
+      "file": "migrations/versions/0006_orders_contract.py",
+      "old": "WHERE number IS DISTINCT FROM coalesce(nullif(upper(btrim(reference)), ''), 'NO-NUMBER')",
+      "new": "WHERE order_id IS NULL",
+      "fails": [
+        "test_the_last_step_refuses_when_something_was_not_copied"
+      ]
+    },
+    {
+      "name": "the first step cleans the old column",
+      "file": "migrations/versions/0005_orders_expand.py",
+      "old": "    op.create_foreign_key(",
+      "new": "    op.execute(\"UPDATE reservations SET reference = orders.number FROM orders WHERE orders.id = order_id\")\n    op.create_foreign_key(",
+      "fails": [
+        "test_after_going_back_from_the_first_step_the_text_is_as_it_was_typed",
+        "test_the_first_step_changes_nothing_that_the_previous_version_reads",
+        "test_the_last_step_refuses_when_something_was_not_copied"
+      ]
+    },
+    {
+      "name": "the way back does not translate",
+      "file": "migrations/versions/0006_orders_contract.py",
+      "old": "    op.alter_column(\"reservations\", \"order_id\", nullable=True)\n    op.execute(TRANSLATE)\n",
+      "new": "    op.alter_column(\"reservations\", \"order_id\", nullable=True)\n",
+      "fails": [
+        "test_after_going_back_one_step_the_previous_version_works_again"
+      ]
+    },
+    {
+      "name": "the order is searched first and inserted later",
+      "file": "app/stock.py",
+      "old": "    session.execute(insert(Order).values(number=number).on_conflict_do_nothing())\n",
+      "new": "    if session.scalar(select(Order.id).where(Order.number == number)) is None:\n        session.execute(insert(Order).values(number=number))\n",
+      "fails": [
+        "test_both_versions_write_the_same_new_order_at_once"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_warehouse_without_units_never_shows_less_than_zero",
+    "test_each_warehouse_takes_away_only_its_own_reservations",
+    "test_the_list_of_products_agrees_with_its_warehouses",
+    "test_the_screen_and_the_sale_agree_to_the_last_unit",
+    "test_what_bruno_saw_in_south"
+  ],
+  "suite": [
+    "tests/test_catalog.py"
+  ],
+  "notice": [
+    {
+      "name": "the defect of the issue",
+      "file": "app/catalog.py"
+    }
+  ],
+  "defects": [
+    {
+      "name": "the symptom is hidden: never less than zero",
+      "file": "app/catalog.py",
+      "old": "Reservation.product_id == product, Reservation.warehouse_id == Warehouse.id,\n            Reservation.state == OPEN).scalar_subquery()\n        quantity = func.coalesce(Balance.quantity, 0)\n        rows = session.execute(\n            select(Warehouse.code.label(\"warehouse\"), quantity.label(\"quantity\"),\n                   (quantity - func.coalesce(reserved, 0)).label(\"available\"))",
+      "new": "Reservation.product_id == product, Reservation.state == OPEN).scalar_subquery()\n        quantity = func.coalesce(Balance.quantity, 0)\n        rows = session.execute(\n            select(Warehouse.code.label(\"warehouse\"), quantity.label(\"quantity\"),\n                   func.greatest(quantity - func.coalesce(reserved, 0), 0).label(\"available\"))",
+      "fails": [
+        "test_each_warehouse_takes_away_only_its_own_reservations",
+        "test_the_list_of_products_agrees_with_its_warehouses",
+        "test_the_screen_and_the_sale_agree_to_the_last_unit",
+        "test_what_bruno_saw_in_south"
+      ]
+    },
+    {
+      "name": "the screen does not take away any reservation",
+      "file": "app/catalog.py",
+      "old": "(quantity - func.coalesce(reserved, 0)).label(\"available\"))\n            .outerjoin",
+      "new": "quantity.label(\"available\"))\n            .outerjoin",
+      "fails": [
+        "test_a_warehouse_without_units_never_shows_less_than_zero",
+        "test_each_warehouse_takes_away_only_its_own_reservations",
+        "test_the_list_of_products_agrees_with_its_warehouses",
+        "test_the_screen_and_the_sale_agree_to_the_last_unit",
+        "test_what_bruno_saw_in_south"
+      ]
+    },
+    {
+      "name": "a closed reservation still counts in a warehouse",
+      "file": "app/catalog.py",
+      "old": "Reservation.warehouse_id == Warehouse.id,\n            Reservation.state == OPEN",
+      "new": "Reservation.warehouse_id == Warehouse.id",
+      "fails": [
+        "test_a_closed_reservation_and_another_product_do_not_count"
+      ]
+    },
+    {
+      "name": "the reservations of another product count",
+      "file": "app/catalog.py",
+      "old": "Reservation.product_id == product, Reservation.warehouse_id",
+      "new": "Reservation.warehouse_id",
+      "fails": [
+        "test_a_closed_reservation_and_another_product_do_not_count"
+      ]
+    },
+    {
+      "name": "the guess of the issue is followed, and the sale looks at every warehouse",
+      "file": "app/stock.py",
+      "old": "        product_id=product, warehouse_id=warehouse, state=rules.OPEN))",
+      "new": "        product_id=product, state=rules.OPEN))",
+      "fails": [
+        "test_the_screen_and_the_sale_agree_to_the_last_unit"
+      ]
+    },
+    {
+      "name": "only the warehouse with reservations is right",
+      "file": "app/catalog.py",
+      "old": ".outerjoin(Balance, (Balance.warehouse_id == Warehouse.id) &",
+      "new": ".join(Balance, (Balance.warehouse_id == Warehouse.id) &",
+      "fails": [
+        "test_a_warehouse_without_units_never_shows_less_than_zero"
+      ]
+    }
+  ]
+}
