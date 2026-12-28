@@ -1,0 +1,104 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_minimum_that_makes_no_sense_is_refused",
+    "test_a_new_product_has_no_minimum_and_never_appears",
+    "test_a_product_leaves_the_report_when_it_reaches_the_minimum",
+    "test_an_unknown_product_is_not_found",
+    "test_old_products_and_the_previous_version_get_a_minimum_of_zero",
+    "test_only_a_manager_changes_the_minimum_and_everyone_reads",
+    "test_the_answer_repeats_the_new_minimum",
+    "test_the_list_of_products_did_not_change",
+    "test_the_pages_give_each_line_once",
+    "test_the_query_agrees_with_the_table_of_the_statement",
+    "test_the_report_agrees_with_the_table_of_the_statement",
+    "test_the_table_refuses_a_negative_minimum"
+  ],
+  "suite": [
+    "tests/test_low_stock.py"
+  ],
+  "notice": [
+    {
+      "name": "the query of the colleague",
+      "file": "queries/what-to-buy.sql"
+    }
+  ],
+  "defects": [
+    {
+      "name": "a closed reservation still counts",
+      "file": "app/catalog.py",
+      "old": "Reservation.product_id == Product.id, Reservation.state == OPEN",
+      "new": "Reservation.product_id == Product.id",
+      "fails": [
+        "test_a_product_leaves_the_report_when_it_reaches_the_minimum",
+        "test_the_list_of_products_did_not_change",
+        "test_the_pages_give_each_line_once",
+        "test_the_report_agrees_with_the_table_of_the_statement"
+      ]
+    },
+    {
+      "name": "the minimum itself already warns",
+      "file": "app/catalog.py",
+      "old": "where(available < Product.minimum)",
+      "new": "where(available <= Product.minimum)",
+      "fails": [
+        "test_a_new_product_has_no_minimum_and_never_appears",
+        "test_a_product_leaves_the_report_when_it_reaches_the_minimum",
+        "test_only_a_manager_changes_the_minimum_and_everyone_reads",
+        "test_the_answer_repeats_the_new_minimum",
+        "test_the_pages_give_each_line_once",
+        "test_the_report_agrees_with_the_table_of_the_statement"
+      ]
+    },
+    {
+      "name": "the report forgets what is set aside",
+      "file": "app/catalog.py",
+      "old": "available = product_units()[1]",
+      "new": "available = product_units()[0]",
+      "fails": [
+        "test_a_product_leaves_the_report_when_it_reaches_the_minimum",
+        "test_the_pages_give_each_line_once",
+        "test_the_report_agrees_with_the_table_of_the_statement"
+      ]
+    },
+    {
+      "name": "a product that never had units disappears",
+      "file": "app/catalog.py",
+      "old": "return func.coalesce(quantity, 0), func.coalesce(quantity, 0) - func.coalesce(reserved, 0)",
+      "new": "return func.coalesce(quantity, 0), quantity - func.coalesce(reserved, 0)",
+      "fails": [
+        "test_a_product_leaves_the_report_when_it_reaches_the_minimum",
+        "test_the_list_of_products_did_not_change",
+        "test_the_pages_give_each_line_once",
+        "test_the_report_agrees_with_the_table_of_the_statement"
+      ]
+    },
+    {
+      "name": "a seller changes the minimum",
+      "file": "app/routes.py",
+      "old": "response_model=schemas.ProductMinimum, responses=refusals(403, 404, 422),\n             dependencies=MANAGERS)",
+      "new": "response_model=schemas.ProductMinimum, responses=refusals(403, 404, 422))",
+      "fails": [
+        "test_only_a_manager_changes_the_minimum_and_everyone_reads"
+      ]
+    },
+    {
+      "name": "the query adds each balance once for each reservation",
+      "file": "queries/what-to-buy.sql",
+      "old": "    SELECT p.sku, p.minimum, coalesce(b.units, 0) - coalesce(r.units, 0) AS available\n    FROM products AS p\n    LEFT JOIN (SELECT product_id, sum(quantity) AS units FROM balances GROUP BY product_id) AS b ON b.product_id = p.id\n    LEFT JOIN (SELECT product_id, sum(quantity) AS units FROM reservations WHERE state = 'open' GROUP BY product_id) AS r\n        ON r.product_id = p.id\n",
+      "new": "    SELECT p.sku, p.minimum, coalesce(sum(b.quantity), 0) - coalesce(sum(r.quantity), 0) AS available\n    FROM products AS p\n    LEFT JOIN balances AS b ON b.product_id = p.id\n    LEFT JOIN reservations AS r ON r.product_id = p.id AND r.state = 'open'\n    GROUP BY p.id\n",
+      "fails": [
+        "test_the_query_agrees_with_the_table_of_the_statement"
+      ]
+    },
+    {
+      "name": "the table accepts a negative minimum",
+      "file": "migrations/versions/0005_minimum_of_a_product.py",
+      "old": "    op.create_check_constraint(op.f(\"products_minimum_not_negative\"), \"products\", \"minimum >= 0\")\n",
+      "new": "",
+      "fails": [
+        "test_the_table_refuses_a_negative_minimum"
+      ]
+    }
+  ]
+}

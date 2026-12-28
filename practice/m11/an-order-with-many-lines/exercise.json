@@ -1,0 +1,51 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_key_belongs_to_one_order",
+    "test_a_repeated_order_is_sold_once",
+    "test_an_order_without_lines_is_refused",
+    "test_each_line_needs_at_least_one_unit",
+    "test_one_refused_line_refuses_the_order",
+    "test_the_whole_order_is_sold",
+    "test_two_lines_of_one_product_are_one_sale"
+  ],
+  "defects": [
+    {
+      "name": "the rows are locked in the order of the request",
+      "file": "app/stock.py",
+      "old": "            for sku, quantity in order]}",
+      "new": "            for sku, quantity in units.items()]}",
+      "fails": [
+        "test_the_rows_are_locked_in_the_order_of_the_codes",
+        "test_the_whole_order_is_sold"
+      ]
+    },
+    {
+      "name": "the last line of a product wins",
+      "file": "app/stock.py",
+      "old": "units.get(line[\"sku\"], 0) + line[\"quantity\"]",
+      "new": "line[\"quantity\"]",
+      "fails": [
+        "test_two_lines_of_one_product_are_one_sale"
+      ]
+    },
+    {
+      "name": "the key forgets the quantities",
+      "file": "app/stock.py",
+      "old": "\"order\": [warehouse, *map(list, order)]",
+      "new": "\"order\": [warehouse, *sorted(units)]",
+      "fails": [
+        "test_a_key_belongs_to_one_order"
+      ]
+    },
+    {
+      "name": "only the total of a product is checked",
+      "file": "app/stock.py",
+      "old": "        rules.check_units(line[\"quantity\"])\n        units",
+      "new": "        units",
+      "fails": [
+        "test_each_line_needs_at_least_one_unit"
+      ]
+    }
+  ]
+}

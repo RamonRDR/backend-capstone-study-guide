@@ -1,0 +1,99 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_request_that_waited_past_the_time_is_refused",
+    "test_a_reservation_says_when_it_expires",
+    "test_an_expired_reservation_cannot_be_closed",
+    "test_old_reservations_and_the_previous_version_receive_48_hours",
+    "test_the_command_says_how_many",
+    "test_the_function_does_not_touch_what_a_delivery_is_closing",
+    "test_the_function_writes_each_expired_reservation_once",
+    "test_when_the_time_passes_the_units_are_available_everywhere",
+    "test_when_the_time_passes_the_units_can_leave",
+    "test_who_waited_past_the_time_receives_the_units"
+  ],
+  "suite": [
+    "tests/test_expiry.py",
+    "tests/test_stock.py"
+  ],
+  "defects": [
+    {
+      "name": "the units wait for the command",
+      "file": "app/catalog.py",
+      "old": "(Reservation.state == OPEN) & (Reservation.expires_at > func.clock_timestamp())",
+      "new": "Reservation.state == OPEN",
+      "fails": [
+        "test_a_request_that_waited_past_the_time_is_refused",
+        "test_an_expired_reservation_cannot_be_closed",
+        "test_when_the_time_passes_the_units_are_available_everywhere",
+        "test_when_the_time_passes_the_units_can_leave",
+        "test_who_waited_past_the_time_receives_the_units"
+      ]
+    },
+    {
+      "name": "the sale does not see that the time passed",
+      "file": "app/stock.py",
+      "old": "Reservation.warehouse_id == warehouse, SET_ASIDE",
+      "new": "Reservation.warehouse_id == warehouse, Reservation.state == rules.OPEN",
+      "fails": [
+        "test_when_the_time_passes_the_units_can_leave",
+        "test_who_waited_past_the_time_receives_the_units"
+      ]
+    },
+    {
+      "name": "a delivery uses the time of the start of the transaction",
+      "file": "app/stock.py",
+      "old": "func.clock_timestamp()",
+      "new": "func.now()",
+      "fails": [
+        "test_a_request_that_waited_past_the_time_is_refused"
+      ]
+    },
+    {
+      "name": "a sale uses the time of the start of the transaction",
+      "file": "app/catalog.py",
+      "old": "func.clock_timestamp()",
+      "new": "func.now()",
+      "fails": [
+        "test_who_waited_past_the_time_receives_the_units"
+      ]
+    },
+    {
+      "name": "an expired reservation can still be delivered",
+      "file": "app/stock.py",
+      "old": "        found[\"state\"] = rules.EXPIRED",
+      "new": "        found[\"state\"] = rules.EXPIRED if not lock else rules.OPEN",
+      "fails": [
+        "test_a_request_that_waited_past_the_time_is_refused",
+        "test_an_expired_reservation_cannot_be_closed"
+      ]
+    },
+    {
+      "name": "the function reads first and writes later",
+      "file": "app/stock.py",
+      "old": "        return len(session.execute(update(Reservation).where(\n            Reservation.state == rules.OPEN, Reservation.expires_at <= func.now())\n            .values(state=rules.EXPIRED).returning(Reservation.id)).all())",
+      "new": "        late = session.scalars(select(Reservation.id).where(\n            Reservation.state == rules.OPEN, Reservation.expires_at <= func.now())).all()\n        session.execute(update(Reservation).where(Reservation.id.in_(late)).values(state=rules.EXPIRED))\n        return len(late)",
+      "fails": [
+        "test_the_function_does_not_touch_what_a_delivery_is_closing"
+      ]
+    },
+    {
+      "name": "the hours of the request are forgotten",
+      "file": "app/stock.py",
+      "old": "timedelta(hours=hours)",
+      "new": "timedelta(hours=rules.HOURS)",
+      "fails": [
+        "test_a_reservation_says_when_it_expires"
+      ]
+    },
+    {
+      "name": "old reservations expire at the delivery",
+      "file": "migrations/versions/0005_reservations_expire.py",
+      "old": "    op.drop_constraint(STATE, \"reservations\", type_=\"check\")\n    op.create_check_constraint(STATE, \"reservations\", \"state IN ('open', 'released', 'delivered', 'expired')\")",
+      "new": "    op.execute(\"UPDATE reservations SET expires_at = created_at + interval '48 hours'\")\n    op.drop_constraint(STATE, \"reservations\", type_=\"check\")\n    op.create_check_constraint(STATE, \"reservations\", \"state IN ('open', 'released', 'delivered', 'expired')\")",
+      "fails": [
+        "test_old_reservations_and_the_previous_version_receive_48_hours"
+      ]
+    }
+  ]
+}

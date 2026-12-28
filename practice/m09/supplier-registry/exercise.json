@@ -1,0 +1,116 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_new_supplier_can_be_read",
+    "test_a_page_has_a_limit",
+    "test_a_repeated_code_is_refused_also_when_both_arrive_together",
+    "test_a_repeated_code_is_refused_and_changes_nothing",
+    "test_a_wrong_field_is_named",
+    "test_an_unknown_supplier_is_not_found",
+    "test_only_a_manager_adds_and_everyone_reads",
+    "test_the_migration_goes_down_and_up_and_agrees_with_the_models",
+    "test_the_pages_give_each_supplier_once_in_the_order_of_the_codes",
+    "test_the_table_refuses_what_the_api_would_refuse",
+    "test_two_suppliers_may_share_an_email"
+  ],
+  "suite": [
+    "tests/test_suppliers.py"
+  ],
+  "notice": [
+    {
+      "name": "the next page never comes",
+      "file": "app/catalog.py",
+      "old": "items[-1][position] if len(rows) > limit else None",
+      "new": "None"
+    },
+    {
+      "name": "a seller counts as a manager",
+      "file": "app/rules.py",
+      "old": "if role != MANAGER:",
+      "new": "if role not in (SELLER, MANAGER):"
+    },
+    {
+      "name": "an unknown field is ignored",
+      "file": "app/schemas.py",
+      "old": "extra=\"forbid\"",
+      "new": "extra=\"ignore\""
+    }
+  ],
+  "defects": [
+    {
+      "name": "the code is searched first and inserted later",
+      "file": "app/catalog.py",
+      "old": "        new = insert(Supplier).values(code=code, name=name, email=email).on_conflict_do_nothing(index_elements=[\"code\"])\n        if session.scalar(new.returning(Supplier.id)) is None:\n            raise AlreadyExists(f\"There is already a supplier {code}.\")",
+      "new": "        if session.scalar(select(Supplier.id).where(Supplier.code == code)):\n            raise AlreadyExists(f\"There is already a supplier {code}.\")\n        session.execute(insert(Supplier).values(code=code, name=name, email=email))",
+      "fails": [
+        "test_a_repeated_code_is_refused_also_when_both_arrive_together"
+      ]
+    },
+    {
+      "name": "a repeated code changes the supplier",
+      "file": "app/catalog.py",
+      "old": ".on_conflict_do_nothing(index_elements=[\"code\"])\n        if session.scalar(new.returning(Supplier.id)) is None:",
+      "new": ".on_conflict_do_update(index_elements=[\"code\"], set_={\"name\": name, \"email\": email})\n        if session.scalar(new.returning(Supplier.id)) is None:",
+      "fails": [
+        "test_a_repeated_code_is_refused_also_when_both_arrive_together",
+        "test_a_repeated_code_is_refused_and_changes_nothing"
+      ]
+    },
+    {
+      "name": "a seller may add",
+      "file": "app/routes.py",
+      "old": "response_model=schemas.Supplier, responses=refusals(403, 409, 422),\n              dependencies=MANAGERS)",
+      "new": "response_model=schemas.Supplier, responses=refusals(403, 409, 422))",
+      "fails": [
+        "test_only_a_manager_adds_and_everyone_reads"
+      ]
+    },
+    {
+      "name": "a page repeats its last supplier",
+      "file": "app/catalog.py",
+      "old": "Supplier.code > after",
+      "new": "Supplier.code >= after",
+      "fails": [
+        "test_the_pages_give_each_supplier_once_in_the_order_of_the_codes"
+      ]
+    },
+    {
+      "name": "the order is the one of the insertion",
+      "file": "app/catalog.py",
+      "old": "order_by(Supplier.code)",
+      "new": "order_by(Supplier.id)",
+      "fails": [
+        "test_the_pages_give_each_supplier_once_in_the_order_of_the_codes"
+      ]
+    },
+    {
+      "name": "the e-mail is unique",
+      "file": "migrations/versions/0005_suppliers.py",
+      "old": "        sa.UniqueConstraint(\"code\", name=\"suppliers_code_unique\"),",
+      "new": "        sa.UniqueConstraint(\"code\", name=\"suppliers_code_unique\"),\n        sa.UniqueConstraint(\"email\", name=\"suppliers_email_unique\"),",
+      "fails": [
+        "test_the_migration_goes_down_and_up_and_agrees_with_the_models",
+        "test_the_pages_give_each_supplier_once_in_the_order_of_the_codes",
+        "test_two_suppliers_may_share_an_email"
+      ]
+    },
+    {
+      "name": "only the API protects the code",
+      "file": "migrations/versions/0005_suppliers.py",
+      "old": "        sa.CheckConstraint(\"code ~ '^[A-Z0-9]+(-[A-Z0-9]+)*$'\", name=op.f(\"suppliers_code_format\")),\n",
+      "new": "",
+      "fails": [
+        "test_the_table_refuses_what_the_api_would_refuse"
+      ]
+    },
+    {
+      "name": "an e-mail only needs an @",
+      "file": "app/schemas.py",
+      "old": "pattern=r\"^[^@\\s\\x00-\\x1f\\x7f]+@[^@\\s\\x00-\\x1f\\x7f]+$\"",
+      "new": "pattern=\"@\"",
+      "fails": [
+        "test_a_wrong_field_is_named"
+      ]
+    }
+  ]
+}

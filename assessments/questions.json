@@ -1,0 +1,1001 @@
+[
+  {
+    "id": "question-junior-01",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m03.rules-in-the-database",
+      "m04.business-rules-in-one-place"
+    ],
+    "question": {
+      "en": "A rule of the business can live in the code or in a constraint of the database. How do you decide?",
+      "pt-BR": "Uma regra do negócio pode ficar no código ou em uma restrição do banco. Como você decide?",
+      "es": "Una regla del negocio puede vivir en el código o en una restricción de la base de datos. ¿Cómo decides?"
+    },
+    "answer": {
+      "en": "I ask two things: does the rule need information from more than one row, and what happens if some path forgets it? In a stock service, \"the code of a product never repeats\" fits in a unique constraint. The database sees every insert, also the one of a script or of two requests together, so I trust it more than a search before the insert. \"Sell only what is available\" needs the balance and the open reservations, so I write it in the code, inside a transaction, where I can test it without a database.\n\nOften I use both. The code gives a clear refusal with the available quantity, and a check that the balance is never negative stays below it for the day when the code has a defect. The cost is a rule in two places, which must change together. It depends on who writes in the database: the more programs do it, the more I want the rule there.",
+      "pt-BR": "Eu pergunto duas coisas: a regra precisa de informação de mais de uma linha, e o que acontece se algum caminho a esquecer? Em um serviço de estoque, \"o código de um produto nunca se repete\" cabe em uma restrição única. O banco vê toda inserção, também a de um script ou a de duas requisições juntas, então confio mais nele do que em uma busca antes de inserir. \"Vender só o que está disponível\" precisa do saldo e das reservas abertas, então eu escrevo no código, dentro de uma transação, onde posso testar a regra sem um banco.\n\nMuitas vezes uso os dois. O código dá uma recusa clara com a quantidade disponível, e uma verificação de que o saldo nunca fica negativo permanece embaixo dele, para o dia em que o código tiver um defeito. O custo é uma regra em dois lugares, que precisam mudar juntos. Depende de quem escreve no banco: quanto mais programas fazem isso, mais eu quero a regra lá.",
+      "es": "Pregunto dos cosas: ¿la regla necesita información de más de una fila, y qué pasa si algún camino la olvida? En un servicio de existencias, \"el código de un producto nunca se repite\" cabe en una restricción única. La base de datos ve cada inserción, también la de un script o la de dos peticiones juntas, así que confío más en ella que en una búsqueda antes de insertar. \"Vender solo lo que está disponible\" necesita el saldo y las reservas abiertas, así que la escribo en el código, dentro de una transacción, donde puedo probarla sin una base de datos.\n\nMuchas veces uso los dos. El código da un rechazo claro con la cantidad disponible, y una comprobación de que el saldo nunca es negativo queda debajo, para el día en que el código tenga un defecto. El costo es una regla en dos lugares, que deben cambiar juntos. Depende de quién escribe en la base de datos: cuantos más programas lo hacen, más quiero la regla allí."
+    },
+    "rubric": [
+      {
+        "en": "Gives one rule that fits in a constraint and one that does not, with the reason",
+        "pt-BR": "Dá uma regra que cabe em uma restrição e uma que não cabe, com o motivo",
+        "es": "Da una regla que cabe en una restricción y una que no, con el motivo"
+      },
+      {
+        "en": "Says that a search before the insert fails with two requests together",
+        "pt-BR": "Diz que uma busca antes de inserir falha com duas requisições juntas",
+        "es": "Dice que una búsqueda antes de insertar falla con dos peticiones juntas"
+      },
+      {
+        "en": "Uses the database as the last protection, and the code for a clear refusal",
+        "pt-BR": "Usa o banco como última proteção, e o código para uma recusa clara",
+        "es": "Usa la base de datos como última protección, y el código para un rechazo claro"
+      },
+      {
+        "en": "Names the cost of having the rule in two places",
+        "pt-BR": "Cita o custo de ter a regra em dois lugares",
+        "es": "Nombra el costo de tener la regla en dos lugares"
+      }
+    ]
+  },
+  {
+    "id": "question-junior-02",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m05.permission-on-each-operation",
+      "m02.one-error-format"
+    ],
+    "question": {
+      "en": "When does an API answer 401, when 403 and when 404? Give an example of each one.",
+      "pt-BR": "Quando uma API responde 401, quando 403 e quando 404? Dê um exemplo de cada um.",
+      "es": "¿Cuándo responde una API 401, cuándo 403 y cuándo 404? Da un ejemplo de cada uno."
+    },
+    "answer": {
+      "en": "I think about what the client can do next. 401 means \"I do not know who you are\": the token is missing, wrong or expired, and logging in helps. 403 means \"I know who you are, and you may not do this\". For example, a seller tries to correct the stock, and only a manager may. Logging in again changes nothing. 404 means that the thing is not there, such as a product code that nobody recorded.\n\nI check in this order: first who is calling, then the permission, then the thing. So someone without a token always receives 401, and does not discover which codes exist. There is a case that depends: when even the existence is private, such as the order of another customer, I prefer 404 in place of 403, because 403 confirms that the order exists. In a shop where every seller sees every product, that would only make the errors harder to understand.",
+      "pt-BR": "Eu penso no que o cliente pode fazer depois. 401 quer dizer \"não sei quem você é\": o token falta, está errado ou venceu, e fazer login ajuda. 403 quer dizer \"sei quem você é, e você não pode fazer isso\". Por exemplo, uma pessoa que vende tenta corrigir o estoque, e só um gerente pode. Fazer login de novo não muda nada. 404 quer dizer que a coisa não está lá, como um código de produto que ninguém cadastrou.\n\nEu confiro nesta ordem: primeiro quem está chamando, depois a permissão, depois a coisa. Assim, alguém sem token sempre recebe 401 e não descobre quais códigos existem. Há um caso que depende: quando até a existência é privada, como o pedido de outro cliente, prefiro 404 no lugar de 403, porque 403 confirma que o pedido existe. Em uma loja em que todo mundo que vende vê todos os produtos, isso só deixaria os erros mais difíceis de entender.",
+      "es": "Pienso en lo que el cliente puede hacer después. 401 quiere decir \"no sé quién eres\": el token falta, es incorrecto o caducó, e iniciar sesión ayuda. 403 quiere decir \"sé quién eres, y no puedes hacer esto\". Por ejemplo, una persona que vende intenta corregir las existencias, y solo puede un gerente. Iniciar sesión otra vez no cambia nada. 404 quiere decir que la cosa no está, como un código de producto que nadie registró.\n\nCompruebo en este orden: primero quién llama, después el permiso, después la cosa. Así, alguien sin token siempre recibe 401 y no descubre qué códigos existen. Hay un caso que depende: cuando hasta la existencia es privada, como el pedido de otro cliente, prefiero 404 en lugar de 403, porque 403 confirma que el pedido existe. En una tienda donde todos los que venden ven todos los productos, eso solo haría los errores más difíciles de entender."
+    },
+    "rubric": [
+      {
+        "en": "Links each status to what the client can do next",
+        "pt-BR": "Liga cada status ao que o cliente pode fazer depois",
+        "es": "Relaciona cada estado con lo que el cliente puede hacer después"
+      },
+      {
+        "en": "Separates who is calling from what this person may do",
+        "pt-BR": "Separa quem está chamando do que essa pessoa pode fazer",
+        "es": "Separa quién llama de lo que esa persona puede hacer"
+      },
+      {
+        "en": "Says the order of the checks and what it avoids revealing",
+        "pt-BR": "Diz a ordem das conferências e o que ela evita revelar",
+        "es": "Dice el orden de las comprobaciones y lo que evita revelar"
+      },
+      {
+        "en": "Knows a case in which 404 is used in place of 403, and when it is not worth it",
+        "pt-BR": "Conhece um caso em que se usa 404 no lugar de 403, e quando não vale a pena",
+        "es": "Conoce un caso en que se usa 404 en lugar de 403, y cuándo no vale la pena"
+      }
+    ]
+  },
+  {
+    "id": "question-junior-03",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m00.running-the-first-milestone",
+      "m07.everything-with-one-command",
+      "m08.diagnosing-a-failure"
+    ],
+    "question": {
+      "en": "A service has `/health` and `/ready`. Why are there two, and what would go wrong with only one?",
+      "pt-BR": "Um serviço tem `/health` e `/ready`. Por que são dois, e o que daria errado com um só?",
+      "es": "Un servicio tiene `/health` y `/ready`. ¿Por qué son dos, y qué saldría mal con uno solo?"
+    },
+    "answer": {
+      "en": "They answer different questions. `/health` says that the process is alive, and it does not ask anyone else. `/ready` says that the service can do its work now, so in my project it asks the database whether the tables that this version uses are there.\n\nThe difference matters because the reaction is different. When a process is not alive, restarting it helps. When it is alive and not ready, a restart usually does not help: the problem is the database or a migration, and what makes sense is to stop sending requests and look there. If I had only `/health` and it asked the database, a stop of one minute could make a tool restart every healthy copy of the service. If I had only the simple one, requests would arrive at a service that can only answer 503.\n\nWhat `/ready` should check depends on the service. I put in it only what no request can live without, and I keep it cheap, because it is asked all the time.",
+      "pt-BR": "Eles respondem perguntas diferentes. `/health` diz que o processo está no ar, e não pergunta a mais ninguém. `/ready` diz que o serviço consegue fazer o trabalho agora, então no meu projeto ele pergunta ao banco se as tabelas que esta versão usa estão lá.\n\nA diferença importa porque a reação é diferente. Quando um processo não está no ar, reiniciar ajuda. Quando ele está no ar e não está pronto, reiniciar em geral não ajuda: o problema é o banco ou uma migração, e o que faz sentido é parar de mandar requisições e olhar para lá. Se eu tivesse só o `/health` e ele perguntasse ao banco, uma parada de um minuto poderia fazer uma ferramenta reiniciar todas as cópias saudáveis do serviço. Se eu tivesse só o simples, chegariam requisições a um serviço que só consegue responder 503.\n\nO que o `/ready` confere depende do serviço. Coloco nele só aquilo sem o que nenhuma requisição vive, e deixo barato, porque ele é perguntado o tempo todo.",
+      "es": "Responden preguntas distintas. `/health` dice que el proceso está activo, y no pregunta a nadie más. `/ready` dice que el servicio puede hacer su trabajo ahora, así que en mi proyecto pregunta a la base de datos si están las tablas que usa esta versión.\n\nLa diferencia importa porque la reacción es distinta. Cuando un proceso no está activo, reiniciarlo ayuda. Cuando está activo y no está listo, reiniciar normalmente no ayuda: el problema es la base de datos o una migración, y lo que tiene sentido es dejar de enviar peticiones y mirar allí. Si tuviera solo `/health` y este preguntara a la base de datos, una parada de un minuto podría hacer que una herramienta reiniciara todas las copias sanas del servicio. Si tuviera solo el simple, llegarían peticiones a un servicio que solo puede responder 503.\n\nLo que debe comprobar `/ready` depende del servicio. Pongo en él solo aquello sin lo que ninguna petición puede vivir, y lo mantengo barato, porque se pregunta todo el tiempo."
+    },
+    "rubric": [
+      {
+        "en": "Defines the two states with one sentence for each",
+        "pt-BR": "Define os dois estados com uma frase para cada um",
+        "es": "Define los dos estados con una frase para cada uno"
+      },
+      {
+        "en": "Says that the reaction is different: restart, or stop sending requests",
+        "pt-BR": "Diz que a reação é diferente: reiniciar, ou parar de mandar requisições",
+        "es": "Dice que la reacción es distinta: reiniciar, o dejar de enviar peticiones"
+      },
+      {
+        "en": "Explains the harm of a health check that asks the database",
+        "pt-BR": "Explica o dano de uma verificação de vida que pergunta ao banco",
+        "es": "Explica el daño de una comprobación de vida que pregunta a la base de datos"
+      },
+      {
+        "en": "Chooses what the ready check asks, and keeps it cheap",
+        "pt-BR": "Escolhe o que a verificação de pronto pergunta, e a deixa barata",
+        "es": "Elige qué pregunta la comprobación de listo, y la mantiene barata"
+      }
+    ]
+  },
+  {
+    "id": "question-junior-04",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m06.testing-with-postgresql",
+      "m06.testing-the-rules",
+      "m06.a-test-plan-by-risk"
+    ],
+    "question": {
+      "en": "The tests could use a real PostgreSQL, a lighter database in memory or a substitute written by you. What would you choose?",
+      "pt-BR": "Os testes poderiam usar um PostgreSQL real, um banco mais leve em memória ou um substituto escrito por você. O que você escolheria?",
+      "es": "Las pruebas podrían usar un PostgreSQL real, una base de datos más ligera en memoria o un sustituto escrito por ti. ¿Qué elegirías?"
+    },
+    "answer": {
+      "en": "I start from what the test must prove. A rule such as \"a sale takes at most what is available\" is a function that receives numbers, so its tests need no database at all, and they run in milliseconds.\n\nWhen the behavior depends on the database, I use the same one that runs in the shop. In my project the important promises are of this kind: a constraint refuses a repeated code, a row lock makes the second sale wait, a migration keeps the old rows. A substitute would only repeat what I believe about PostgreSQL, and a lighter database has other types and other locks. The tests could pass there while the real service sells the same lamp twice.\n\nThe price is a server that must be running and a slower suite. I pay less by creating the tables once and emptying them before each test. If the code used only simple queries, or if the other side was a payment company, a substitute would make sense, with a few tests against the real thing.",
+      "pt-BR": "Eu começo pelo que o teste precisa provar. Uma regra como \"uma venda tira no máximo o que está disponível\" é uma função que recebe números, então os testes dela não precisam de banco nenhum e rodam em milissegundos.\n\nQuando o comportamento depende do banco, uso o mesmo que roda na loja. No meu projeto as promessas importantes são desse tipo: uma restrição recusa um código repetido, uma trava de linha faz a segunda venda esperar, uma migração preserva as linhas antigas. Um substituto só repetiria aquilo em que acredito sobre o PostgreSQL, e um banco mais leve tem outros tipos e outras travas. Os testes poderiam passar ali enquanto o serviço real vende a mesma lâmpada duas vezes.\n\nO preço é um servidor que precisa estar no ar e uma suíte mais lenta. Pago menos criando as tabelas uma vez e esvaziando-as antes de cada teste. Se o código só usasse consultas simples, ou se o outro lado fosse uma empresa de pagamentos, um substituto faria sentido, com alguns testes contra o real.",
+      "es": "Empiezo por lo que la prueba debe demostrar. Una regla como \"una venta saca como máximo lo que está disponible\" es una función que recibe números, así que sus pruebas no necesitan base de datos y se ejecutan en milisegundos.\n\nCuando el comportamiento depende de la base de datos, uso la misma que corre en la tienda. En mi proyecto las promesas importantes son de ese tipo: una restricción rechaza un código repetido, un bloqueo de fila hace esperar a la segunda venta, una migración conserva las filas antiguas. Un sustituto solo repetiría lo que yo creo sobre PostgreSQL, y una base de datos más ligera tiene otros tipos y otros bloqueos. Las pruebas podrían pasar allí mientras el servicio real vende la misma lámpara dos veces.\n\nEl precio es un servidor activo y una suite más lenta. Pago menos creando las tablas una vez y vaciándolas antes de cada prueba. Si el código usara solo consultas simples, o si el otro lado fuera una empresa de pagos, un sustituto tendría sentido, con algunas pruebas contra lo real."
+    },
+    "rubric": [
+      {
+        "en": "Separates the rules that need no database from the behavior that does",
+        "pt-BR": "Separa as regras que não precisam de banco do comportamento que precisa",
+        "es": "Separa las reglas que no necesitan base de datos del comportamiento que sí la necesita"
+      },
+      {
+        "en": "Names something that only the real database shows, such as a lock or a constraint",
+        "pt-BR": "Cita algo que só o banco real mostra, como uma trava ou uma restrição",
+        "es": "Nombra algo que solo muestra la base de datos real, como un bloqueo o una restricción"
+      },
+      {
+        "en": "Admits the price and says how to reduce it",
+        "pt-BR": "Admite o preço e diz como diminuí-lo",
+        "es": "Admite el precio y dice cómo reducirlo"
+      },
+      {
+        "en": "Gives a case in which a substitute is the good choice",
+        "pt-BR": "Dá um caso em que um substituto é a boa escolha",
+        "es": "Da un caso en que un sustituto es la buena elección"
+      }
+    ]
+  },
+  {
+    "id": "question-junior-05",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m04.transfers-and-transactions",
+      "m04.recording-movements"
+    ],
+    "question": {
+      "en": "What does a transaction guarantee, and what does it not guarantee? Use an operation that changes two tables.",
+      "pt-BR": "O que uma transação garante, e o que ela não garante? Use uma operação que muda duas tabelas.",
+      "es": "¿Qué garantiza una transacción, y qué no garantiza? Usa una operación que cambia dos tablas."
+    },
+    "answer": {
+      "en": "A transaction makes several changes count as one. When a seller records a sale, my service lowers the balance and adds a line to the history. If the power goes out between the two, or if a rule refuses the second one, the database keeps neither. Nobody sees a balance without its explanation, and after the commit both stay, also when the server restarts.\n\nIt does not guarantee that my decision was right. In the default level of PostgreSQL, two transactions can both read 25 units, both decide that 20 may leave, and both write. Each one is complete, and the stock is wrong. For that I need a lock on the row before I read it, or a check at the moment of writing.\n\nIt also does not reach outside the database. An email that was already sent does not come back when the transaction is undone. So I keep the transaction short, only with what must change together, and I do the rest after the commit.",
+      "pt-BR": "Uma transação faz várias mudanças valerem como uma. Quando alguém registra uma venda, meu serviço diminui o saldo e acrescenta uma linha ao histórico. Se a energia acaba entre as duas, ou se uma regra recusa a segunda, o banco não guarda nenhuma. Ninguém vê um saldo sem a explicação dele, e depois do commit as duas ficam, também quando o servidor reinicia.\n\nEla não garante que a minha decisão estava certa. No nível padrão do PostgreSQL, duas transações podem ler 25 unidades, decidir que 20 podem sair e escrever, as duas. Cada uma está completa, e o estoque está errado. Para isso preciso de uma trava na linha antes de ler, ou de uma conferência no momento de escrever.\n\nEla também não alcança o que está fora do banco. Um e-mail que já foi enviado não volta quando a transação é desfeita. Por isso mantenho a transação curta, só com o que precisa mudar junto, e faço o resto depois do commit.",
+      "es": "Una transacción hace que varios cambios valgan como uno. Cuando alguien registra una venta, mi servicio baja el saldo y añade una línea al historial. Si se corta la luz entre los dos, o si una regla rechaza el segundo, la base de datos no guarda ninguno. Nadie ve un saldo sin su explicación, y después del commit los dos quedan, también cuando el servidor se reinicia.\n\nNo garantiza que mi decisión fuera correcta. En el nivel por defecto de PostgreSQL, dos transacciones pueden leer 25 unidades, decidir que 20 pueden salir y escribir, las dos. Cada una está completa, y las existencias están mal. Para eso necesito un bloqueo en la fila antes de leerla, o una comprobación en el momento de escribir.\n\nTampoco llega fuera de la base de datos. Un correo que ya se envió no vuelve cuando la transacción se deshace. Por eso mantengo la transacción corta, solo con lo que debe cambiar junto, y hago el resto después del commit."
+    },
+    "rubric": [
+      {
+        "en": "Explains all or nothing with two concrete changes",
+        "pt-BR": "Explica o tudo ou nada com duas mudanças concretas",
+        "es": "Explica el todo o nada con dos cambios concretos"
+      },
+      {
+        "en": "Says that two complete transactions can still give a wrong result together",
+        "pt-BR": "Diz que duas transações completas ainda podem dar juntas um resultado errado",
+        "es": "Dice que dos transacciones completas todavía pueden dar juntas un resultado incorrecto"
+      },
+      {
+        "en": "Names a protection for that case, such as a lock",
+        "pt-BR": "Cita uma proteção para esse caso, como uma trava",
+        "es": "Nombra una protección para ese caso, como un bloqueo"
+      },
+      {
+        "en": "Knows that an effect outside the database is not undone",
+        "pt-BR": "Sabe que um efeito fora do banco não é desfeito",
+        "es": "Sabe que un efecto fuera de la base de datos no se deshace"
+      }
+    ]
+  },
+  {
+    "id": "question-junior-06",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m03.first-migration",
+      "m06.testing-migrations",
+      "m03.seed-data"
+    ],
+    "question": {
+      "en": "Why use migrations, if someone can run an `ALTER TABLE` by hand in the database?",
+      "pt-BR": "Por que usar migrações, se alguém pode executar um `ALTER TABLE` à mão no banco?",
+      "es": "¿Por qué usar migraciones, si alguien puede ejecutar un `ALTER TABLE` a mano en la base de datos?"
+    },
+    "answer": {
+      "en": "The command by hand changes one database, on one day, and leaves the knowledge with one person. A migration is the same change written in a numbered file, in the repository. My machine, the pipeline and the shop run the same steps in the same order, and each database remembers in which step it is. The review of the code also sees the change of the table.\n\nThe part that I value most is the test. I can create the tables of the old version, put rows in them, run the migration and check that nothing was lost. A required column without a value only fails when there are rows.\n\nI never edit a migration that another database already ran, because it would not run again there: I write a new one. I also read what the tool generated, because when I change a name, it believes that one column disappeared and a new one was born. In an emergency a command by hand may be necessary, and then I write the migration that says the same.",
+      "pt-BR": "O comando à mão muda um banco, em um dia, e deixa o conhecimento com uma pessoa. Uma migração é a mesma mudança escrita em um arquivo numerado, no repositório. A minha máquina, o pipeline e a loja executam os mesmos passos na mesma ordem, e cada banco lembra em que passo está. A revisão do código também vê a mudança da tabela.\n\nA parte que mais valorizo é o teste. Posso criar as tabelas da versão antiga, colocar linhas nelas, executar a migração e conferir que nada se perdeu. Uma coluna obrigatória sem valor só falha quando existem linhas.\n\nNunca edito uma migração que outro banco já executou, porque ela não rodaria de novo lá: escrevo uma nova. Também leio o que a ferramenta gerou, porque, quando eu mudo um nome, ela acredita que uma coluna sumiu e outra nasceu. Em uma emergência, um comando à mão pode ser necessário, e então escrevo a migração que diz o mesmo.",
+      "es": "El comando a mano cambia una base de datos, en un día, y deja el conocimiento en una persona. Una migración es el mismo cambio escrito en un archivo numerado, en el repositorio. Mi máquina, el pipeline y la tienda ejecutan los mismos pasos en el mismo orden, y cada base de datos recuerda en qué paso está. La revisión del código también ve el cambio de la tabla.\n\nLa parte que más valoro es la prueba. Puedo crear las tablas de la versión antigua, poner filas en ellas, ejecutar la migración y comprobar que nada se perdió. Una columna obligatoria sin valor solo falla cuando hay filas.\n\nNunca edito una migración que otra base de datos ya ejecutó, porque allí no se ejecutaría otra vez: escribo una nueva. También leo lo que generó la herramienta, porque, cuando cambio un nombre, cree que una columna desapareció y otra nació. En una emergencia puede hacer falta un comando a mano, y entonces escribo la migración que dice lo mismo."
+    },
+    "rubric": [
+      {
+        "en": "Says that every database receives the same steps in the same order",
+        "pt-BR": "Diz que todo banco recebe os mesmos passos na mesma ordem",
+        "es": "Dice que cada base de datos recibe los mismos pasos en el mismo orden"
+      },
+      {
+        "en": "Mentions the review or the history of the change",
+        "pt-BR": "Menciona a revisão ou o histórico da mudança",
+        "es": "Menciona la revisión o el historial del cambio"
+      },
+      {
+        "en": "Tests with rows that already exist, and not only with an empty database",
+        "pt-BR": "Testa com linhas que já existem, e não só com um banco vazio",
+        "es": "Prueba con filas que ya existen, y no solo con una base de datos vacía"
+      },
+      {
+        "en": "Never edits a migration that already ran in another place",
+        "pt-BR": "Nunca edita uma migração que já rodou em outro lugar",
+        "es": "Nunca edita una migración que ya se ejecutó en otro lugar"
+      }
+    ]
+  },
+  {
+    "id": "question-junior-07",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m05.adding-login",
+      "m05.secrets-of-the-service"
+    ],
+    "question": {
+      "en": "How should a service keep the passwords of its users, and why is encrypting them not a good answer?",
+      "pt-BR": "Como um serviço deve guardar as senhas dos usuários, e por que criptografá-las não é uma boa resposta?",
+      "es": "¿Cómo debe guardar un servicio las contraseñas de sus usuarios, y por qué cifrarlas no es una buena respuesta?"
+    },
+    "answer": {
+      "en": "The service should not be able to read them. Encryption can be undone by whoever has the key, so one stolen server gives every password. I keep a hash, which goes in one direction, made by a function that is slow on purpose, such as scrypt, Argon2 or bcrypt. A fast function like SHA-256 would let someone with a copy of the table try a very large number of guesses each second.\n\nEach password also receives its own salt, a random value kept beside the hash. Two people with the same password then have different rows, and a table of ready answers is useless. At the login I calculate again with the same salt and compare.\n\nThe rest matters as much. The password never enters a log or an error, and a wrong name and a wrong password receive the same answer. The slow function costs memory and time in my own service too, so I measure it. If the company already has an identity provider, I would rather not keep passwords at all.",
+      "pt-BR": "O serviço não deveria conseguir lê-las. A criptografia pode ser desfeita por quem tem a chave, então um servidor roubado entrega todas as senhas. Eu guardo um hash, que vai em uma direção só, feito por uma função lenta de propósito, como scrypt, Argon2 ou bcrypt. Uma função rápida como SHA-256 deixaria alguém com uma cópia da tabela tentar um número enorme de palpites por segundo.\n\nCada senha também recebe o próprio sal, um valor aleatório guardado ao lado do hash. Duas pessoas com a mesma senha ficam com linhas diferentes, e uma tabela de respostas prontas não serve para nada. No login eu calculo de novo com o mesmo sal e comparo.\n\nO resto importa tanto quanto. A senha nunca entra em um log ou em um erro, e um nome errado e uma senha errada recebem a mesma resposta. A função lenta também custa memória e tempo no meu próprio serviço, então eu meço. Se a empresa já tem um provedor de identidade, prefiro nem guardar senhas.",
+      "es": "El servicio no debería poder leerlas. El cifrado lo puede deshacer quien tiene la clave, así que un servidor robado entrega todas las contraseñas. Guardo un hash, que va en una sola dirección, hecho por una función lenta a propósito, como scrypt, Argon2 o bcrypt. Una función rápida como SHA-256 dejaría a alguien con una copia de la tabla probar un número enorme de intentos por segundo.\n\nCada contraseña recibe además su propia sal, un valor aleatorio guardado junto al hash. Dos personas con la misma contraseña tienen entonces filas distintas, y una tabla de respuestas ya hechas no sirve de nada. En el inicio de sesión calculo otra vez con la misma sal y comparo.\n\nEl resto importa igual. La contraseña nunca entra en un log ni en un error, y un nombre incorrecto y una contraseña incorrecta reciben la misma respuesta. La función lenta también cuesta memoria y tiempo en mi propio servicio, así que la mido. Si la empresa ya tiene un proveedor de identidad, prefiero no guardar contraseñas."
+    },
+    "rubric": [
+      {
+        "en": "Explains one direction, in contrast with something that a key can undo",
+        "pt-BR": "Explica a direção única, em contraste com algo que uma chave desfaz",
+        "es": "Explica la dirección única, en contraste con algo que una clave deshace"
+      },
+      {
+        "en": "Asks for a slow function and says against what",
+        "pt-BR": "Pede uma função lenta e diz contra o quê",
+        "es": "Pide una función lenta y dice contra qué"
+      },
+      {
+        "en": "Says what the salt solves",
+        "pt-BR": "Diz o que o sal resolve",
+        "es": "Dice qué resuelve la sal"
+      },
+      {
+        "en": "Keeps the password out of logs and errors, or prefers not to keep it at all",
+        "pt-BR": "Deixa a senha fora de logs e erros, ou prefere nem guardá-la",
+        "es": "Deja la contraseña fuera de logs y errores, o prefiere no guardarla"
+      }
+    ]
+  },
+  {
+    "id": "question-junior-08",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m06.judging-the-suite",
+      "m00.working-rhythm"
+    ],
+    "question": {
+      "en": "All the tests of a project pass. What does that prove, and how do you find out whether they are good tests?",
+      "pt-BR": "Todos os testes de um projeto passam. O que isso prova, e como você descobre se são bons testes?",
+      "es": "Todas las pruebas de un proyecto pasan. ¿Qué demuestra eso, y cómo averiguas si son buenas pruebas?"
+    },
+    "answer": {
+      "en": "It proves only that the code does what those tests ask, in the cases that someone remembered. An empty suite also passes. So I ask another question: if the code were wrong, would someone notice?\n\nThe simplest way to know is to see the test fail. When I repair a defect, I write the test first and run it while the defect is still there. For a suite that already exists, I choose a rule that would cost money, break it on purpose, and run the tests. In my project I took the lock out of the sale, and the common tests stayed green, because they send one request at a time. A test with two requests was missing.\n\nI also read what each test compares. \"The status is 200\" says little if the balance in the database is wrong. Coverage helps me find code that nobody runs, but it counts a line even when no test looks at its result. How far to go depends on the risk: I do not break every line, only what would hurt.",
+      "pt-BR": "Isso prova só que o código faz o que aqueles testes pedem, nos casos de que alguém se lembrou. Uma suíte vazia também passa. Então faço outra pergunta: se o código estivesse errado, alguém perceberia?\n\nO jeito mais simples de saber é ver o teste falhar. Quando conserto um defeito, escrevo o teste antes e o executo enquanto o defeito ainda está lá. Para uma suíte que já existe, escolho uma regra que custaria dinheiro, quebro de propósito e executo os testes. No meu projeto tirei a trava da venda, e os testes comuns continuaram verdes, porque mandam uma requisição por vez. Faltava um teste com duas requisições.\n\nTambém leio o que cada teste compara. \"O status é 200\" diz pouco se o saldo no banco está errado. A cobertura me ajuda a achar código que ninguém executa, mas conta uma linha mesmo quando nenhum teste olha o resultado dela. Até onde ir depende do risco: não quebro todas as linhas, só o que doeria.",
+      "es": "Demuestra solo que el código hace lo que piden esas pruebas, en los casos que alguien recordó. Una suite vacía también pasa. Así que hago otra pregunta: si el código estuviera mal, ¿alguien lo notaría?\n\nLa manera más simple de saberlo es ver fallar la prueba. Cuando reparo un defecto, escribo la prueba antes y la ejecuto mientras el defecto sigue allí. Para una suite que ya existe, elijo una regla que costaría dinero, la rompo a propósito y ejecuto las pruebas. En mi proyecto quité el bloqueo de la venta, y las pruebas comunes siguieron en verde, porque envían una petición a la vez. Faltaba una prueba con dos peticiones.\n\nTambién leo lo que compara cada prueba. \"El estado es 200\" dice poco si el saldo en la base de datos está mal. La cobertura me ayuda a encontrar código que nadie ejecuta, pero cuenta una línea aunque ninguna prueba mire su resultado. Hasta dónde llegar depende del riesgo: no rompo todas las líneas, solo lo que dolería."
+    },
+    "rubric": [
+      {
+        "en": "Says that green means only the cases that someone wrote",
+        "pt-BR": "Diz que o verde vale só para os casos que alguém escreveu",
+        "es": "Dice que el verde vale solo para los casos que alguien escribió"
+      },
+      {
+        "en": "Sees the test fail, or breaks the code on purpose",
+        "pt-BR": "Vê o teste falhar, ou quebra o código de propósito",
+        "es": "Ve fallar la prueba, o rompe el código a propósito"
+      },
+      {
+        "en": "Checks the result, such as the balance, and not only the status",
+        "pt-BR": "Confere o resultado, como o saldo, e não só o status",
+        "es": "Comprueba el resultado, como el saldo, y no solo el estado"
+      },
+      {
+        "en": "Gives coverage its real value and chooses by risk",
+        "pt-BR": "Dá à cobertura o valor real dela e escolhe pelo risco",
+        "es": "Da a la cobertura su valor real y elige por el riesgo"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-01",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m04.simultaneous-requests",
+      "m06.testing-simultaneous-requests"
+    ],
+    "question": {
+      "en": "Compare a lock on the row with an optimistic check, such as a version number. When do you use each one?",
+      "pt-BR": "Compare uma trava na linha com uma conferência otimista, como um número de versão. Quando você usa cada uma?",
+      "es": "Compara un bloqueo de la fila con una comprobación optimista, como un número de versión. ¿Cuándo usas cada uno?"
+    },
+    "answer": {
+      "en": "With a lock, I read the row with `FOR UPDATE`, and whoever comes later waits until my transaction ends. With an optimistic check, nobody waits: I read the row and its version, and I write only if the version is still the same. If not, someone changed it first, and I must decide again.\n\nI choose by two things: how often two people want the same row, and how long the decision takes. In a sale, the decision takes milliseconds, and at a busy hour many tills want the same product. A short lock is simple there: each one waits and then sees the true number. With the optimistic check, many would fail and try again.\n\nWhen a person opens a form and saves it ten minutes later, a lock would be terrible, because a connection and a row would wait for a human. There I use the version, and I show \"someone changed this, look again\". In both cases I test with an order that I control, and the locks of several rows always follow the same order.",
+      "pt-BR": "Com uma trava, leio a linha com `FOR UPDATE`, e quem chega depois espera até a minha transação terminar. Com uma conferência otimista, ninguém espera: leio a linha e a versão dela, e escrevo só se a versão ainda for a mesma. Se não for, alguém mudou antes, e preciso decidir de novo.\n\nEscolho por duas coisas: com que frequência duas pessoas querem a mesma linha, e quanto tempo a decisão leva. Em uma venda, a decisão leva milissegundos, e em uma hora cheia muitos caixas querem o mesmo produto. Uma trava curta é simples ali: cada um espera e depois vê o número verdadeiro. Com a conferência otimista, muitos falhariam e tentariam de novo.\n\nQuando uma pessoa abre um formulário e salva dez minutos depois, uma trava seria terrível, porque uma conexão e uma linha esperariam por um ser humano. Ali uso a versão, e mostro \"alguém mudou isto, olhe de novo\". Nos dois casos testo com uma ordem que eu controlo, e as travas de várias linhas seguem sempre a mesma ordem.",
+      "es": "Con un bloqueo, leo la fila con `FOR UPDATE`, y quien llega después espera hasta que termina mi transacción. Con una comprobación optimista, nadie espera: leo la fila y su versión, y escribo solo si la versión sigue siendo la misma. Si no, alguien la cambió antes, y debo decidir otra vez.\n\nElijo por dos cosas: con qué frecuencia dos personas quieren la misma fila, y cuánto tarda la decisión. En una venta, la decisión tarda milisegundos, y en una hora de mucho trabajo muchas cajas quieren el mismo producto. Un bloqueo corto es simple allí: cada uno espera y después ve el número verdadero. Con la comprobación optimista, muchos fallarían y lo intentarían otra vez.\n\nCuando una persona abre un formulario y lo guarda diez minutos después, un bloqueo sería terrible, porque una conexión y una fila esperarían a un ser humano. Allí uso la versión, y muestro \"alguien cambió esto, mira otra vez\". En los dos casos pruebo con un orden que yo controlo, y los bloqueos de varias filas siguen siempre el mismo orden."
+    },
+    "rubric": [
+      {
+        "en": "Says who waits and who tries again in each one",
+        "pt-BR": "Diz quem espera e quem tenta de novo em cada uma",
+        "es": "Dice quién espera y quién lo intenta otra vez en cada uno"
+      },
+      {
+        "en": "Decides by how often people collide and by how long the decision takes",
+        "pt-BR": "Decide pela frequência das colisões e pela duração da decisão",
+        "es": "Decide por la frecuencia de los choques y por la duración de la decisión"
+      },
+      {
+        "en": "Never holds a lock while a person thinks",
+        "pt-BR": "Nunca segura uma trava enquanto uma pessoa pensa",
+        "es": "Nunca mantiene un bloqueo mientras una persona piensa"
+      },
+      {
+        "en": "Mentions the order of the locks or a test of the simultaneous case",
+        "pt-BR": "Menciona a ordem das travas ou um teste do caso simultâneo",
+        "es": "Menciona el orden de los bloqueos o una prueba del caso simultáneo"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-02",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m04.safe-retries",
+      "m03.rules-in-the-database"
+    ],
+    "question": {
+      "en": "A client may send the same request twice. When is a unique constraint enough, and when do you need an idempotency key?",
+      "pt-BR": "Um cliente pode mandar a mesma requisição duas vezes. Quando uma restrição única basta, e quando você precisa de uma chave de idempotência?",
+      "es": "Un cliente puede enviar la misma petición dos veces. ¿Cuándo basta una restricción única, y cuándo necesitas una clave de idempotencia?"
+    },
+    "answer": {
+      "en": "I ask whether two equal requests can both be real. Two products with the same code cannot, so a unique constraint stops the second one. The client receives a 409, reads that the product exists, and nothing was duplicated.\n\nTwo sales of 10 lamps can both be real: two customers wanted the same thing. Only the client knows that it is repeating, so it sends an `Idempotency-Key`, a new one for each intention and the same one in each repetition. I save the key, the request and the answer in the same transaction as the sale. The repetition receives the first answer, and not an error, which is the other advantage over the constraint. The same key with another body is refused.\n\nThe key is also protected by a unique constraint, so one is built on top of the other. The cost is a table that grows and a decision about how long to keep it. If the client already has a natural number, such as an order line, I would use that with a constraint.",
+      "pt-BR": "Pergunto se duas requisições iguais podem ser as duas reais. Dois produtos com o mesmo código não podem, então uma restrição única para o segundo. O cliente recebe um 409, lê que o produto existe, e nada foi duplicado.\n\nDuas vendas de 10 lâmpadas podem ser as duas reais: dois clientes queriam a mesma coisa. Só o cliente sabe que está repetindo, então ele manda uma `Idempotency-Key`, nova para cada intenção e a mesma em cada repetição. Salvo a chave, a requisição e a resposta na mesma transação da venda. A repetição recebe a primeira resposta, e não um erro, que é a outra vantagem sobre a restrição. A mesma chave com outro corpo é recusada.\n\nA chave também é protegida por uma restrição única, então uma é construída sobre a outra. O custo é uma tabela que cresce e uma decisão sobre quanto tempo guardá-la. Se o cliente já tem um número natural, como a linha de um pedido, eu usaria esse número com uma restrição.",
+      "es": "Pregunto si dos peticiones iguales pueden ser reales las dos. Dos productos con el mismo código no pueden, así que una restricción única detiene el segundo. El cliente recibe un 409, lee que el producto existe, y nada se duplicó.\n\nDos ventas de 10 lámparas pueden ser reales las dos: dos clientes querían lo mismo. Solo el cliente sabe que está repitiendo, así que envía una `Idempotency-Key`, nueva para cada intención y la misma en cada repetición. Guardo la clave, la petición y la respuesta en la misma transacción que la venta. La repetición recibe la primera respuesta, y no un error, que es la otra ventaja sobre la restricción. La misma clave con otro cuerpo se rechaza.\n\nLa clave también está protegida por una restricción única, así que una se construye sobre la otra. El costo es una tabla que crece y una decisión sobre cuánto tiempo guardarla. Si el cliente ya tiene un número natural, como la línea de un pedido, usaría ese número con una restricción."
+    },
+    "rubric": [
+      {
+        "en": "Asks whether two equal requests can both be real",
+        "pt-BR": "Pergunta se duas requisições iguais podem ser as duas reais",
+        "es": "Pregunta si dos peticiones iguales pueden ser reales las dos"
+      },
+      {
+        "en": "Saves the key in the same transaction as the change",
+        "pt-BR": "Salva a chave na mesma transação da mudança",
+        "es": "Guarda la clave en la misma transacción que el cambio"
+      },
+      {
+        "en": "Compares what the client receives the second time in each solution",
+        "pt-BR": "Compara o que o cliente recebe na segunda vez em cada solução",
+        "es": "Compara lo que recibe el cliente la segunda vez en cada solución"
+      },
+      {
+        "en": "Refuses the same key with another body, or says how long the key is kept",
+        "pt-BR": "Recusa a mesma chave com outro corpo, ou diz quanto tempo a chave é guardada",
+        "es": "Rechaza la misma clave con otro cuerpo, o dice cuánto tiempo se guarda la clave"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-03",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m04.lists-and-reports",
+      "m03.indexes-with-evidence"
+    ],
+    "question": {
+      "en": "A list grows every day. Compare pages by number, with `OFFSET`, and pages that continue from the last item. Which one do you choose?",
+      "pt-BR": "Uma lista cresce todo dia. Compare páginas por número, com `OFFSET`, e páginas que continuam do último item. Qual você escolhe?",
+      "es": "Una lista crece cada día. Compara páginas por número, con `OFFSET`, y páginas que continúan desde el último elemento. ¿Cuál eliges?"
+    },
+    "answer": {
+      "en": "With `OFFSET`, the client asks for page 5, and the database reads and throws away everything before it. A page far from the start costs more, and when a new line enters at the top, every line moves one place, so the client sees the last item of a page again at the beginning of the next one.\n\nIn the other way, called keyset, the client sends the last item that it saw, and the query asks for what comes after it: `WHERE id < 120 ORDER BY id DESC LIMIT 50`. With an index on that column, a far page costs almost the same as the first one, and new lines do not move anything. The order needs a unique column, or two lines with the same value could be lost between pages.\n\nI lose the jump to page 37 and the total of pages. For the history of a stock I choose keyset, because people go back in time step by step. For a small administrative table that rarely changes, page numbers are fine and simpler.",
+      "pt-BR": "Com `OFFSET`, o cliente pede a página 5, e o banco lê e joga fora tudo o que vem antes. Uma página longe do começo custa mais, e quando uma linha nova entra no topo, todas as linhas andam uma posição, então o cliente vê o último item de uma página de novo no começo da próxima.\n\nDo outro jeito, chamado keyset, o cliente manda o último item que viu, e a consulta pede o que vem depois dele: `WHERE id < 120 ORDER BY id DESC LIMIT 50`. Com um índice nessa coluna, uma página distante custa quase o mesmo que a primeira, e linhas novas não deslocam nada. A ordem precisa de uma coluna única, ou duas linhas com o mesmo valor poderiam se perder entre páginas.\n\nPerco o salto para a página 37 e o total de páginas. Para o histórico de um estoque escolho keyset, porque as pessoas voltam no tempo passo a passo. Para uma tabela administrativa pequena que quase não muda, números de página servem e são mais simples.",
+      "es": "Con `OFFSET`, el cliente pide la página 5, y la base de datos lee y descarta todo lo anterior. Una página lejos del principio cuesta más, y cuando una línea nueva entra arriba, todas las líneas se mueven un lugar, así que el cliente ve el último elemento de una página otra vez al principio de la siguiente.\n\nDe la otra manera, llamada keyset, el cliente envía el último elemento que vio, y la consulta pide lo que viene después: `WHERE id < 120 ORDER BY id DESC LIMIT 50`. Con un índice en esa columna, una página lejana cuesta casi lo mismo que la primera, y las líneas nuevas no mueven nada. El orden necesita una columna única, o dos líneas con el mismo valor se podrían perder entre páginas.\n\nPierdo el salto a la página 37 y el total de páginas. Para el historial de unas existencias elijo keyset, porque la gente vuelve atrás en el tiempo paso a paso. Para una tabla administrativa pequeña que casi no cambia, los números de página sirven y son más simples."
+    },
+    "rubric": [
+      {
+        "en": "Explains a repeated or lost line when the list changes between pages",
+        "pt-BR": "Explica uma linha repetida ou perdida quando a lista muda entre as páginas",
+        "es": "Explica una línea repetida o perdida cuando la lista cambia entre páginas"
+      },
+      {
+        "en": "Explains why a page far from the start costs more with an offset",
+        "pt-BR": "Explica por que uma página longe do começo custa mais com um deslocamento",
+        "es": "Explica por qué una página lejos del principio cuesta más con un desplazamiento"
+      },
+      {
+        "en": "Asks for an order without ties, and an index for it",
+        "pt-BR": "Pede uma ordem sem empates, e um índice para ela",
+        "es": "Pide un orden sin empates, y un índice para él"
+      },
+      {
+        "en": "Says what is lost and when page numbers are good enough",
+        "pt-BR": "Diz o que se perde e quando números de página bastam",
+        "es": "Dice qué se pierde y cuándo bastan los números de página"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-04",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m03.indexes-with-evidence",
+      "m08.diagnosing-a-failure"
+    ],
+    "question": {
+      "en": "A report that took one second now takes twenty. Walk me through what you do before you create an index.",
+      "pt-BR": "Um relatório que levava um segundo agora leva vinte. Conte o que você faz antes de criar um índice.",
+      "es": "Un informe que tardaba un segundo ahora tarda veinte. Cuéntame qué haces antes de crear un índice."
+    },
+    "answer": {
+      "en": "First I check that the query is really the slow part, and that it is slow every time. The log has the duration of each request, so I can see when it began and whether other routes became slow too. If everything is slow, or if it is slow only at some hours, I look for a lock or a busy machine before I look at the query.\n\nThen I run the query with `EXPLAIN (ANALYZE, BUFFERS)`, in a copy with as many rows as the real one, because with ten rows the plan is another. I look for the step that reads far more lines than it returns. Often the repair is in the query: it reads two years to show one month.\n\nIf one selective condition reads the whole table, I create the index in the copy, measure again and keep the two plans in the pull request. An index takes space, and every insert pays for it. If the report runs once a month, twenty seconds may even be acceptable, and I would ask.",
+      "pt-BR": "Primeiro confiro se a consulta é mesmo a parte lenta, e se é lenta sempre. O log tem a duração de cada requisição, então consigo ver quando começou e se outras rotas também ficaram lentas. Se tudo está lento, ou se é lento só em algumas horas, procuro uma trava ou uma máquina ocupada antes de olhar para a consulta.\n\nDepois executo a consulta com `EXPLAIN (ANALYZE, BUFFERS)`, em uma cópia com tantas linhas quanto o banco real, porque com dez linhas o plano é outro. Procuro o passo que lê muito mais linhas do que devolve. Muitas vezes o conserto está na consulta: ela lê dois anos para mostrar um mês.\n\nSe uma condição seletiva lê a tabela inteira, crio o índice na cópia, meço de novo e guardo os dois planos no pull request. Um índice ocupa espaço, e toda inserção paga por ele. Se o relatório roda uma vez por mês, vinte segundos podem até ser aceitáveis, e eu perguntaria.",
+      "es": "Primero compruebo que la consulta es de verdad la parte lenta, y que es lenta siempre. El log tiene la duración de cada petición, así que puedo ver cuándo empezó y si otras rutas también se volvieron lentas. Si todo está lento, o si es lento solo a algunas horas, busco un bloqueo o una máquina ocupada antes de mirar la consulta.\n\nDespués ejecuto la consulta con `EXPLAIN (ANALYZE, BUFFERS)`, en una copia con tantas filas como la real, porque con diez filas el plan es otro. Busco el paso que lee muchas más filas de las que devuelve. Muchas veces la reparación está en la consulta: lee dos años para mostrar un mes.\n\nSi una condición selectiva lee toda la tabla, creo el índice en la copia, mido otra vez y guardo los dos planes en el pull request. Un índice ocupa espacio, y cada inserción lo paga. Si el informe se ejecuta una vez al mes, veinte segundos hasta pueden ser aceptables, y yo preguntaría."
+    },
+    "rubric": [
+      {
+        "en": "Confirms with evidence which part is slow, and since when",
+        "pt-BR": "Confirma com evidência qual parte é lenta, e desde quando",
+        "es": "Confirma con evidencia qué parte es lenta, y desde cuándo"
+      },
+      {
+        "en": "Reads a real plan with a realistic number of rows",
+        "pt-BR": "Lê um plano real com um número realista de linhas",
+        "es": "Lee un plan real con un número realista de filas"
+      },
+      {
+        "en": "Considers a lock or a change in the query before the index",
+        "pt-BR": "Considera uma trava ou uma mudança na consulta antes do índice",
+        "es": "Considera un bloqueo o un cambio en la consulta antes del índice"
+      },
+      {
+        "en": "Measures again and names what the index costs",
+        "pt-BR": "Mede de novo e cita o que o índice custa",
+        "es": "Mide otra vez y nombra lo que cuesta el índice"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-05",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m02.contract-and-compatibility",
+      "m06.testing-the-contract"
+    ],
+    "question": {
+      "en": "How do you know whether a change in an API breaks its clients, and how do you deliver one that does?",
+      "pt-BR": "Como você sabe se uma mudança em uma API quebra os clientes, e como entrega uma que quebra?",
+      "es": "¿Cómo sabes si un cambio en una API rompe a sus clientes, y cómo entregas uno que sí los rompe?"
+    },
+    "answer": {
+      "en": "I imagine a client that was written last month and will not change. What it sends today must still be accepted, and what it reads today must still be there, with the same meaning. So a new optional field or a new operation is compatible. Removing or renaming a field, making a field required or lowering a limit is not.\n\nA tool can compare the old contract with the new one in the pipeline. But it compares the shape. If `expires_in` changes from seconds to minutes, the type is the same and every client breaks in silence. For the meaning I need a person who reads the difference.\n\nWhen I must break something, I first ask whether I can add in place of changing: a new field beside the old one. If not, the new behavior goes to a new address, such as `/v2`, and the old one continues with a date for its end, and I measure who still uses it. With a single client in the same repository, I would simply change both together.",
+      "pt-BR": "Imagino um cliente que foi escrito no mês passado e não vai mudar. O que ele manda hoje precisa continuar aceito, e o que ele lê hoje precisa continuar lá, com o mesmo significado. Então um campo opcional novo ou uma operação nova é compatível. Tirar ou renomear um campo, tornar um campo obrigatório ou baixar um limite não é.\n\nUma ferramenta pode comparar o contrato antigo com o novo no pipeline. Mas ela compara a forma. Se `expires_in` passa de segundos para minutos, o tipo é o mesmo e todos os clientes quebram em silêncio. Para o significado preciso de uma pessoa que leia a diferença.\n\nQuando preciso quebrar algo, pergunto primeiro se posso acrescentar em vez de mudar: um campo novo ao lado do antigo. Se não, o comportamento novo vai para um endereço novo, como `/v2`, e o antigo continua com uma data para acabar, e eu meço quem ainda o usa. Com um único cliente no mesmo repositório, eu simplesmente mudaria os dois juntos.",
+      "es": "Imagino un cliente que se escribió el mes pasado y no va a cambiar. Lo que envía hoy se debe seguir aceptando, y lo que lee hoy debe seguir allí, con el mismo significado. Así que un campo opcional nuevo o una operación nueva es compatible. Quitar o renombrar un campo, hacer obligatorio un campo o bajar un límite no lo es.\n\nUna herramienta puede comparar el contrato antiguo con el nuevo en el pipeline. Pero compara la forma. Si `expires_in` pasa de segundos a minutos, el tipo es el mismo y todos los clientes se rompen en silencio. Para el significado necesito una persona que lea la diferencia.\n\nCuando debo romper algo, primero pregunto si puedo añadir en lugar de cambiar: un campo nuevo junto al antiguo. Si no, el comportamiento nuevo va a una dirección nueva, como `/v2`, y la antigua continúa con una fecha para su fin, y mido quién la usa todavía. Con un único cliente en el mismo repositorio, simplemente cambiaría los dos juntos."
+    },
+    "rubric": [
+      {
+        "en": "Reasons from an old client that will not change",
+        "pt-BR": "Raciocina a partir de um cliente antigo que não vai mudar",
+        "es": "Razona a partir de un cliente antiguo que no va a cambiar"
+      },
+      {
+        "en": "Gives one compatible change and one that breaks",
+        "pt-BR": "Dá uma mudança compatível e uma que quebra",
+        "es": "Da un cambio compatible y uno que rompe"
+      },
+      {
+        "en": "Says that a change of meaning escapes a tool",
+        "pt-BR": "Diz que uma mudança de significado escapa de uma ferramenta",
+        "es": "Dice que un cambio de significado escapa a una herramienta"
+      },
+      {
+        "en": "Has a way to deliver it: add beside, a new version, a date and a measure of the use",
+        "pt-BR": "Tem um jeito de entregar: acrescentar ao lado, versão nova, data e medida do uso",
+        "es": "Tiene una manera de entregarlo: añadir al lado, versión nueva, fecha y medida del uso"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-06",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m08.logs-that-answer-questions",
+      "m05.secrets-of-the-service"
+    ],
+    "question": {
+      "en": "What do you write in the log of a backend service, and what do you never write there?",
+      "pt-BR": "O que você escreve no log de um serviço de backend, e o que nunca escreve lá?",
+      "es": "¿Qué escribes en el log de un servicio de backend, y qué no escribes nunca?"
+    },
+    "answer": {
+      "en": "I start from the question that someone will ask: \"it failed for me at ten o'clock, why?\". For that I want one line for each request, in a format that a program can read, with the time, the method, the route, the status, the duration and a number that identifies the request. The client receives the same number, so a complaint leads to one line. When something fails inside, a second line has the kind of error and the place, with the same number.\n\nI never write passwords, tokens, the body of a request or a header of authorization. I also avoid names, emails and the address with its values, because a search or a code may be personal. I write the pattern of the route and the number of the user.\n\nThere is a price: some questions have no answer in the log, such as which product was refused. I add a field when a real question needs it. And 409 is not an error for me, or soon nobody looks at the errors.",
+      "pt-BR": "Começo pela pergunta que alguém vai fazer: \"falhou para mim às dez horas, por quê?\". Para isso quero uma linha para cada requisição, em um formato que um programa consiga ler, com o horário, o método, a rota, o status, a duração e um número que identifica a requisição. O cliente recebe o mesmo número, então uma reclamação leva a uma linha. Quando algo falha por dentro, uma segunda linha tem o tipo do erro e o lugar, com o mesmo número.\n\nNunca escrevo senhas, tokens, o corpo de uma requisição nem um cabeçalho de autorização. Também evito nomes, e-mails e o endereço com os valores, porque uma busca ou um código pode ser pessoal. Escrevo o padrão da rota e o número do usuário.\n\nHá um preço: algumas perguntas não têm resposta no log, como qual produto foi recusado. Acrescento um campo quando uma pergunta real precisa dele. E 409 não é um erro para mim, ou logo ninguém olha para os erros.",
+      "es": "Empiezo por la pregunta que alguien va a hacer: \"me falló a las diez, ¿por qué?\". Para eso quiero una línea por cada petición, en un formato que un programa pueda leer, con la hora, el método, la ruta, el estado, la duración y un número que identifica la petición. El cliente recibe el mismo número, así que una queja lleva a una línea. Cuando algo falla por dentro, una segunda línea tiene el tipo del error y el lugar, con el mismo número.\n\nNunca escribo contraseñas, tokens, el cuerpo de una petición ni un encabezado de autorización. También evito nombres, correos y la dirección con sus valores, porque una búsqueda o un código puede ser personal. Escribo el patrón de la ruta y el número del usuario.\n\nHay un precio: algunas preguntas no tienen respuesta en el log, como qué producto se rechazó. Añado un campo cuando una pregunta real lo necesita. Y 409 no es un error para mí, o pronto nadie mira los errores."
+    },
+    "rubric": [
+      {
+        "en": "Starts from the questions that the log must answer",
+        "pt-BR": "Parte das perguntas que o log precisa responder",
+        "es": "Parte de las preguntas que el log debe responder"
+      },
+      {
+        "en": "Uses a number of the request that the client also receives",
+        "pt-BR": "Usa um número da requisição que o cliente também recebe",
+        "es": "Usa un número de la petición que el cliente también recibe"
+      },
+      {
+        "en": "Leaves out secrets and personal data, also in the address",
+        "pt-BR": "Deixa de fora segredos e dados pessoais, também no endereço",
+        "es": "Deja fuera secretos y datos personales, también en la dirección"
+      },
+      {
+        "en": "Admits what the log cannot answer, or separates refusals from errors",
+        "pt-BR": "Admite o que o log não responde, ou separa recusas de erros",
+        "es": "Admite lo que el log no responde, o separa rechazos de errores"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-07",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m07.configuration-per-environment",
+      "m07.an-image-for-stockhouse",
+      "m05.secrets-of-the-service"
+    ],
+    "question": {
+      "en": "The same image runs on your machine and in the shop. How do you handle what is different, and what happens when someone forgets a setting?",
+      "pt-BR": "A mesma imagem roda na sua máquina e na loja. Como você trata o que é diferente, e o que acontece quando alguém esquece uma configuração?",
+      "es": "La misma imagen corre en tu máquina y en la tienda. ¿Cómo manejas lo que es distinto, y qué pasa cuando alguien olvida una configuración?"
+    },
+    "answer": {
+      "en": "The image has the code and nothing about the place. What changes, such as the address of the database, comes from outside when the container starts. So what I tested is exactly what I deliver, and no password is inside something that is copied to a registry.\n\nI read all the settings in one place, at the start, and I check them there. If the address is missing or has a wrong format, the service stops with a message that names the variable and never shows its value.\n\nThe default deserves care, because it is what happens when someone forgets. In my project the strict side is the default: the public password of practice works only when someone writes that this is the practice environment. If the shop forgets the setting, it stays protected and refuses to start. The opposite default would open the shop in silence.\n\nFor the secret I prefer a file or a secret manager to a variable, because variables appear in more places. That depends on the platform.",
+      "pt-BR": "A imagem tem o código e nada sobre o lugar. O que muda, como o endereço do banco, vem de fora quando o container inicia. Assim, o que testei é exatamente o que entrego, e nenhuma senha está dentro de algo que é copiado para um registro.\n\nLeio todas as configurações em um lugar só, na partida, e confiro ali. Se o endereço falta ou tem um formato errado, o serviço para com uma mensagem que cita a variável e nunca mostra o valor.\n\nO padrão merece cuidado, porque ele é o que acontece quando alguém esquece. No meu projeto o lado rígido é o padrão: a senha pública de prática só funciona quando alguém escreve que aquele é o ambiente de prática. Se a loja esquece a configuração, ela continua protegida e se recusa a iniciar. O padrão contrário abriria a loja em silêncio.\n\nPara o segredo, prefiro um arquivo ou um gerenciador de segredos a uma variável, porque variáveis aparecem em mais lugares. Isso depende da plataforma.",
+      "es": "La imagen tiene el código y nada sobre el lugar. Lo que cambia, como la dirección de la base de datos, viene de fuera cuando arranca el contenedor. Así, lo que probé es exactamente lo que entrego, y ninguna contraseña está dentro de algo que se copia a un registro.\n\nLeo toda la configuración en un solo lugar, en el arranque, y la compruebo allí. Si la dirección falta o tiene un formato incorrecto, el servicio se detiene con un mensaje que nombra la variable y nunca muestra su valor.\n\nEl valor por defecto merece cuidado, porque es lo que ocurre cuando alguien olvida. En mi proyecto el lado estricto es el valor por defecto: la contraseña pública de práctica solo funciona cuando alguien escribe que ese es el entorno de práctica. Si la tienda olvida la configuración, sigue protegida y se niega a arrancar. El valor contrario abriría la tienda en silencio.\n\nPara el secreto, prefiero un archivo o un gestor de secretos a una variable, porque las variables aparecen en más lugares. Eso depende de la plataforma."
+    },
+    "rubric": [
+      {
+        "en": "Keeps one image, and brings from outside what changes",
+        "pt-BR": "Mantém uma imagem só, e traz de fora o que muda",
+        "es": "Mantiene una sola imagen, y trae de fuera lo que cambia"
+      },
+      {
+        "en": "Checks at the start, and names the variable without its value",
+        "pt-BR": "Confere na partida, e cita a variável sem o valor",
+        "es": "Comprueba en el arranque, y nombra la variable sin su valor"
+      },
+      {
+        "en": "Chooses the default by what happens when someone forgets",
+        "pt-BR": "Escolhe o padrão pelo que acontece quando alguém esquece",
+        "es": "Elige el valor por defecto por lo que ocurre cuando alguien olvida"
+      },
+      {
+        "en": "Keeps the secret out of the image and says where it lives",
+        "pt-BR": "Deixa o segredo fora da imagem e diz onde ele fica",
+        "es": "Deja el secreto fuera de la imagen y dice dónde vive"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-08",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m02.layers-and-dependencies",
+      "m04.business-rules-in-one-place",
+      "m02.choosing-between-options"
+    ],
+    "question": {
+      "en": "What do you gain by separating routes, rules and access to the database, and when is this separation too much?",
+      "pt-BR": "O que você ganha ao separar rotas, regras e acesso ao banco, e quando essa separação é demais?",
+      "es": "¿Qué ganas al separar rutas, reglas y acceso a la base de datos, y cuándo es demasiada esta separación?"
+    },
+    "answer": {
+      "en": "I gain a place for each kind of change. The route knows HTTP: it reads the request and gives the answer. The rule knows the business and receives plain values, so I test \"units set aside cannot be sold\" in milliseconds, without a server. The part of the database knows the transaction and the locks. When a second door appears, such as a command or an import, it calls the same function, and the rule is not copied.\n\nWhat makes it real is a direction: the rules import neither the web framework nor the database. I check that with a small test that reads the imports, because a folder with a nice name does not stop anyone.\n\nIt is too much when a layer only repeats the one below. In my project a simple query has no rule, so the route calls the function that reads, and nothing else is in the middle. For a script of fifty lines I would separate nothing. I add a layer when it takes away a real pain, and I write down why.",
+      "pt-BR": "Ganho um lugar para cada tipo de mudança. A rota conhece HTTP: lê a requisição e dá a resposta. A regra conhece o negócio e recebe valores simples, então testo \"unidades reservadas não podem ser vendidas\" em milissegundos, sem servidor. A parte do banco conhece a transação e as travas. Quando aparece uma segunda porta, como um comando ou uma importação, ela chama a mesma função, e a regra não é copiada.\n\nO que torna isso real é uma direção: as regras não importam nem o framework web nem o banco. Confiro isso com um teste pequeno que lê os imports, porque uma pasta com um nome bonito não segura ninguém.\n\nÉ demais quando uma camada só repete a de baixo. No meu projeto uma consulta simples não tem regra, então a rota chama a função que lê, e não há mais nada no meio. Para um script de cinquenta linhas, eu não separaria nada. Acrescento uma camada quando ela tira uma dor real, e anoto o motivo.",
+      "es": "Gano un lugar para cada tipo de cambio. La ruta conoce HTTP: lee la petición y da la respuesta. La regla conoce el negocio y recibe valores simples, así que pruebo \"las unidades reservadas no se pueden vender\" en milisegundos, sin servidor. La parte de la base de datos conoce la transacción y los bloqueos. Cuando aparece una segunda puerta, como un comando o una importación, llama a la misma función, y la regla no se copia.\n\nLo que lo hace real es una dirección: las reglas no importan ni el framework web ni la base de datos. Lo compruebo con una prueba pequeña que lee los imports, porque una carpeta con un nombre bonito no detiene a nadie.\n\nEs demasiado cuando una capa solo repite la de abajo. En mi proyecto una consulta simple no tiene regla, así que la ruta llama a la función que lee, y no hay nada más en medio. Para un script de cincuenta líneas, no separaría nada. Añado una capa cuando quita un dolor real, y anoto el motivo."
+    },
+    "rubric": [
+      {
+        "en": "Says what each part knows, with an example",
+        "pt-BR": "Diz o que cada parte conhece, com um exemplo",
+        "es": "Dice qué conoce cada parte, con un ejemplo"
+      },
+      {
+        "en": "Links the separation to a concrete gain, such as a fast test or a second door",
+        "pt-BR": "Liga a separação a um ganho concreto, como um teste rápido ou uma segunda porta",
+        "es": "Relaciona la separación con una ganancia concreta, como una prueba rápida o una segunda puerta"
+      },
+      {
+        "en": "Names the direction of the dependencies and a way to check it",
+        "pt-BR": "Cita a direção das dependências e um jeito de conferi-la",
+        "es": "Nombra la dirección de las dependencias y una manera de comprobarla"
+      },
+      {
+        "en": "Recognizes a layer that only repeats another one",
+        "pt-BR": "Reconhece uma camada que só repete outra",
+        "es": "Reconoce una capa que solo repite otra"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-01",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m07.going-back",
+      "m03.changing-a-table-in-use",
+      "m07.from-commit-to-version"
+    ],
+    "question": {
+      "en": "A new version has a defect in production. How do you decide between going back and going forward with a fix?",
+      "pt-BR": "Uma versão nova tem um defeito em produção. Como você decide entre voltar e seguir em frente com um conserto?",
+      "es": "Una versión nueva tiene un defecto en producción. ¿Cómo decides entre volver atrás y seguir adelante con una corrección?"
+    },
+    "answer": {
+      "en": "First I ask what it costs right now, and to whom. If people cannot sell, I want the fastest safe step, and I look for the cause later. Going back to the previous image is usually that step, because it was already tested and running yesterday.\n\nThe question that decides is the data. The old version must be able to read what the new one wrote. If the release only added a nullable column, the old code ignores it. If it already wrote rows with a state that the old code does not know, going back changes one defect for another. Undoing the migration is the last option, since it can delete what customers did after the release.\n\nSo I go forward when the way back is closed, when the defect is small, or when the cause is clear and the fix is one line with a test.\n\nWhat I really want is to decide this before the release: each migration works with two versions, new values are read before anyone writes them, and the way back was rehearsed.",
+      "pt-BR": "Primeiro pergunto quanto isso custa agora, e para quem. Se as pessoas não conseguem vender, quero o passo seguro mais rápido, e procuro a causa depois. Voltar para a imagem anterior costuma ser esse passo, porque ela já foi testada e estava no ar ontem.\n\nA pergunta que decide é a dos dados. A versão antiga precisa conseguir ler o que a nova escreveu. Se a entrega só acrescentou uma coluna opcional, o código antigo a ignora. Se ela já escreveu linhas com um estado que o código antigo não conhece, voltar troca um defeito por outro. Desfazer a migração é a última opção, já que pode apagar o que os clientes fizeram depois da entrega.\n\nEntão sigo em frente quando o caminho de volta está fechado, quando o defeito é pequeno, ou quando a causa é clara e o conserto é uma linha com um teste.\n\nO que quero mesmo é decidir isso antes da entrega: cada migração funciona com duas versões, valores novos são lidos antes que alguém os escreva, e a volta foi ensaiada.",
+      "es": "Primero pregunto cuánto cuesta ahora, y a quién. Si la gente no puede vender, quiero el paso seguro más rápido, y busco la causa después. Volver a la imagen anterior suele ser ese paso, porque ya se probó y estaba activa ayer.\n\nLa pregunta que decide es la de los datos. La versión antigua debe poder leer lo que escribió la nueva. Si la entrega solo añadió una columna opcional, el código antiguo la ignora. Si ya escribió filas con un estado que el código antiguo no conoce, volver cambia un defecto por otro. Deshacer la migración es la última opción, ya que puede borrar lo que los clientes hicieron después de la entrega.\n\nAsí que sigo adelante cuando el camino de vuelta está cerrado, cuando el defecto es pequeño, o cuando la causa es clara y la corrección es una línea con una prueba.\n\nLo que de verdad quiero es decidir esto antes de la entrega: cada migración funciona con dos versiones, los valores nuevos se leen antes de que alguien los escriba, y la vuelta se ensayó."
+    },
+    "rubric": [
+      {
+        "en": "Begins with the harm now, and separates stopping it from finding the cause",
+        "pt-BR": "Começa pelo dano de agora, e separa contê-lo de achar a causa",
+        "es": "Empieza por el daño de ahora, y separa contenerlo de encontrar la causa"
+      },
+      {
+        "en": "Asks whether the old version can read what the new one wrote",
+        "pt-BR": "Pergunta se a versão antiga consegue ler o que a nova escreveu",
+        "es": "Pregunta si la versión antigua puede leer lo que escribió la nueva"
+      },
+      {
+        "en": "Treats undoing the migration as a possible loss of data",
+        "pt-BR": "Trata desfazer a migração como uma possível perda de dados",
+        "es": "Trata deshacer la migración como una posible pérdida de datos"
+      },
+      {
+        "en": "Prepares the way back before the release",
+        "pt-BR": "Prepara o caminho de volta antes da entrega",
+        "es": "Prepara el camino de vuelta antes de la entrega"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-02",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m02.choosing-between-options",
+      "m04.transfers-and-transactions",
+      "m01.scope-and-non-goals"
+    ],
+    "question": {
+      "en": "Someone proposes a queue between the API and the stock, \"so that it scales\". How do you evaluate it?",
+      "pt-BR": "Alguém propõe uma fila entre a API e o estoque, \"para escalar\". Como você avalia?",
+      "es": "Alguien propone una cola entre la API y las existencias, \"para escalar\". ¿Cómo lo evalúas?"
+    },
+    "answer": {
+      "en": "I ask which problem we have today. With a synchronous call, the seller knows in the same second whether the sale was accepted, and one transaction protects the balance. That answer is a requirement here: the customer is at the counter. With a queue, the API can only say \"received\", and the refusal comes later, when the customer has already left.\n\nThe queue also brings work that nobody sees in the diagram: messages that arrive twice or out of order, a consumer that stopped, a place for the ones that always fail, and a new thing to watch.\n\nI would use it for what does not need an answer now: sending an email, updating a report, telling another system. There it protects the sale from someone else's failure, and I would record the message in the same transaction as the sale, so that neither exists without the other.\n\nBefore deciding, I would measure how many sales per second we have and how many one server supports. If the number is near, I reopen the discussion.",
+      "pt-BR": "Pergunto qual problema temos hoje. Com uma chamada síncrona, quem vende sabe no mesmo segundo se a venda foi aceita, e uma transação protege o saldo. Essa resposta é um requisito aqui: o cliente está no balcão. Com uma fila, a API só consegue dizer \"recebido\", e a recusa vem depois, quando o cliente já foi embora.\n\nA fila também traz um trabalho que ninguém vê no desenho: mensagens que chegam duas vezes ou fora de ordem, um consumidor que parou, um lugar para as que sempre falham, e mais uma coisa para vigiar.\n\nEu a usaria para o que não precisa de resposta agora: mandar um e-mail, atualizar um relatório, avisar outro sistema. Ali ela protege a venda da falha de outra parte, e eu gravaria a mensagem na mesma transação da venda, para que uma não exista sem a outra.\n\nAntes de decidir, eu mediria quantas vendas por segundo temos e quantas um servidor aguenta. Se o número estiver perto, reabro a discussão.",
+      "es": "Pregunto qué problema tenemos hoy. Con una llamada síncrona, quien vende sabe en el mismo segundo si la venta se aceptó, y una transacción protege el saldo. Esa respuesta es un requisito aquí: el cliente está en el mostrador. Con una cola, la API solo puede decir \"recibido\", y el rechazo llega después, cuando el cliente ya se fue.\n\nLa cola también trae un trabajo que nadie ve en el diagrama: mensajes que llegan dos veces o fuera de orden, un consumidor que se detuvo, un lugar para los que siempre fallan, y una cosa más que vigilar.\n\nLa usaría para lo que no necesita respuesta ahora: enviar un correo, actualizar un informe, avisar a otro sistema. Allí protege la venta del fallo de otra parte, y yo guardaría el mensaje en la misma transacción que la venta, para que uno no exista sin la otra.\n\nAntes de decidir, mediría cuántas ventas por segundo tenemos y cuántas soporta un servidor. Si el número está cerca, reabro la discusión."
+    },
+    "rubric": [
+      {
+        "en": "Asks for the present problem and a number before the solution",
+        "pt-BR": "Pede o problema de hoje e um número antes da solução",
+        "es": "Pide el problema de hoy y un número antes de la solución"
+      },
+      {
+        "en": "Says what the person loses when the answer comes later",
+        "pt-BR": "Diz o que a pessoa perde quando a resposta vem depois",
+        "es": "Dice qué pierde la persona cuando la respuesta llega después"
+      },
+      {
+        "en": "Lists the new failures: repeated, out of order, stopped, always failing",
+        "pt-BR": "Lista as falhas novas: repetida, fora de ordem, parada, que sempre falha",
+        "es": "Enumera los fallos nuevos: repetido, fuera de orden, detenido, que siempre falla"
+      },
+      {
+        "en": "Finds a place where the queue is the good choice",
+        "pt-BR": "Encontra um lugar em que a fila é a boa escolha",
+        "es": "Encuentra un lugar donde la cola es la buena elección"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-03",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m01.scope-and-non-goals",
+      "m01.vertical-slices",
+      "m01.estimating-and-replanning",
+      "m08.closing-version-one"
+    ],
+    "question": {
+      "en": "How do you decide what stays out of the first version of a product, and how do you defend that decision?",
+      "pt-BR": "Como você decide o que fica fora da primeira versão de um produto, e como defende essa decisão?",
+      "es": "¿Cómo decides qué queda fuera de la primera versión de un producto, y cómo defiendes esa decisión?"
+    },
+    "answer": {
+      "en": "I begin with the loss that made someone call us. In a stock project, two sellers had sold the same boxes, so the first version had to refuse a sale beyond the stock. Everything else is compared with that: if this is missing on the first day, does the loss continue?\n\nSome things look optional and are not. A history of each change was not requested, but without it nobody could explain a wrong number, and it cannot be added for the past. I keep in what is expensive or impossible to add later, and I take out what can be added without changing the rest.\n\nI defend it in writing, with three columns: what is out, why, and which sign makes us look again. I also say what people do in the meantime, because \"later\" without a way to work today is only a problem that I passed to them. If the client says that I am wrong about the order, I change the order, not the date in silence.",
+      "pt-BR": "Começo pela perda que fez alguém nos chamar. Em um projeto de estoque, duas pessoas tinham vendido as mesmas caixas, então a primeira versão precisava recusar uma venda além do estoque. Todo o resto é comparado com isso: se isto faltar no primeiro dia, a perda continua?\n\nAlgumas coisas parecem opcionais e não são. Ninguém pediu um histórico de cada mudança, mas sem ele ninguém explicaria um número errado, e ele não pode ser acrescentado para o passado. Mantenho dentro o que é caro ou impossível de acrescentar depois, e tiro o que pode entrar sem mudar o resto.\n\nDefendo por escrito, com três colunas: o que está fora, por quê, e qual sinal nos faz olhar de novo. Também digo o que as pessoas fazem enquanto isso, porque \"depois\" sem um jeito de trabalhar hoje é só um problema que passei para elas. Se o cliente diz que errei a ordem, mudo a ordem, e não a data em silêncio.",
+      "es": "Empiezo por la pérdida que hizo que alguien nos llamara. En un proyecto de existencias, dos personas habían vendido las mismas cajas, así que la primera versión debía rechazar una venta mayor que las existencias. Todo lo demás se compara con eso: si esto falta el primer día, ¿la pérdida continúa?\n\nAlgunas cosas parecen opcionales y no lo son. Nadie pidió un historial de cada cambio, pero sin él nadie explicaría un número incorrecto, y no se puede añadir para el pasado. Dejo dentro lo que es caro o imposible de añadir después, y saco lo que puede entrar sin cambiar el resto.\n\nLo defiendo por escrito, con tres columnas: qué queda fuera, por qué, y qué señal nos hace mirar otra vez. También digo qué hace la gente mientras tanto, porque \"después\" sin una manera de trabajar hoy es solo un problema que les pasé. Si el cliente dice que me equivoqué en el orden, cambio el orden, y no la fecha en silencio."
+    },
+    "rubric": [
+      {
+        "en": "Compares each item with the main loss of the client",
+        "pt-BR": "Compara cada item com a perda principal do cliente",
+        "es": "Compara cada elemento con la pérdida principal del cliente"
+      },
+      {
+        "en": "Keeps in what cannot be added later, even if nobody asked for it",
+        "pt-BR": "Mantém dentro o que não pode ser acrescentado depois, mesmo que ninguém tenha pedido",
+        "es": "Deja dentro lo que no se puede añadir después, aunque nadie lo haya pedido"
+      },
+      {
+        "en": "Writes the reason and the sign to look again",
+        "pt-BR": "Escreve o motivo e o sinal para olhar de novo",
+        "es": "Escribe el motivo y la señal para mirar otra vez"
+      },
+      {
+        "en": "Says what people do in the meantime, and accepts that the client changes the order",
+        "pt-BR": "Diz o que as pessoas fazem enquanto isso, e aceita que o cliente mude a ordem",
+        "es": "Dice qué hace la gente mientras tanto, y acepta que el cliente cambie el orden"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-04",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m08.logs-that-answer-questions",
+      "m08.diagnosing-a-failure",
+      "m03.balance-and-history"
+    ],
+    "question": {
+      "en": "A small service starts to receive real users, and you may create only three alerts. Which ones do you choose?",
+      "pt-BR": "Um serviço pequeno começa a receber usuários reais, e você só pode criar três alertas. Quais você escolhe?",
+      "es": "Un servicio pequeño empieza a recibir usuarios reales, y solo puedes crear tres alertas. ¿Cuáles eliges?"
+    },
+    "answer": {
+      "en": "An alert interrupts a person, so I accept one only when somebody is being harmed and whoever receives it can do something now. I start from what the seller feels.\n\nThe first: a sale is failing. I count the 5xx answers in the routes that write, as a part of all requests, during five minutes. A 409 is a rule that worked, so it stays out.\n\nThe second: the service does not answer from outside. The log cannot tell me that, because a service that stopped writes nothing.\n\nThe third is about the data: once a day, a query compares each balance with the sum of its movements. A difference means that something wrote outside the path that we know.\n\nI refuse \"the processor is at 80%\". It helps in a diagnosis, on a page that I open, but alone it does not say that anyone lost something. The limits depend on the hours of the shop and on who answers. After a month I look again: an alert that nobody acted on is changed or removed.",
+      "pt-BR": "Um alerta interrompe uma pessoa, então só aceito um quando alguém está sendo prejudicado e quem recebe o alerta pode fazer algo agora. Começo pelo que sente quem vende.\n\nO primeiro: uma venda está falhando. Conto as respostas 5xx nas rotas que escrevem, como parte de todas as requisições, durante cinco minutos. Um 409 é uma regra que funcionou, então fica de fora.\n\nO segundo: o serviço não responde de fora. O log não consegue me dizer isso, porque um serviço que parou não escreve nada.\n\nO terceiro é sobre os dados: uma vez por dia, uma consulta compara cada saldo com a soma das movimentações dele. Uma diferença quer dizer que algo escreveu fora do caminho que conhecemos.\n\nRecuso \"o processador está em 80%\". Ele ajuda em um diagnóstico, em uma página que eu abro, mas sozinho não diz que alguém perdeu algo. Os limites dependem das horas da loja e de quem atende. Depois de um mês olho de novo: um alerta que não levou ninguém a agir é mudado ou removido.",
+      "es": "Una alerta interrumpe a una persona, así que solo acepto una cuando alguien sale perjudicado y quien la recibe puede hacer algo ahora. Empiezo por lo que siente quien vende.\n\nLa primera: una venta está fallando. Cuento las respuestas 5xx en las rutas que escriben, como parte de todas las peticiones, durante cinco minutos. Un 409 es una regla que funcionó, así que queda fuera.\n\nLa segunda: el servicio no responde desde fuera. El log no me puede decir eso, porque un servicio que se detuvo no escribe nada.\n\nLa tercera es sobre los datos: una vez al día, una consulta compara cada saldo con la suma de sus movimientos. Una diferencia quiere decir que algo escribió fuera del camino que conocemos.\n\nRechazo \"el procesador está al 80%\". Ayuda en un diagnóstico, en una página que yo abro, pero por sí solo no dice que alguien perdió algo. Los límites dependen de las horas de la tienda y de quién responde. Después de un mes miro otra vez: una alerta que no llevó a nadie a actuar se cambia o se quita."
+    },
+    "rubric": [
+      {
+        "en": "Accepts an alert only when someone is harmed and a person can act now",
+        "pt-BR": "Aceita um alerta só quando alguém é prejudicado e uma pessoa pode agir agora",
+        "es": "Acepta una alerta solo cuando alguien sale perjudicado y una persona puede actuar ahora"
+      },
+      {
+        "en": "Watches the service from outside, because a stopped service writes no log",
+        "pt-BR": "Vigia o serviço de fora, porque um serviço parado não escreve log",
+        "es": "Vigila el servicio desde fuera, porque un servicio detenido no escribe log"
+      },
+      {
+        "en": "Separates a rule that refuses from a failure",
+        "pt-BR": "Separa uma regra que recusa de uma falha",
+        "es": "Separa una regla que rechaza de un fallo"
+      },
+      {
+        "en": "Refuses an alert about the machine alone, and reviews the ones that exist",
+        "pt-BR": "Recusa um alerta só sobre a máquina, e revê os que existem",
+        "es": "Rechaza una alerta solo sobre la máquina, y revisa las que existen"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-05",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m03.balance-and-history",
+      "m03.indexes-with-evidence",
+      "m02.choosing-between-options"
+    ],
+    "question": {
+      "en": "The page of balances is slow at busy hours, and someone wants a cache in front of it. What do you ask before you say yes?",
+      "pt-BR": "A página de saldos fica lenta nas horas cheias, e alguém quer um cache na frente dela. O que você pergunta antes de dizer sim?",
+      "es": "La página de saldos es lenta en las horas de más trabajo, y alguien quiere una caché delante. ¿Qué preguntas antes de decir que sí?"
+    },
+    "answer": {
+      "en": "My first question is why it is slow, because a cache hides the cause. At busy hours I suspect a wait and not a calculation: a lock, or no free connection. I look at the duration in the logs and at what the database is waiting for. If one query reads too many rows, a better query or an index solves it.\n\nThe second question is how old the number may be. For a page that helps to decide what to buy, one minute is fine. For the sale it is not: the decision must read the real row. So a cache never enters the path that writes.\n\nThe third is who removes the old value. A short time to live is simple, with a small error. Deleting the entry at each sale looks exact, and it fails when the service stops between the commit and the deletion.\n\nIf we measured, the query is already good and the page can be one minute old, I say yes, with that limit written down and a way to turn it off.",
+      "pt-BR": "Minha primeira pergunta é por que ela está lenta, porque um cache esconde a causa. Nas horas cheias suspeito de uma espera e não de um cálculo: uma trava, ou nenhuma conexão livre. Olho a duração nos logs e o que o banco está esperando. Se uma consulta lê linhas demais, uma consulta melhor ou um índice resolve.\n\nA segunda pergunta é quão velho o número pode ser. Para uma página que ajuda a decidir o que comprar, um minuto serve. Para a venda não: a decisão precisa ler a linha real. Então um cache nunca entra no caminho que escreve.\n\nA terceira é quem tira o valor antigo. Um tempo de vida curto é simples, com um erro pequeno. Apagar a entrada a cada venda parece exato, e falha quando o serviço para entre o commit e a remoção.\n\nSe medimos, a consulta já está boa e a página pode ter um minuto de atraso, digo sim, com esse limite escrito e um jeito de desligar.",
+      "es": "Mi primera pregunta es por qué es lenta, porque una caché esconde la causa. En las horas de más trabajo sospecho de una espera y no de un cálculo: un bloqueo, o ninguna conexión libre. Miro la duración en los logs y qué está esperando la base de datos. Si una consulta lee demasiadas filas, una consulta mejor o un índice lo resuelve.\n\nLa segunda pregunta es qué tan viejo puede ser el número. Para una página que ayuda a decidir qué comprar, un minuto está bien. Para la venta no: la decisión debe leer la fila real. Así que una caché nunca entra en el camino que escribe.\n\nLa tercera es quién quita el valor antiguo. Un tiempo de vida corto es simple, con un error pequeño. Borrar la entrada en cada venta parece exacto, y falla cuando el servicio se detiene entre el commit y el borrado.\n\nSi medimos, la consulta ya es buena y la página puede tener un minuto de retraso, digo que sí, con ese límite escrito y una manera de apagarla."
+    },
+    "rubric": [
+      {
+        "en": "Looks for the cause with a measurement before accepting",
+        "pt-BR": "Procura a causa com uma medição antes de aceitar",
+        "es": "Busca la causa con una medición antes de aceptar"
+      },
+      {
+        "en": "Asks how old the number may be, for each use",
+        "pt-BR": "Pergunta quão velho o número pode ser, para cada uso",
+        "es": "Pregunta qué tan viejo puede ser el número, para cada uso"
+      },
+      {
+        "en": "Keeps the cache out of the decision that writes",
+        "pt-BR": "Deixa o cache fora da decisão que escreve",
+        "es": "Deja la caché fuera de la decisión que escribe"
+      },
+      {
+        "en": "Says how the old value leaves, and what can go wrong",
+        "pt-BR": "Diz como o valor antigo sai, e o que pode dar errado",
+        "es": "Dice cómo sale el valor antiguo, y qué puede salir mal"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-06",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m06.testing-simultaneous-requests",
+      "m06.judging-the-suite",
+      "m07.the-project-pipeline"
+    ],
+    "question": {
+      "en": "A test fails once in every twenty runs, and the team runs the pipeline again until it is green. What do you do?",
+      "pt-BR": "Um teste falha uma vez a cada vinte execuções, e a equipe executa o pipeline de novo até ficar verde. O que você faz?",
+      "es": "Una prueba falla una vez de cada veinte ejecuciones, y el equipo ejecuta el pipeline otra vez hasta que queda en verde. ¿Qué haces?"
+    },
+    "answer": {
+      "en": "I treat it as information. Either the test depends on something that it does not control, or the service has a defect that appears only in some order. Repeating until it is green teaches everyone to ignore it.\n\nFirst I make it fail on purpose: I run only that test many times, then with its neighbors. Then I look for what decides the result. The usual suspects are data left by another test, a pause that guesses a time, a date near midnight, or two requests that sometimes meet.\n\nIn my project, a test of twenty deliveries caught a missing lock only when the threads met. The repair was to let the test decide the order: it holds the row, waits until the database says that someone is blocked, and only then continues.\n\nIf I cannot repair it today, I take it out of the way of the others with an issue, an owner and a date, and I say which risk is without a test until then. Deleting it, or adding automatic repetitions, only hides the question.",
+      "pt-BR": "Trato como informação. Ou o teste depende de algo que ele não controla, ou o serviço tem um defeito que só aparece em alguma ordem. Repetir até ficar verde ensina todo mundo a ignorá-lo.\n\nPrimeiro faço falhar de propósito: executo só aquele teste muitas vezes, depois com os vizinhos. Então procuro o que decide o resultado. Os suspeitos de sempre são dados deixados por outro teste, uma pausa que adivinha um tempo, uma data perto da meia-noite, ou duas requisições que às vezes se encontram.\n\nNo meu projeto, um teste de vinte entregas só pegava a falta de uma trava quando as threads se encontravam. O conserto foi deixar o teste decidir a ordem: ele segura a linha, espera até o banco dizer que alguém está bloqueado, e só então continua.\n\nSe não consigo consertar hoje, tiro o teste do caminho dos outros com uma issue, uma pessoa responsável e uma data, e digo qual risco fica sem teste até lá. Apagar, ou acrescentar repetições automáticas, só esconde a pergunta.",
+      "es": "Lo trato como información. O la prueba depende de algo que no controla, o el servicio tiene un defecto que aparece solo en algún orden. Repetir hasta que quede en verde enseña a todos a ignorarlo.\n\nPrimero la hago fallar a propósito: ejecuto solo esa prueba muchas veces, después con sus vecinas. Luego busco qué decide el resultado. Los sospechosos de siempre son datos que dejó otra prueba, una pausa que adivina un tiempo, una fecha cerca de la medianoche, o dos peticiones que a veces se encuentran.\n\nEn mi proyecto, una prueba de veinte entregas detectaba la falta de un bloqueo solo cuando los hilos se encontraban. La reparación fue dejar que la prueba decida el orden: retiene la fila, espera hasta que la base de datos dice que alguien está bloqueado, y solo entonces continúa.\n\nSi no puedo repararla hoy, la quito del camino de los demás con una issue, una persona responsable y una fecha, y digo qué riesgo queda sin prueba hasta entonces. Borrarla, o añadir repeticiones automáticas, solo esconde la pregunta."
+    },
+    "rubric": [
+      {
+        "en": "Considers that the defect may be in the service and not in the test",
+        "pt-BR": "Considera que o defeito pode estar no serviço e não no teste",
+        "es": "Considera que el defecto puede estar en el servicio y no en la prueba"
+      },
+      {
+        "en": "Reproduces the failure and looks for what decides the result",
+        "pt-BR": "Reproduz a falha e procura o que decide o resultado",
+        "es": "Reproduce el fallo y busca qué decide el resultado"
+      },
+      {
+        "en": "Makes the test control the order, the data or the time",
+        "pt-BR": "Faz o teste controlar a ordem, os dados ou o tempo",
+        "es": "Hace que la prueba controle el orden, los datos o el tiempo"
+      },
+      {
+        "en": "Has a plan for today that does not hide the risk",
+        "pt-BR": "Tem um plano para hoje que não esconde o risco",
+        "es": "Tiene un plan para hoy que no esconde el riesgo"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-07",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m05.basic-security-review",
+      "m05.who-may-do-what",
+      "m08.review-with-a-rubric"
+    ],
+    "question": {
+      "en": "A security review of a small service gives you fifteen findings, and you have one week. How do you order them?",
+      "pt-BR": "Uma revisão de segurança de um serviço pequeno traz quinze achados, e você tem uma semana. Como você os ordena?",
+      "es": "Una revisión de seguridad de un servicio pequeño te da quince hallazgos, y tienes una semana. ¿Cómo los ordenas?"
+    },
+    "answer": {
+      "en": "I rewrite each finding as a sentence with a person in it: who could do what, and what we would lose. Several usually become one, such as four routes without a login.\n\nThen I order by three things: the damage, how easy it is, and who can reach it today. An operation open to anyone on the network goes first, before a perfect password policy. The place counts as much as the defect. Traffic without encryption can wait while the service answers only on my machine, and it becomes the first item on the day before it leaves.\n\nI also look at what one change solves. Asking for a login on the whole router closes the open ones and the one that someone will add next month. I add a test that tries each operation, so the finding does not come back.\n\nAt the end of the week some items stay open. I write them with what happens today and before which event they must be solved, and someone in the business accepts that with me.",
+      "pt-BR": "Reescrevo cada achado como uma frase com uma pessoa dentro: quem conseguiria fazer o quê, e o que perderíamos. Vários costumam virar um só, como quatro rotas sem login.\n\nDepois ordeno por três coisas: o dano, quão fácil é, e quem alcança isso hoje. Uma operação aberta para qualquer um na rede vem primeiro, antes de uma política de senhas perfeita. O lugar conta tanto quanto o defeito. O tráfego sem criptografia pode esperar enquanto o serviço responde só na minha máquina, e vira o primeiro item na véspera de sair dela.\n\nTambém olho o que uma mudança resolve. Pedir login no roteador inteiro fecha as abertas e a que alguém vai criar no mês que vem. Acrescento um teste que tenta cada operação, para o achado não voltar.\n\nNo fim da semana alguns itens continuam abertos. Escrevo cada um com o que acontece hoje e antes de qual evento precisa ser resolvido, e alguém do negócio aceita isso comigo.",
+      "es": "Reescribo cada hallazgo como una frase con una persona dentro: quién podría hacer qué, y qué perderíamos. Varios suelen convertirse en uno, como cuatro rutas sin inicio de sesión.\n\nDespués ordeno por tres cosas: el daño, qué tan fácil es, y quién puede llegar a eso hoy. Una operación abierta a cualquiera en la red va primero, antes que una política de contraseñas perfecta. El lugar cuenta tanto como el defecto. El tráfico sin cifrar puede esperar mientras el servicio responde solo en mi máquina, y se convierte en el primer punto en la víspera de salir de ella.\n\nTambién miro qué resuelve un cambio. Pedir inicio de sesión en todo el enrutador cierra las abiertas y la que alguien añadirá el mes que viene. Añado una prueba que intenta cada operación, para que el hallazgo no vuelva.\n\nAl final de la semana algunos puntos siguen abiertos. Escribo cada uno con lo que ocurre hoy y antes de qué evento se debe resolver, y alguien del negocio lo acepta conmigo."
+    },
+    "rubric": [
+      {
+        "en": "Turns each finding into a person, an action and a loss",
+        "pt-BR": "Transforma cada achado em uma pessoa, uma ação e uma perda",
+        "es": "Convierte cada hallazgo en una persona, una acción y una pérdida"
+      },
+      {
+        "en": "Orders by damage, ease and who reaches it today",
+        "pt-BR": "Ordena por dano, facilidade e quem alcança hoje",
+        "es": "Ordena por daño, facilidad y quién llega hoy"
+      },
+      {
+        "en": "Prefers a change that closes a whole class, with a test",
+        "pt-BR": "Prefere uma mudança que fecha uma classe inteira, com um teste",
+        "es": "Prefiere un cambio que cierra una clase entera, con una prueba"
+      },
+      {
+        "en": "Writes what stays open, until when, and who accepts it",
+        "pt-BR": "Escreve o que fica aberto, até quando, e quem aceita",
+        "es": "Escribe lo que queda abierto, hasta cuándo, y quién lo acepta"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-08",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m02.layers-and-dependencies",
+      "m02.naming-the-domain",
+      "m02.decision-records",
+      "m04.transfers-and-transactions"
+    ],
+    "question": {
+      "en": "When would you split one service into two, and what do you lose on the day you do it?",
+      "pt-BR": "Quando você dividiria um serviço em dois, e o que perde no dia em que faz isso?",
+      "es": "¿Cuándo dividirías un servicio en dos, y qué pierdes el día que lo haces?"
+    },
+    "answer": {
+      "en": "I would split for a reason that I can name: two teams that block each other's deliveries, a part with a very different load, or a part that must continue when the other one stops. \"The code is a mess\" is not one of them, because the mess would have a network in the middle.\n\nWhat I lose first is the transaction. Today a delivered reservation and its sale change together. With reservations in one service and the stock in another, one can work and the other fail, and I must write what happens then: repeat safely or compensate. I also lose the simple query that joins two tables, and I gain two deliveries and a contract between them.\n\nSo the first step is inside the same service: clear modules, a direction for the imports, and no module that reads the tables of the other. If that border stays quiet, cutting there is cheap.\n\nFor a shop with two warehouses and one team, I would stay with one service, and I would write down what would make me look again.",
+      "pt-BR": "Eu dividiria por um motivo que consigo nomear: duas equipes que travam as entregas uma da outra, uma parte com uma carga muito diferente, ou uma parte que precisa continuar quando a outra para. \"O código está uma bagunça\" não é um deles, porque a bagunça passaria a ter uma rede no meio.\n\nO que perco primeiro é a transação. Hoje uma reserva entregue e a venda dela mudam juntas. Com as reservas em um serviço e o estoque em outro, um pode funcionar e o outro falhar, e preciso escrever o que acontece então: repetir com segurança ou compensar. Também perco a consulta simples que junta duas tabelas, e ganho duas entregas e um contrato entre eles.\n\nEntão o primeiro passo é dentro do mesmo serviço: módulos claros, uma direção para os imports, e nenhum módulo que leia as tabelas do outro. Se essa fronteira fica quieta, cortar ali é barato.\n\nPara uma loja com dois depósitos e uma equipe, eu ficaria com um serviço, e anotaria o que me faria olhar de novo.",
+      "es": "Dividiría por un motivo que puedo nombrar: dos equipos que se bloquean las entregas, una parte con una carga muy distinta, o una parte que debe continuar cuando la otra se detiene. \"El código es un desorden\" no es uno de ellos, porque el desorden tendría entonces una red en medio.\n\nLo primero que pierdo es la transacción. Hoy una reserva entregada y su venta cambian juntas. Con las reservas en un servicio y las existencias en otro, uno puede funcionar y el otro fallar, y debo escribir qué pasa entonces: repetir con seguridad o compensar. También pierdo la consulta simple que une dos tablas, y gano dos entregas y un contrato entre ellos.\n\nAsí que el primer paso es dentro del mismo servicio: módulos claros, una dirección para los imports, y ningún módulo que lea las tablas del otro. Si esa frontera queda tranquila, cortar allí es barato.\n\nPara una tienda con dos almacenes y un equipo, me quedaría con un servicio, y anotaría qué me haría mirar otra vez."
+    },
+    "rubric": [
+      {
+        "en": "Gives a concrete reason to split, and refuses a weak one",
+        "pt-BR": "Dá um motivo concreto para dividir, e recusa um fraco",
+        "es": "Da un motivo concreto para dividir, y rechaza uno débil"
+      },
+      {
+        "en": "Names the transaction as the first loss, with an example",
+        "pt-BR": "Cita a transação como a primeira perda, com um exemplo",
+        "es": "Nombra la transacción como la primera pérdida, con un ejemplo"
+      },
+      {
+        "en": "Tries the border inside one service first",
+        "pt-BR": "Tenta primeiro a fronteira dentro de um serviço",
+        "es": "Prueba primero la frontera dentro de un servicio"
+      },
+      {
+        "en": "Decides for the case at hand and says what would reopen it",
+        "pt-BR": "Decide para o caso em questão e diz o que reabriria a decisão",
+        "es": "Decide para el caso presente y dice qué reabriría la decisión"
+      }
+    ]
+  }
+]

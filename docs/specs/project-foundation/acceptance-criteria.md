@@ -62,6 +62,18 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-05.05 · The same image refuses the public password and the sample people with the settings of the shop
 - [x] AC-05.06 · Every answer of 1.0 has a number chosen by the service, and the log has no password, token or name
 - [x] AC-05.07 · The suites notice their 14 and 16 planted defects, and the checker rejects the 8 of 0.6 and 1.0
-- [ ] AC-05.08 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-05.09 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-05.10 · Authorized squash and check of main after the merge
+- [x] AC-05.08 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-05.09 · Codex Review and separate audit on the exact HEAD
+- [x] AC-05.10 · Authorized squash and check of main after the merge
+
+## Sprint 6
+
+- [x] AC-06.01 · Eight projects with solutions in three languages: three Junior, three Mid-level and two Senior
+- [x] AC-06.02 · 36 quizzes, 12 challenges, 24 questions and three mock interviews of 30, 45 and 60 minutes, each with its answer
+- [x] AC-06.03 · The fixed tests accept the answer of each project and challenge, and reject the start and every planted defect
+- [x] AC-06.04 · The project with documents only is checked for open parts, and its page says that the rest needs a person and the rubric
+- [x] AC-06.05 · The pages of the assessments are equal to their data, and 15 quizzes are proved by running them
+- [x] AC-06.06 · Tests fail when a count, a language, an answer or a link to a lesson is missing
+- [ ] AC-06.07 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-06.08 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-06.09 · Authorized squash and check of main after the merge

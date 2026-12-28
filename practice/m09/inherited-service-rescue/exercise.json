@@ -1,0 +1,136 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_longer_list_of_returns_does_not_need_more_queries",
+    "test_a_return_of_nothing_is_refused",
+    "test_a_return_that_fails_halfway_leaves_nothing_and_says_so",
+    "test_a_seller_does_not_see_the_people",
+    "test_all_the_returns_of_a_sale_never_pass_what_was_sold",
+    "test_in_the_shop_an_error_says_nothing_about_the_inside",
+    "test_only_a_sale_that_exists_can_be_returned",
+    "test_the_list_of_people_has_three_fields_and_no_hash",
+    "test_the_list_of_returns_has_pages",
+    "test_the_migrations_work_in_a_shop_that_already_has_returns",
+    "test_the_note_of_a_customer_never_reaches_the_log",
+    "test_the_plan_is_written",
+    "test_the_search_takes_the_text_as_it_is",
+    "test_two_returns_of_the_same_sale_at_once_are_one"
+  ],
+  "suite": [
+    "tests/test_returns.py",
+    "tests/test_people.py",
+    "tests/test_layers.py",
+    "tests/test_access.py"
+  ],
+  "notice": [
+    {
+      "name": "the returns of the previous team",
+      "file": "app/returns.py"
+    }
+  ],
+  "defects": [
+    {
+      "name": "the row of the sale is not locked",
+      "file": "app/returns.py",
+      "old": ".with_for_update(of=Movement)",
+      "new": "",
+      "fails": [
+        "test_two_returns_of_the_same_sale_at_once_are_one"
+      ]
+    },
+    {
+      "name": "each return is compared only with the sale",
+      "file": "app/returns.py",
+      "old": "-found.change, returned, quantity)",
+      "new": "-found.change, 0, quantity)",
+      "fails": [
+        "test_all_the_returns_of_a_sale_never_pass_what_was_sold",
+        "test_two_returns_of_the_same_sale_at_once_are_one"
+      ]
+    },
+    {
+      "name": "a purchase can be returned",
+      "file": "app/rules.py",
+      "old": "    if reason != SALE:\n        raise InvalidRequest(\"sale\", \"Only a sale can be returned.\")\n",
+      "new": "",
+      "fails": [
+        "test_only_a_sale_that_exists_can_be_returned"
+      ]
+    },
+    {
+      "name": "the balance changes in another transaction",
+      "file": "app/returns.py",
+      "old": "        balance = change_balance(session",
+      "new": "    with transaction(engine) as session:\n        balance = change_balance(session",
+      "fails": [
+        "test_a_return_that_fails_halfway_leaves_nothing_and_says_so"
+      ]
+    },
+    {
+      "name": "every failure is an acceptance",
+      "file": "app/returns.py",
+      "old": "        rules.check_return(found.reason, -found.change, returned, quantity)\n",
+      "new": "        try:\n            rules.check_return(found.reason, -found.change, returned, quantity)\n        except rules.Refusal:\n            return {\"recorded\": False}\n",
+      "fails": [
+        "test_a_return_of_nothing_is_refused",
+        "test_all_the_returns_of_a_sale_never_pass_what_was_sold",
+        "test_only_a_sale_that_exists_can_be_returned",
+        "test_two_returns_of_the_same_sale_at_once_are_one"
+      ]
+    },
+    {
+      "name": "a seller sees the people",
+      "file": "app/routes.py",
+      "old": "responses=refusals(403), dependencies=MANAGERS)",
+      "new": "responses=refusals(403))",
+      "fails": [
+        "test_a_seller_does_not_see_the_people"
+      ]
+    },
+    {
+      "name": "each line of the list asks the database again",
+      "file": "app/returns.py",
+      "old": "        return page(session.execute(query.order_by(Return.id.desc()).limit(limit + 1)).all(), limit, \"id\")",
+      "new": "        rows = session.execute(query.order_by(Return.id.desc()).limit(limit + 1)).all()\n        for row in rows:\n            session.scalar(select(Movement.id).where(Movement.id == row.sale))\n        return page(rows, limit, \"id\")",
+      "fails": [
+        "test_a_longer_list_of_returns_does_not_need_more_queries"
+      ]
+    },
+    {
+      "name": "the search has wildcards",
+      "file": "app/catalog.py",
+      "old": "icontains(name, autoescape=True)",
+      "new": "icontains(name)",
+      "fails": [
+        "test_the_search_takes_the_text_as_it_is"
+      ]
+    },
+    {
+      "name": "the shop may ask for the details of an error",
+      "file": "app/settings.py",
+      "old": "debug=kind == PRACTICE and environment.get(DEBUG) == \"1\"",
+      "new": "debug=environment.get(DEBUG) == \"1\"",
+      "fails": [
+        "test_in_the_shop_an_error_says_nothing_about_the_inside"
+      ]
+    },
+    {
+      "name": "the note goes to the log",
+      "file": "app/returns.py",
+      "old": "    return {\"recorded\": True, \"id\"",
+      "new": "    import logging\n    from app import logs\n    logs.record(logging.INFO, \"return\", note=note)\n    return {\"recorded\": True, \"id\"",
+      "fails": [
+        "test_the_note_of_a_customer_never_reaches_the_log"
+      ]
+    },
+    {
+      "name": "the migration needs an empty table",
+      "file": "migrations/versions/0006_reason_of_a_return.py",
+      "old": "server_default=\"not-recorded\", ",
+      "new": "",
+      "fails": [
+        "test_the_migrations_work_in_a_shop_that_already_has_returns"
+      ]
+    }
+  ]
+}

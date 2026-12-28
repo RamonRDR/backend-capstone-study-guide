@@ -1,0 +1,50 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_delivery_repeated_three_times_sells_once",
+    "test_a_delivery_that_arrives_with_a_release_is_refused",
+    "test_the_first_person_stays_as_the_one_who_closed",
+    "test_two_deliveries_that_arrive_together_sell_once"
+  ],
+  "defects": [
+    {
+      "name": "two requests read the state at the same time",
+      "file": "app/stock.py",
+      "old": "found = read_reservation(session, number, lock=True)",
+      "new": "found = read_reservation(session, number)",
+      "fails": [
+        "test_a_delivery_that_arrives_with_a_release_is_refused",
+        "test_two_deliveries_that_arrive_together_sell_once"
+      ]
+    },
+    {
+      "name": "a closed reservation accepts anything",
+      "file": "app/stock.py",
+      "old": "        if found[\"state\"] == state:\n            return found\n",
+      "new": "        if found[\"state\"] != rules.OPEN:\n            return found\n",
+      "fails": [
+        "test_a_delivery_that_arrives_with_a_release_is_refused",
+        "test_the_other_action_is_still_refused"
+      ]
+    },
+    {
+      "name": "the last person signs",
+      "file": "app/stock.py",
+      "old": "        if found[\"state\"] == state:\n            return found\n",
+      "new": "        if found[\"state\"] == state:\n            session.execute(update(Reservation).where(Reservation.id == number).values(closed_by=person.id))\n            return found\n",
+      "fails": [
+        "test_the_first_person_stays_as_the_one_who_closed"
+      ]
+    },
+    {
+      "name": "a repetition is refused again",
+      "file": "app/stock.py",
+      "old": "        if found[\"state\"] == state:\n            return found\n",
+      "new": "",
+      "fails": [
+        "test_the_same_action_again_gives_the_same_answer",
+        "test_two_deliveries_that_arrive_together_sell_once"
+      ]
+    }
+  ]
+}

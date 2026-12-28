@@ -1,0 +1,47 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_disabled_person_stays_disabled",
+    "test_a_short_password_is_refused_and_the_old_one_stays",
+    "test_an_unknown_name_is_refused",
+    "test_whoever_was_inside_with_the_old_password_goes_out"
+  ],
+  "defects": [
+    {
+      "name": "everyone goes out",
+      "file": "app/users.py",
+      "old": "session.execute(delete(Token).where(Token.user_id == found))  # every",
+      "new": "session.execute(delete(Token))  # every",
+      "fails": [
+        "test_the_other_people_stay_inside"
+      ]
+    },
+    {
+      "name": "the open sessions continue",
+      "file": "app/users.py",
+      "old": "        session.execute(delete(Token).where(Token.user_id == found))  # every open session of this person\n",
+      "new": "",
+      "fails": [
+        "test_whoever_was_inside_with_the_old_password_goes_out"
+      ]
+    },
+    {
+      "name": "the new password brings a disabled person back",
+      "file": "app/users.py",
+      "old": ".values(password=hashed)",
+      "new": ".values(password=hashed, active=True)",
+      "fails": [
+        "test_a_disabled_person_stays_disabled"
+      ]
+    },
+    {
+      "name": "any length is accepted",
+      "file": "app/users.py",
+      "old": "    check_password(password)\n    hashed",
+      "new": "    hashed",
+      "fails": [
+        "test_a_short_password_is_refused_and_the_old_one_stays"
+      ]
+    }
+  ]
+}

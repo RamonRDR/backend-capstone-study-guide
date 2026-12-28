@@ -1,0 +1,62 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_product_without_a_name_receives_its_code",
+    "test_going_back_takes_only_the_rule_away",
+    "test_no_product_disappears",
+    "test_the_database_refuses_a_new_one",
+    "test_the_other_names_stay_as_someone_wrote_them",
+    "test_the_service_says_which_field_is_wrong"
+  ],
+  "defects": [
+    {
+      "name": "a name of spaces does not count as empty",
+      "file": "migrations/versions/0005_products_have_a_name.py",
+      "old": "UPDATE products SET name = sku WHERE btrim(name) = ''",
+      "new": "UPDATE products SET name = sku WHERE name = ''",
+      "fails": [
+        "test_a_product_without_a_name_receives_its_code",
+        "test_going_back_takes_only_the_rule_away",
+        "test_no_product_disappears",
+        "test_the_database_refuses_a_new_one",
+        "test_the_other_names_stay_as_someone_wrote_them"
+      ]
+    },
+    {
+      "name": "the rule accepts spaces",
+      "file": "migrations/versions/0005_products_have_a_name.py",
+      "old": "\"btrim(name) <> ''\"",
+      "new": "\"name <> ''\"",
+      "fails": [
+        "test_the_database_refuses_a_new_one"
+      ]
+    },
+    {
+      "name": "every name is cleaned",
+      "file": "migrations/versions/0005_products_have_a_name.py",
+      "old": "    op.execute(\"UPDATE products SET name = sku WHERE btrim(name) = ''\")",
+      "new": "    op.execute(\"UPDATE products SET name = sku WHERE btrim(name) = ''\")\n    op.execute(\"UPDATE products SET name = btrim(name)\")",
+      "fails": [
+        "test_the_other_names_stay_as_someone_wrote_them"
+      ]
+    },
+    {
+      "name": "the way back does nothing",
+      "file": "migrations/versions/0005_products_have_a_name.py",
+      "old": "    op.drop_constraint(op.f(NAME), \"products\", type_=\"check\")",
+      "new": "    pass",
+      "fails": [
+        "test_going_back_takes_only_the_rule_away"
+      ]
+    },
+    {
+      "name": "only the database knows the rule",
+      "file": "app/schemas.py",
+      "old": "    @field_validator(\"name\")\n    @classmethod\n    def has_text(cls, name: str) -> str:\n        if not name.strip():\n            raise ValueError(\"The name needs more than spaces.\")\n        return name\n",
+      "new": "",
+      "fails": [
+        "test_the_service_says_which_field_is_wrong"
+      ]
+    }
+  ]
+}

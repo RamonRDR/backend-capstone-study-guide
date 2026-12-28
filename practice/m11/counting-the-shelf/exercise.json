@@ -1,0 +1,51 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_count_below_zero_makes_no_sense",
+    "test_a_sale_that_ends_during_the_count_is_not_erased",
+    "test_a_shelf_that_never_had_the_product_can_be_counted",
+    "test_an_old_number_on_the_screen_is_refused",
+    "test_only_a_manager_counts",
+    "test_the_right_number_records_nothing",
+    "test_units_set_aside_cannot_disappear"
+  ],
+  "defects": [
+    {
+      "name": "the number is compared before the sale ends",
+      "file": "app/stock.py",
+      "old": "        balance = locked_balance(session, product_id(session, sku), warehouse_id(session, warehouse))\n        change =",
+      "new": "        balance = session.scalar(select(Balance.quantity).filter_by(\n            product_id=product_id(session, sku), warehouse_id=warehouse_id(session, warehouse))) or 0\n        change =",
+      "fails": [
+        "test_a_sale_that_ends_during_the_count_is_not_erased"
+      ]
+    },
+    {
+      "name": "the number on the screen is ignored",
+      "file": "app/rules.py",
+      "old": "if balance != seen:",
+      "new": "if False:",
+      "fails": [
+        "test_a_sale_that_ends_during_the_count_is_not_erased",
+        "test_an_old_number_on_the_screen_is_refused"
+      ]
+    },
+    {
+      "name": "a correct count is written too",
+      "file": "app/stock.py",
+      "old": "        if change:\n            change_balance",
+      "new": "        if True:\n            change_balance",
+      "fails": [
+        "test_the_right_number_records_nothing"
+      ]
+    },
+    {
+      "name": "a seller may count",
+      "file": "app/stock.py",
+      "old": "    rules.check_reason(person.role, rules.CORRECTION)\n",
+      "new": "",
+      "fails": [
+        "test_only_a_manager_counts"
+      ]
+    }
+  ]
+}

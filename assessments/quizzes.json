@@ -1,0 +1,1479 @@
+[
+  {
+    "id": "quiz-junior-01",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m00.the-client-and-the-request",
+      "m01.asking-the-right-questions"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Marina sends a new message: \"On Friday the truck left without the list of boxes, so we need a printer in North.\" You sort the message before you plan anything. Which sentence is a fact?",
+      "pt-BR": "Marina manda uma nova mensagem: \"Na sexta o caminhão saiu sem a lista de caixas, então precisamos de uma impressora no Norte.\" Você separa a mensagem antes de planejar qualquer coisa. Qual frase é um fato?",
+      "es": "Marina envía un mensaje nuevo: \"El viernes el camión salió sin la lista de cajas, así que necesitamos una impresora en Norte.\" Tú separas el mensaje antes de planear nada. ¿Qué frase es un hecho?"
+    },
+    "options": [
+      {
+        "en": "The North warehouse needs a printer.",
+        "pt-BR": "O depósito Norte precisa de uma impressora.",
+        "es": "El almacén Norte necesita una impresora."
+      },
+      {
+        "en": "The truck often leaves without its list.",
+        "pt-BR": "O caminhão costuma sair sem a lista.",
+        "es": "El camión suele salir sin su lista."
+      },
+      {
+        "en": "The truck left without its list on Friday.",
+        "pt-BR": "O caminhão saiu sem a lista na sexta.",
+        "es": "El camión salió sin su lista el viernes."
+      },
+      {
+        "en": "The service must print a list for each truck.",
+        "pt-BR": "O serviço deve imprimir uma lista para cada caminhão.",
+        "es": "El servicio debe imprimir una lista para cada camión."
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "A fact is something that happened and that someone could show you: one truck, on one day, without its list. The printer is the solution that Marina imagined, so it is a wish, and a list on a phone might serve too. \"Often\" turns one case into a habit that nobody mentioned, so it is a good question for Marina. The duty of the service to print is your own conclusion, two steps away from what was said.",
+      "pt-BR": "Um fato é algo que aconteceu e que alguém poderia mostrar a você: um caminhão, em um dia, sem a lista. A impressora é a solução que Marina imaginou, então é um desejo, e uma lista no celular talvez também sirva. \"Costuma\" transforma um caso em um hábito que ninguém mencionou, então é uma boa pergunta para Marina. O dever do serviço de imprimir é uma conclusão sua, a dois passos do que foi dito.",
+      "es": "Un hecho es algo que ocurrió y que alguien podría mostrarte: un camión, en un día, sin su lista. La impresora es la solución que Marina imaginó, así que es un deseo, y una lista en el teléfono quizá también sirva. \"Suele\" convierte un caso en una costumbre que nadie mencionó, así que es una buena pregunta para Marina. El deber del servicio de imprimir es una conclusión tuya, a dos pasos de lo que se dijo."
+    }
+  },
+  {
+    "id": "quiz-junior-02",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m03.queries-for-real-questions"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "The sample data has 3 products and 2 warehouses. The table `balances` has three rows: 25 lamps in North, 0 lamps in South and 65 cables in North. Which number appears in the column `stored`?",
+      "pt-BR": "Os dados de exemplo têm 3 produtos e 2 depósitos. A tabela `balances` tem três linhas: 25 lâmpadas no Norte, 0 lâmpadas no Sul e 65 cabos no Norte. Que número aparece na coluna `stored`?",
+      "es": "Los datos de ejemplo tienen 3 productos y 2 almacenes. La tabla `balances` tiene tres filas: 25 lámparas en Norte, 0 lámparas en Sur y 65 cables en Norte. ¿Qué número aparece en la columna `stored`?"
+    },
+    "language": "sql",
+    "code": "SELECT count(*) AS lines, count(b.quantity) AS stored\nFROM products AS p\nCROSS JOIN warehouses AS w\nLEFT JOIN balances AS b ON b.product_id = p.id AND b.warehouse_id = w.id;",
+    "answer": "3",
+    "explanation": {
+      "en": "The two joins give 6 lines, one for each product in each warehouse, and `count(*)` counts all of them. `count(b.quantity)` counts only the lines where that column has a value. The three pairs without a row in `balances` bring `NULL` and stay out. The 0 of the lamps in South is a value like any other, so it counts: \"zero units\" and \"no row\" are two different facts.",
+      "pt-BR": "As duas junções dão 6 linhas, uma para cada produto em cada depósito, e `count(*)` conta todas. `count(b.quantity)` conta só as linhas em que essa coluna tem um valor. Os três pares sem linha em `balances` trazem `NULL` e ficam de fora. O 0 das lâmpadas no Sul é um valor como qualquer outro, então conta: \"zero unidades\" e \"nenhuma linha\" são dois fatos diferentes.",
+      "es": "Las dos uniones dan 6 líneas, una para cada producto en cada almacén, y `count(*)` las cuenta todas. `count(b.quantity)` cuenta solo las líneas donde esa columna tiene un valor. Los tres pares sin fila en `balances` traen `NULL` y quedan fuera. El 0 de las lámparas en Sur es un valor como cualquier otro, así que cuenta: \"cero unidades\" y \"ninguna fila\" son dos hechos distintos."
+    },
+    "check": {
+      "run": "sql",
+      "output": [
+        "lines  stored",
+        "6      3",
+        "(1 rows)"
+      ]
+    }
+  },
+  {
+    "id": "quiz-junior-03",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m02.resources-and-operations"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Once a month, someone counts the shelves of a warehouse. Marina wants to keep every count, with its date and its person, and to compare them later. Which operation records a new count?",
+      "pt-BR": "Uma vez por mês, alguém conta as prateleiras de um depósito. Marina quer guardar cada contagem, com a data e a pessoa, e comparar todas depois. Qual operação registra uma nova contagem?",
+      "es": "Una vez al mes, alguien cuenta los estantes de un almacén. Marina quiere guardar cada conteo, con su fecha y su persona, y compararlos después. ¿Qué operación registra un conteo nuevo?"
+    },
+    "options": [
+      {
+        "en": "`POST /counts`, which answers 201 with the new count",
+        "pt-BR": "`POST /counts`, que responde 201 com a nova contagem",
+        "es": "`POST /counts`, que responde 201 con el conteo nuevo"
+      },
+      {
+        "en": "`PUT /warehouses/NORTH/count`, which answers 200 with the count",
+        "pt-BR": "`PUT /warehouses/NORTH/count`, que responde 200 com a contagem",
+        "es": "`PUT /warehouses/NORTH/count`, que responde 200 con el conteo"
+      },
+      {
+        "en": "`GET /counts/new`, which answers 200 with the new count",
+        "pt-BR": "`GET /counts/new`, que responde 200 com a nova contagem",
+        "es": "`GET /counts/new`, que responde 200 con el conteo nuevo"
+      },
+      {
+        "en": "`POST /updateWarehouseCount`, which answers 200 with \"ok\"",
+        "pt-BR": "`POST /updateWarehouseCount`, que responde 200 com \"ok\"",
+        "es": "`POST /updateWarehouseCount`, que responde 200 con \"ok\""
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "Each count is a new thing that stays, so the client asks the server to create one and receives 201. A `PUT` to one address replaces what is there, and last month's count would disappear. A `GET` must change nothing: a browser or a tool may repeat it without asking anyone. The name with the verb inside repeats what the method already says, and \"ok\" does not tell the client which count was created.",
+      "pt-BR": "Cada contagem é uma coisa nova que permanece, então o cliente pede ao servidor que crie uma e recebe 201. Um `PUT` em um só endereço substitui o que está lá, e a contagem do mês passado desapareceria. Um `GET` não deve mudar nada: um navegador ou uma ferramenta pode repetir a requisição sem perguntar a ninguém. O nome com o verbo dentro repete o que o método já diz, e \"ok\" não conta ao cliente qual contagem foi criada.",
+      "es": "Cada conteo es una cosa nueva que permanece, así que el cliente pide al servidor que cree uno y recibe 201. Un `PUT` a una sola dirección reemplaza lo que hay allí, y el conteo del mes pasado desaparecería. Un `GET` no debe cambiar nada: un navegador o una herramienta puede repetirlo sin preguntar a nadie. El nombre con el verbo dentro repite lo que el método ya dice, y \"ok\" no le cuenta al cliente qué conteo se creó."
+    }
+  },
+  {
+    "id": "quiz-junior-04",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m03.rules-in-the-database"
+    ],
+    "type": "boolean",
+    "prompt": {
+      "en": "These two statements run in PostgreSQL. True or false: the second one is refused, because `NULL` is not a number that is at least zero.",
+      "pt-BR": "Estes dois comandos rodam no PostgreSQL. Verdadeiro ou falso: o segundo é recusado, porque `NULL` não é um número maior ou igual a zero.",
+      "es": "Estas dos sentencias se ejecutan en PostgreSQL. Verdadero o falso: la segunda es rechazada, porque `NULL` no es un número mayor o igual que cero."
+    },
+    "language": "sql",
+    "code": "CREATE TEMP TABLE shelf (units integer CHECK (units >= 0));\nINSERT INTO shelf VALUES (NULL);",
+    "answer": false,
+    "explanation": {
+      "en": "The row enters. The comparison of `NULL` with 0 is neither true nor false: it is unknown, and a `CHECK` refuses only what is false. That is why `quantity` in Stockhouse has two protections. `NOT NULL` refuses the missing number, and the `CHECK` refuses the negative one. Neither does the work of the other.",
+      "pt-BR": "A linha entra. A comparação de `NULL` com 0 não é verdadeira nem falsa: é desconhecida, e um `CHECK` só recusa o que é falso. Por isso `quantity` no Stockhouse tem duas proteções. `NOT NULL` recusa o número que falta, e o `CHECK` recusa o número negativo. Nenhuma faz o trabalho da outra.",
+      "es": "La fila entra. La comparación de `NULL` con 0 no es verdadera ni falsa: es desconocida, y un `CHECK` solo rechaza lo que es falso. Por eso `quantity` en Stockhouse tiene dos protecciones. `NOT NULL` rechaza el número que falta, y el `CHECK` rechaza el número negativo. Ninguna hace el trabajo de la otra."
+    },
+    "check": {
+      "run": "sql",
+      "output": [
+        "CREATE TABLE",
+        "INSERT 0 1"
+      ]
+    }
+  },
+  {
+    "id": "quiz-junior-05",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m02.layers-and-dependencies",
+      "m04.business-rules-in-one-place"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "To save time, a colleague raises `HTTPException(404)` of FastAPI inside a function of `app/catalog.py`. The routes answer as before. Tomorrow, a command of the terminal will call the same function. What is the problem?",
+      "pt-BR": "Para ganhar tempo, um colega lança `HTTPException(404)` do FastAPI dentro de uma função de `app/catalog.py`. As rotas respondem como antes. Amanhã, um comando do terminal vai chamar a mesma função. Qual é o problema?",
+      "es": "Para ganar tiempo, una persona del equipo lanza `HTTPException(404)` de FastAPI dentro de una función de `app/catalog.py`. Las rutas responden como antes. Mañana, un comando de la terminal llamará a la misma función. ¿Cuál es el problema?"
+    },
+    "options": [
+      {
+        "en": "The command cannot import the file, because FastAPI only works inside a server.",
+        "pt-BR": "O comando não consegue importar o arquivo, porque o FastAPI só funciona dentro de um servidor.",
+        "es": "El comando no puede importar el archivo, porque FastAPI solo funciona dentro de un servidor."
+      },
+      {
+        "en": "The transaction is not undone, because the exception belongs to another library.",
+        "pt-BR": "A transação não é desfeita, porque a exceção pertence a outra biblioteca.",
+        "es": "La transacción no se deshace, porque la excepción pertenece a otra biblioteca."
+      },
+      {
+        "en": "The answer gets slower, because the exception crosses one more layer of the service.",
+        "pt-BR": "A resposta fica mais lenta, porque a exceção atravessa mais uma camada do serviço.",
+        "es": "La respuesta se vuelve más lenta, porque la excepción cruza una capa más del servicio."
+      },
+      {
+        "en": "The command receives an answer of HTTP, when it only needs to know what is missing.",
+        "pt-BR": "O comando recebe uma resposta de HTTP, quando só precisa saber o que está faltando.",
+        "es": "El comando recibe una respuesta de HTTP, cuando solo necesita saber qué falta."
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "The function knows that a product is missing. The number 404 is the way in which HTTP says it, and a command has no HTTP. With `NotFound` from `app/rules.py`, each caller decides how to say it: `app/errors.py` turns it into 404, and the command prints a sentence. The import would work outside a server, any exception undoes the transaction, and the time of one more layer cannot be noticed.",
+      "pt-BR": "A função sabe que falta um produto. O número 404 é o jeito de o HTTP dizer isso, e um comando não tem HTTP. Com `NotFound` de `app/rules.py`, cada um que chama decide como dizer: `app/errors.py` transforma em 404, e o comando mostra uma frase. A importação funcionaria fora de um servidor, qualquer exceção desfaz a transação, e o tempo de mais uma camada não se percebe.",
+      "es": "La función sabe que falta un producto. El número 404 es la manera en que HTTP lo dice, y un comando no tiene HTTP. Con `NotFound` de `app/rules.py`, cada uno que llama decide cómo decirlo: `app/errors.py` lo convierte en 404, y el comando muestra una frase. La importación funcionaría fuera de un servidor, cualquier excepción deshace la transacción, y el tiempo de una capa más no se nota."
+    }
+  },
+  {
+    "id": "quiz-junior-06",
+    "seniority": "junior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m04.recording-movements",
+      "m04.transfers-and-transactions"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "The table `products` has 3 rows. In `app/database.py`, `transaction` opens a transaction, commits at the end and undoes everything when an exception crosses it. How many rows does the table have after this code?",
+      "pt-BR": "A tabela `products` tem 3 linhas. Em `app/database.py`, `transaction` abre uma transação, confirma no fim e desfaz tudo quando uma exceção a atravessa. Quantas linhas a tabela tem depois deste código?",
+      "es": "La tabla `products` tiene 3 filas. En `app/database.py`, `transaction` abre una transacción, confirma al final y deshace todo cuando una excepción la cruza. ¿Cuántas filas tiene la tabla después de este código?"
+    },
+    "language": "python",
+    "code": "for sku in (\"PLUG-3\", \"FUSE-5\"):\n    try:\n        with transaction(engine) as session:\n            session.execute(insert(Product).values(sku=sku, name=\"New\"))\n            if sku == \"FUSE-5\":\n                raise Refusal(\"Not this one.\")\n    except Refusal:\n        pass",
+    "answer": "4",
+    "explanation": {
+      "en": "Each turn of the loop opens a transaction of its own. The first one ends well, so `PLUG-3` stays. In the second one the row was already inserted, and the exception crosses `transaction` before the commit, so only that row disappears. The answer 3 would need one transaction around the whole loop. The answer 5 would mean that catching the exception outside also saves what it undid.",
+      "pt-BR": "Cada volta do laço abre a sua própria transação. A primeira termina bem, então `PLUG-3` fica. Na segunda, a linha já tinha sido inserida, e a exceção atravessa `transaction` antes da confirmação, então só essa linha desaparece. A resposta 3 precisaria de uma só transação em volta do laço inteiro. A resposta 5 significaria que capturar a exceção do lado de fora também salva o que ela desfez.",
+      "es": "Cada vuelta del bucle abre su propia transacción. La primera termina bien, así que `PLUG-3` se queda. En la segunda, la fila ya estaba insertada, y la excepción cruza `transaction` antes de la confirmación, así que solo esa fila desaparece. La respuesta 3 necesitaría una sola transacción alrededor de todo el bucle. La respuesta 5 significaría que capturar la excepción afuera también salva lo que ella deshizo."
+    },
+    "check": {
+      "run": "python",
+      "code": "from sqlalchemy import func, insert, select\n\nfrom app.database import build_engine, transaction\nfrom app.models import Product\nfrom app.rules import Refusal\nfrom app.settings import load_settings\n\nengine = build_engine(load_settings().database_url)\nfor sku in (\"PLUG-3\", \"FUSE-5\"):\n    try:\n        with transaction(engine) as session:\n            session.execute(insert(Product).values(sku=sku, name=\"New\"))\n            if sku == \"FUSE-5\":\n                raise Refusal(\"Not this one.\")\n    except Refusal:\n        pass\nwith transaction(engine) as session:\n    print(session.scalar(select(func.count()).select_from(Product)))",
+      "database": true,
+      "output": [
+        "4"
+      ]
+    }
+  },
+  {
+    "id": "quiz-junior-07",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m03.from-domain-to-tables"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Each warehouse has its opening hours, which may change from one day of the week to another. A warehouse opens once a day. The table has `warehouse_id`, `weekday`, `opens_at` and `closes_at`. Which primary key lets the database refuse two different hours for the same day?",
+      "pt-BR": "Cada depósito tem seu horário de funcionamento, que pode mudar de um dia da semana para outro. Um depósito abre uma vez por dia. A tabela tem `warehouse_id`, `weekday`, `opens_at` e `closes_at`. Qual chave primária faz o banco recusar dois horários diferentes para o mesmo dia?",
+      "es": "Cada almacén tiene su horario, que puede cambiar de un día de la semana a otro. Un almacén abre una vez al día. La tabla tiene `warehouse_id`, `weekday`, `opens_at` y `closes_at`. ¿Qué clave primaria hace que la base de datos rechace dos horarios distintos para el mismo día?"
+    },
+    "options": [
+      {
+        "en": "Only `warehouse_id`",
+        "pt-BR": "Só `warehouse_id`",
+        "es": "Solo `warehouse_id`"
+      },
+      {
+        "en": "The pair `warehouse_id` and `weekday`",
+        "pt-BR": "O par `warehouse_id` e `weekday`",
+        "es": "El par `warehouse_id` y `weekday`"
+      },
+      {
+        "en": "A new column `id`, created by the database",
+        "pt-BR": "Uma nova coluna `id`, criada pelo banco",
+        "es": "Una columna nueva `id`, creada por la base de datos"
+      },
+      {
+        "en": "The three columns `warehouse_id`, `weekday` and `opens_at`",
+        "pt-BR": "As três colunas `warehouse_id`, `weekday` e `opens_at`",
+        "es": "Las tres columnas `warehouse_id`, `weekday` y `opens_at`"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "One row is \"one warehouse on one day of the week\", so the pair is what makes it different from every other row. With `warehouse_id` alone, North could have only one row for the whole week. An `id` is always new, so two Mondays for North would enter with two numbers. With `opens_at` in the key, 8:00 and 9:00 on the same Monday are two different keys, which is exactly the mistake to avoid.",
+      "pt-BR": "Uma linha é \"um depósito em um dia da semana\", então o par é o que a torna diferente de todas as outras. Só com `warehouse_id`, o Norte teria uma única linha para a semana inteira. Um `id` é sempre novo, então duas segundas-feiras do Norte entrariam com dois números. Com `opens_at` na chave, 8:00 e 9:00 na mesma segunda são duas chaves diferentes, que é exatamente o erro a evitar.",
+      "es": "Una fila es \"un almacén en un día de la semana\", así que el par es lo que la hace distinta de todas las demás. Solo con `warehouse_id`, Norte tendría una única fila para toda la semana. Un `id` siempre es nuevo, así que dos lunes de Norte entrarían con dos números. Con `opens_at` en la clave, las 8:00 y las 9:00 del mismo lunes son dos claves distintas, que es exactamente el error que hay que evitar."
+    }
+  },
+  {
+    "id": "quiz-junior-08",
+    "seniority": "junior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m05.secrets-of-the-service",
+      "m08.logs-that-answer-questions"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Many logins are being refused, and the team wants a line in the log for each one. Which fields may the line have without the risk of keeping a secret?",
+      "pt-BR": "Muitos logins estão sendo recusados, e a equipe quer uma linha no log para cada um. Quais campos a linha pode ter sem o risco de guardar um segredo?",
+      "es": "Se están rechazando muchos inicios de sesión, y el equipo quiere una línea en el log para cada uno. ¿Qué campos puede tener la línea sin el riesgo de guardar un secreto?"
+    },
+    "options": [
+      {
+        "en": "The time, the route and the text sent in `username`",
+        "pt-BR": "A hora, a rota e o texto enviado em `username`",
+        "es": "La hora, la ruta y el texto enviado en `username`"
+      },
+      {
+        "en": "The time, the route, the status and the request number",
+        "pt-BR": "A hora, a rota, o status e o número da requisição",
+        "es": "La hora, la ruta, el estado y el número de la petición"
+      },
+      {
+        "en": "The time, the route and the first 4 letters of the password",
+        "pt-BR": "A hora, a rota e as 4 primeiras letras da senha",
+        "es": "La hora, la ruta y las 4 primeras letras de la contraseña"
+      },
+      {
+        "en": "The time, the route and the whole body, in level `debug`",
+        "pt-BR": "A hora, a rota e o corpo inteiro, no nível `debug`",
+        "es": "La hora, la ruta y el cuerpo completo, en el nivel `debug`"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "The time, the route, the status and the number are written by the service, so nobody can put a secret in them, and they are enough to count the refusals. The field `username` looks harmless, but in a hurry people type the password in the wrong box. Four letters make a password much easier to guess. The level `debug` only decides when a line is written: on the day that someone turns it on, every password enters.",
+      "pt-BR": "A hora, a rota, o status e o número são escritos pelo serviço, então ninguém consegue colocar um segredo neles, e bastam para contar as recusas. O campo `username` parece inofensivo, mas com pressa as pessoas digitam a senha no campo errado. Quatro letras tornam uma senha muito mais fácil de adivinhar. O nível `debug` só decide quando a linha é escrita: no dia em que alguém o ligar, entram todas as senhas.",
+      "es": "La hora, la ruta, el estado y el número los escribe el servicio, así que nadie puede poner un secreto en ellos, y bastan para contar los rechazos. El campo `username` parece inofensivo, pero con prisa la gente escribe la contraseña en la casilla equivocada. Cuatro letras hacen que una contraseña sea mucho más fácil de adivinar. El nivel `debug` solo decide cuándo se escribe la línea: el día que alguien lo active, entran todas las contraseñas."
+    }
+  },
+  {
+    "id": "quiz-junior-09",
+    "seniority": "junior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m06.testing-the-rules",
+      "m01.acceptance-criteria"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A truck takes from 1 to 40 boxes. Two mistakes are easy to make in the code: writing `< 40` in place of `<= 40`, or typing 41 as the limit. Which pair of quantities in a test notices both mistakes?",
+      "pt-BR": "Um caminhão leva de 1 a 40 caixas. Dois erros são fáceis de cometer no código: escrever `< 40` no lugar de `<= 40`, ou digitar 41 como limite. Qual par de quantidades em um teste percebe os dois erros?",
+      "es": "Un camión lleva de 1 a 40 cajas. Dos errores son fáciles de cometer en el código: escribir `< 40` en lugar de `<= 40`, o teclear 41 como límite. ¿Qué par de cantidades en una prueba detecta los dos errores?"
+    },
+    "options": [
+      {
+        "en": "1, accepted, and 100, refused",
+        "pt-BR": "1, aceito, e 100, recusado",
+        "es": "1, aceptado, y 100, rechazado"
+      },
+      {
+        "en": "39, accepted, and 40, accepted",
+        "pt-BR": "39, aceito, e 40, aceito",
+        "es": "39, aceptado, y 40, aceptado"
+      },
+      {
+        "en": "41, refused, and 42, refused",
+        "pt-BR": "41, recusado, e 42, recusado",
+        "es": "41, rechazado, y 42, rechazado"
+      },
+      {
+        "en": "40, accepted, and 41, refused",
+        "pt-BR": "40, aceito, e 41, recusado",
+        "es": "40, aceptado, y 41, rechazado"
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "The last accepted value and the first refused one stand on the two sides of the limit. With `< 40`, the 40 is refused and the test fails. With the limit 41, the 41 is accepted and the test fails. The pair 39 and 40 never looks at the refusals, and 41 and 42 never look at what must be accepted, so each of them misses one mistake. With 1 and 100, both mistakes pass, because the two numbers are far from the limit.",
+      "pt-BR": "O último valor aceito e o primeiro recusado ficam dos dois lados do limite. Com `< 40`, o 40 é recusado e o teste falha. Com o limite 41, o 41 é aceito e o teste falha. O par 39 e 40 nunca olha para as recusas, e 41 e 42 nunca olham para o que deve ser aceito, então cada um deixa passar um erro. Com 1 e 100, os dois erros passam, porque os dois números estão longe do limite.",
+      "es": "El último valor aceptado y el primero rechazado están a los dos lados del límite. Con `< 40`, el 40 se rechaza y la prueba falla. Con el límite 41, el 41 se acepta y la prueba falla. El par 39 y 40 nunca mira los rechazos, y 41 y 42 nunca miran lo que se debe aceptar, así que cada uno deja pasar un error. Con 1 y 100, los dos errores pasan, porque los dos números están lejos del límite."
+    },
+    "check": {
+      "run": "python",
+      "code": "def right(boxes):\n    return 1 <= boxes <= 40\n\n\nmistakes = [lambda boxes: 1 <= boxes < 40, lambda boxes: 1 <= boxes <= 41]\nfor pair in ((1, 100), (39, 40), (41, 42), (40, 41)):\n    print(*pair, all(any(wrong(boxes) != right(boxes) for boxes in pair) for wrong in mistakes))",
+      "output": [
+        "1 100 False",
+        "39 40 False",
+        "41 42 False",
+        "40 41 True"
+      ]
+    }
+  },
+  {
+    "id": "quiz-junior-10",
+    "seniority": "junior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m08.logs-that-answer-questions"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "The seller whose `id` is 2 says: \"I tried to deliver a reservation and the screen said that the service failed.\" These are the lines of the log, shortened. Which request number leads to the failure of this person?",
+      "pt-BR": "A pessoa que vende e tem o `id` 2 diz: \"Tentei entregar uma reserva e a tela disse que o serviço falhou.\" Estas são as linhas do log, encurtadas. Que número de requisição leva à falha dessa pessoa?",
+      "es": "La persona que vende y tiene el `id` 2 dice: \"Intenté entregar una reserva y la pantalla dijo que el servicio falló.\" Estas son las líneas del log, acortadas. ¿Qué número de petición lleva al fallo de esta persona?"
+    },
+    "language": "json",
+    "code": "{\"level\": \"info\", \"event\": \"request\", \"request\": \"c41a90be77d3520f\", \"route\": \"/reservations/{id}/deliver\", \"status\": 409, \"user\": 2}\n{\"level\": \"error\", \"event\": \"defect\", \"request\": \"08d6f21b9ae4c375\", \"error\": \"KeyError\"}\n{\"level\": \"error\", \"event\": \"request\", \"request\": \"08d6f21b9ae4c375\", \"route\": \"/reservations/{id}/deliver\", \"status\": 500, \"user\": 3}\n{\"level\": \"error\", \"event\": \"defect\", \"request\": \"5e0b7c93d1f2486a\", \"error\": \"KeyError\"}\n{\"level\": \"error\", \"event\": \"request\", \"request\": \"5e0b7c93d1f2486a\", \"route\": \"/reservations/{id}/deliver\", \"status\": 500, \"user\": 2}\n{\"level\": \"info\", \"event\": \"request\", \"request\": \"b7f35c08e2196ad4\", \"route\": \"/movements\", \"status\": 201, \"user\": 2}",
+    "answer": "5e0b7c93d1f2486a",
+    "explanation": {
+      "en": "Three facts of the complaint must meet in one line: the person 2, the route of the delivery and a failure of the service, which is a status that starts with 5. The first line has the right person and route, but 409 is a refusal: the service worked and said no. The other 500 belongs to the person 3. With the number in hand, the line `defect` with the same number says which error it was.",
+      "pt-BR": "Três fatos da reclamação precisam se encontrar em uma linha: a pessoa 2, a rota da entrega e uma falha do serviço, que é um status que começa com 5. A primeira linha tem a pessoa e a rota certas, mas 409 é uma recusa: o serviço funcionou e disse não. O outro 500 é da pessoa 3. Com o número na mão, a linha `defect` com o mesmo número diz qual foi o erro.",
+      "es": "Tres hechos de la queja deben encontrarse en una línea: la persona 2, la ruta de la entrega y un fallo del servicio, que es un estado que empieza con 5. La primera línea tiene la persona y la ruta correctas, pero 409 es un rechazo: el servicio funcionó y dijo que no. El otro 500 es de la persona 3. Con el número en la mano, la línea `defect` con el mismo número dice cuál fue el error."
+    },
+    "check": {
+      "run": "python",
+      "code": "LINES = \"\"\"{\"level\": \"info\", \"event\": \"request\", \"request\": \"c41a90be77d3520f\", \"route\": \"/reservations/{id}/deliver\", \"status\": 409, \"user\": 2}\n{\"level\": \"error\", \"event\": \"defect\", \"request\": \"08d6f21b9ae4c375\", \"error\": \"KeyError\"}\n{\"level\": \"error\", \"event\": \"request\", \"request\": \"08d6f21b9ae4c375\", \"route\": \"/reservations/{id}/deliver\", \"status\": 500, \"user\": 3}\n{\"level\": \"error\", \"event\": \"defect\", \"request\": \"5e0b7c93d1f2486a\", \"error\": \"KeyError\"}\n{\"level\": \"error\", \"event\": \"request\", \"request\": \"5e0b7c93d1f2486a\", \"route\": \"/reservations/{id}/deliver\", \"status\": 500, \"user\": 2}\n{\"level\": \"info\", \"event\": \"request\", \"request\": \"b7f35c08e2196ad4\", \"route\": \"/movements\", \"status\": 201, \"user\": 2}\"\"\"\nimport json\n\nfor line in LINES.splitlines():\n    found = json.loads(line)\n    if found.get(\"user\") == 2 and found[\"status\"] >= 500 and found[\"route\"].endswith(\"/deliver\"):\n        print(found[\"request\"])",
+      "output": [
+        "5e0b7c93d1f2486a"
+      ]
+    }
+  },
+  {
+    "id": "quiz-junior-11",
+    "seniority": "junior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m07.an-image-for-stockhouse"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "The image of Stockhouse starts and answers. Someone runs the tests inside it with `docker compose run --rm api python -m pytest` and reads `No module named pytest`. What does this mean?",
+      "pt-BR": "A imagem do Stockhouse inicia e responde. Alguém roda os testes dentro dela com `docker compose run --rm api python -m pytest` e lê `No module named pytest`. O que isso significa?",
+      "es": "La imagen de Stockhouse arranca y responde. Alguien ejecuta las pruebas dentro de ella con `docker compose run --rm api python -m pytest` y lee `No module named pytest`. ¿Qué significa esto?"
+    },
+    "options": [
+      {
+        "en": "The image is right: it has only what the service needs to run.",
+        "pt-BR": "A imagem está certa: ela tem só o que o serviço precisa para rodar.",
+        "es": "La imagen está bien: tiene solo lo que el servicio necesita para funcionar."
+      },
+      {
+        "en": "The image is old: it must be built again with `--no-cache`.",
+        "pt-BR": "A imagem está velha: é preciso construir de novo com `--no-cache`.",
+        "es": "La imagen está vieja: hay que construirla de nuevo con `--no-cache`."
+      },
+      {
+        "en": "The user is wrong: without root, Python does not see the packages.",
+        "pt-BR": "O usuário está errado: sem root, o Python não enxerga os pacotes.",
+        "es": "El usuario está mal: sin root, Python no ve los paquetes."
+      },
+      {
+        "en": "The list is wrong: `pytest` is missing in `runtime.txt`.",
+        "pt-BR": "A lista está errada: falta `pytest` em `runtime.txt`.",
+        "es": "La lista está mal: falta `pytest` en `runtime.txt`."
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "The image installs `runtime.txt`, and the tools of the tests live in `dev.txt`. The folder `tests` is not copied either. Nothing is broken: the tests run outside the image, with the packages of `dev.txt`. Building again gives the same content. The user without root reads the packages of the service without a problem, since the service itself runs. And adding `pytest` to `runtime.txt` would send to the shop a tool that nobody uses there and that someone must update.",
+      "pt-BR": "A imagem instala `runtime.txt`, e as ferramentas dos testes ficam em `dev.txt`. A pasta `tests` também não é copiada. Nada está quebrado: os testes rodam fora da imagem, com os pacotes de `dev.txt`. Construir de novo dá o mesmo conteúdo. O usuário sem root lê os pacotes do serviço sem problema, já que o próprio serviço roda. E incluir `pytest` em `runtime.txt` mandaria para a loja uma ferramenta que ninguém usa lá e que alguém precisa atualizar.",
+      "es": "La imagen instala `runtime.txt`, y las herramientas de las pruebas viven en `dev.txt`. La carpeta `tests` tampoco se copia. Nada está roto: las pruebas se ejecutan fuera de la imagen, con los paquetes de `dev.txt`. Construir de nuevo da el mismo contenido. El usuario sin root lee los paquetes del servicio sin problema, puesto que el propio servicio funciona. Y añadir `pytest` a `runtime.txt` enviaría a la tienda una herramienta que nadie usa allí y que alguien debe actualizar."
+    }
+  },
+  {
+    "id": "quiz-junior-12",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m01.requirements",
+      "m01.issues-and-milestones"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Marina wants to see what is set aside. You write the requirement for the next version. Which sentence can a person who does not know you check with yes or no?",
+      "pt-BR": "Marina quer ver o que está separado. Você escreve o requisito da próxima versão. Qual frase uma pessoa que não conhece você consegue conferir com sim ou não?",
+      "es": "Marina quiere ver lo que está apartado. Tú escribes el requisito de la próxima versión. ¿Qué frase puede comprobar con sí o no una persona que no te conoce?"
+    },
+    "options": [
+      {
+        "en": "\"The list of open reservations is simple and shows what matters to the seller.\"",
+        "pt-BR": "\"A lista de reservas abertas é simples e mostra o que importa para quem vende.\"",
+        "es": "\"La lista de reservas abiertas es simple y muestra lo que importa a quien vende.\""
+      },
+      {
+        "en": "\"The list of open reservations uses an index, so it opens as fast as possible.\"",
+        "pt-BR": "\"A lista de reservas abertas usa um índice, então abre o mais rápido possível.\"",
+        "es": "\"La lista de reservas abiertas usa un índice, así que abre lo más rápido posible.\""
+      },
+      {
+        "en": "\"A seller sees the open reservations of a product, with the reference of each one.\"",
+        "pt-BR": "\"Quem vende vê as reservas abertas de um produto, com a referência de cada uma.\"",
+        "es": "\"Quien vende ve las reservas abiertas de un producto, con la referencia de cada una.\""
+      },
+      {
+        "en": "\"A seller manages the reservations of a product in a complete and practical way.\"",
+        "pt-BR": "\"Quem vende administra as reservas de um produto de forma completa e prática.\"",
+        "es": "\"Quien vende gestiona las reservas de un producto de forma completa y práctica.\""
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "To prove that it is not met, you would show an open reservation of the product that is missing from the list, or a line without its reference. For \"simple\", \"what matters\", \"complete\" and \"practical\", each reader has a different answer, so the discussion only waits for the day of the delivery. The index is part of a solution, and \"as fast as possible\" has no number that could fail.",
+      "pt-BR": "Para provar que ele não foi cumprido, você mostraria uma reserva aberta do produto que falta na lista, ou uma linha sem a referência. Para \"simples\", \"o que importa\", \"completa\" e \"prática\", cada pessoa que lê tem uma resposta diferente, então a discussão só espera o dia da entrega. O índice é parte de uma solução, e \"o mais rápido possível\" não tem um número que possa falhar.",
+      "es": "Para probar que no se cumple, mostrarías una reserva abierta del producto que falta en la lista, o una línea sin su referencia. Para \"simple\", \"lo que importa\", \"completa\" y \"práctica\", cada persona que lee tiene una respuesta distinta, así que la discusión solo espera el día de la entrega. El índice es parte de una solución, y \"lo más rápido posible\" no tiene un número que pueda fallar."
+    }
+  },
+  {
+    "id": "quiz-mid-01",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m03.queries-for-real-questions",
+      "m05.who-did-it"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "The sample data has 7 movements, all recorded before the service knew who did them, so their `user_id` is `NULL`. The table `users` has marina and ana. Someone wants to know how many movements were not made by marina. Which number does this query show?",
+      "pt-BR": "Os dados de exemplo têm 7 movimentações, todas registradas antes de o serviço saber quem as fez, então o `user_id` delas é `NULL`. A tabela `users` tem marina e ana. Alguém quer saber quantas movimentações não foram feitas por marina. Que número esta consulta mostra?",
+      "es": "Los datos de ejemplo tienen 7 movimientos, todos registrados antes de que el servicio supiera quién los hizo, así que su `user_id` es `NULL`. La tabla `users` tiene a marina y ana. Alguien quiere saber cuántos movimientos no fueron hechos por marina. ¿Qué número muestra esta consulta?"
+    },
+    "language": "sql",
+    "code": "SELECT count(*)\nFROM movements AS m\nLEFT JOIN users AS u ON u.id = m.user_id\nWHERE u.username <> 'marina';",
+    "answer": "0",
+    "explanation": {
+      "en": "The `LEFT JOIN` keeps the 7 movements, with an empty `username`. Then the `WHERE` compares that `NULL` with a name, the result is unknown, and a line enters only when the condition is true. The report says that nothing exists, and no error warns anyone. If the unknown ones must count, write `u.username IS DISTINCT FROM 'marina'`, which gives 7. Before that, ask whether \"nobody knows who\" is the same as \"not marina\" for whoever reads the report.",
+      "pt-BR": "O `LEFT JOIN` mantém as 7 movimentações, com `username` vazio. Depois o `WHERE` compara esse `NULL` com um nome, o resultado é desconhecido, e uma linha só entra quando a condição é verdadeira. O relatório diz que não existe nada, e nenhum erro avisa ninguém. Se as desconhecidas devem contar, escreva `u.username IS DISTINCT FROM 'marina'`, que dá 7. Antes disso, pergunte se \"ninguém sabe quem foi\" é o mesmo que \"não foi marina\" para quem lê o relatório.",
+      "es": "El `LEFT JOIN` conserva los 7 movimientos, con `username` vacío. Después el `WHERE` compara ese `NULL` con un nombre, el resultado es desconocido, y una línea entra solo cuando la condición es verdadera. El informe dice que no existe nada, y ningún error avisa a nadie. Si los desconocidos deben contar, escribe `u.username IS DISTINCT FROM 'marina'`, que da 7. Antes de eso, pregunta si \"nadie sabe quién fue\" es lo mismo que \"no fue marina\" para quien lee el informe."
+    },
+    "check": {
+      "run": "sql",
+      "output": [
+        "count",
+        "0",
+        "(1 rows)"
+      ]
+    }
+  },
+  {
+    "id": "quiz-mid-02",
+    "seniority": "mid-level",
+    "difficulty": "advanced",
+    "lessons": [
+      "m04.simultaneous-requests"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Someone reorganized the function that sells units, and now it begins with these lines. The function `reserve` still locks the balance before it writes a reservation. Everything runs in one transaction with the default level of PostgreSQL. What can go wrong?",
+      "pt-BR": "Alguém reorganizou a função que vende unidades, e agora ela começa com estas linhas. A função `reserve` ainda trava o saldo antes de escrever uma reserva. Tudo roda em uma transação com o nível padrão do PostgreSQL. O que pode dar errado?",
+      "es": "Alguien reorganizó la función que vende unidades, y ahora empieza con estas líneas. La función `reserve` todavía bloquea el saldo antes de escribir una reserva. Todo ocurre en una transacción con el nivel predeterminado de PostgreSQL. ¿Qué puede salir mal?"
+    },
+    "language": "python",
+    "code": "reserved = reserved_units(session, product, warehouse)\nbalance = locked_balance(session, product, warehouse)\nafter = rules.balance_after(balance, reserved, change, sku, code)",
+    "options": [
+      {
+        "en": "Nothing: both reads are in the same transaction, so they see the same moment of the data.",
+        "pt-BR": "Nada: as duas leituras estão na mesma transação, então veem o mesmo momento dos dados.",
+        "es": "Nada: las dos lecturas están en la misma transacción, así que ven el mismo momento de los datos."
+      },
+      {
+        "en": "Two sales of one product block each other for ever, because the lock now comes second.",
+        "pt-BR": "Duas vendas de um produto se bloqueiam para sempre, porque a trava agora vem em segundo lugar.",
+        "es": "Dos ventas de un producto se bloquean para siempre, porque el bloqueo ahora llega en segundo lugar."
+      },
+      {
+        "en": "Two simultaneous sales read the same balance, because the first line runs without a lock.",
+        "pt-BR": "Duas vendas simultâneas leem o mesmo saldo, porque a primeira linha roda sem trava.",
+        "es": "Dos ventas simultáneas leen el mismo saldo, porque la primera línea se ejecuta sin bloqueo."
+      },
+      {
+        "en": "A sale takes units that someone set aside while it was waiting for the lock of the balance.",
+        "pt-BR": "Uma venda leva unidades que alguém separou enquanto ela esperava pela trava do saldo.",
+        "es": "Una venta se lleva unidades que alguien apartó mientras ella esperaba el bloqueo del saldo."
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "The sale counts the reservations, stops at the lock, and meanwhile someone sets 20 lamps aside and commits. The sale continues with the new balance and the old count. In the default level, each statement sees what was committed when it started, so being in one transaction does not freeze the two reads. The balance itself is still safe, because it is read with the lock, so two sales never share one number. And there is no deadlock with only one lock for each sale. The rule: first lock, then read everything that the decision uses.",
+      "pt-BR": "A venda conta as reservas, para na trava, e enquanto isso alguém separa 20 lâmpadas e confirma. A venda continua com o saldo novo e a contagem velha. No nível padrão, cada comando vê o que estava confirmado quando ele começou, então estar em uma transação não congela as duas leituras. O saldo em si continua seguro, porque é lido com a trava, então duas vendas nunca usam o mesmo número. E não há deadlock com uma só trava para cada venda. A regra: primeiro trave, depois leia tudo o que a decisão usa.",
+      "es": "La venta cuenta las reservas, se detiene en el bloqueo, y mientras tanto alguien aparta 20 lámparas y confirma. La venta continúa con el saldo nuevo y la cuenta vieja. En el nivel predeterminado, cada sentencia ve lo que estaba confirmado cuando empezó, así que estar en una transacción no congela las dos lecturas. El saldo en sí sigue seguro, porque se lee con el bloqueo, así que dos ventas nunca usan el mismo número. Y no hay deadlock con un solo bloqueo para cada venta. La regla: primero bloquea, después lee todo lo que usa la decisión."
+    }
+  },
+  {
+    "id": "quiz-mid-03",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m07.when-to-migrate",
+      "m06.testing-migrations"
+    ],
+    "type": "boolean",
+    "prompt": {
+      "en": "This is the `upgrade` of a new migration of Stockhouse, which runs with its `migrations/env.py`. The last line fails, because the column does not exist. True or false: after the failure, PostgreSQL has neither the table `shelves` nor the number of this migration.",
+      "pt-BR": "Este é o `upgrade` de uma nova migração do Stockhouse, que roda com o `migrations/env.py` dele. A última linha falha, porque a coluna não existe. Verdadeiro ou falso: depois da falha, o PostgreSQL não tem nem a tabela `shelves` nem o número desta migração.",
+      "es": "Este es el `upgrade` de una migración nueva de Stockhouse, que se ejecuta con su `migrations/env.py`. La última línea falla, porque la columna no existe. Verdadero o falso: después del fallo, PostgreSQL no tiene ni la tabla `shelves` ni el número de esta migración."
+    },
+    "language": "python",
+    "code": "def upgrade() -> None:\n    op.execute(\"CREATE TABLE shelves (code text PRIMARY KEY)\")\n    op.execute(\"INSERT INTO shelves SELECT code FROM warehouses\")\n    op.execute(\"UPDATE shelves SET code = no_such_column\")",
+    "answer": true,
+    "explanation": {
+      "en": "In PostgreSQL, `CREATE TABLE` belongs to the transaction like any `INSERT`, and `env.py` runs the migrations inside one transaction, together with the number of the version. Everything enters or nothing does, so you correct the file and run it again. Not every database does this, and some commands of PostgreSQL, such as `CREATE INDEX CONCURRENTLY`, refuse to run inside a transaction. A migration that uses them needs its own plan for a failure in the middle.",
+      "pt-BR": "No PostgreSQL, `CREATE TABLE` pertence à transação como qualquer `INSERT`, e `env.py` roda as migrações dentro de uma só transação, junto com o número da versão. Tudo entra ou nada entra, então você corrige o arquivo e roda de novo. Nem todo banco faz isso, e alguns comandos do PostgreSQL, como `CREATE INDEX CONCURRENTLY`, se recusam a rodar dentro de uma transação. Uma migração que os usa precisa de um plano próprio para uma falha no meio.",
+      "es": "En PostgreSQL, `CREATE TABLE` pertenece a la transacción como cualquier `INSERT`, y `env.py` ejecuta las migraciones dentro de una sola transacción, junto con el número de la versión. Todo entra o nada entra, así que corriges el archivo y lo ejecutas de nuevo. No todas las bases de datos hacen esto, y algunos comandos de PostgreSQL, como `CREATE INDEX CONCURRENTLY`, se niegan a ejecutarse dentro de una transacción. Una migración que los usa necesita su propio plan para un fallo a la mitad."
+    },
+    "check": {
+      "run": "python",
+      "code": "import subprocess\nimport sys\nfrom pathlib import Path\n\nfrom sqlalchemy import text\n\nfrom app.database import build_engine\nfrom app.settings import load_settings\n\nPath(\"migrations/versions/0005_shelves.py\").write_text('''\nfrom alembic import op\n\nrevision, down_revision, branch_labels, depends_on = \"0005\", \"0004\", None, None\n\n\ndef upgrade() -> None:\n    op.execute(\"CREATE TABLE shelves (code text PRIMARY KEY)\")\n    op.execute(\"INSERT INTO shelves SELECT code FROM warehouses\")\n    op.execute(\"UPDATE shelves SET code = no_such_column\")\n''', encoding=\"utf-8\")\ndone = subprocess.run([sys.executable, \"-m\", \"alembic\", \"upgrade\", \"head\"], capture_output=True, text=True, encoding=\"utf-8\")\nprint(\"failed:\", done.returncode != 0 and \"no_such_column\" in done.stderr)\nwith build_engine(load_settings().database_url).connect() as connection:\n    print(\"table:\", connection.scalar(text(\"SELECT to_regclass('shelves')\")))\n    print(\"version:\", connection.scalar(text(\"SELECT version_num FROM alembic_version\")))",
+      "database": true,
+      "output": [
+        "failed: True",
+        "table: None",
+        "version: 0004"
+      ]
+    }
+  },
+  {
+    "id": "quiz-mid-04",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m04.safe-retries",
+      "m05.who-did-it"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Ana sells 5 cables with the key `till-2-0107`, and it works. Later, marina logs in at the same till, which by mistake sends the same body with the same key. In Stockhouse, the saved request includes the `id` of the person. What does marina receive?",
+      "pt-BR": "Ana vende 5 cabos com a chave `till-2-0107`, e dá certo. Mais tarde, marina entra no mesmo caixa, que por engano envia o mesmo corpo com a mesma chave. No Stockhouse, a requisição guardada inclui o `id` da pessoa. O que marina recebe?",
+      "es": "Ana vende 5 cables con la clave `till-2-0107`, y funciona. Más tarde, marina inicia sesión en la misma caja, que por error envía el mismo cuerpo con la misma clave. En Stockhouse, la petición guardada incluye el `id` de la persona. ¿Qué recibe marina?"
+    },
+    "options": [
+      {
+        "en": "201 with the saved answer of ana, because the key and the body are equal.",
+        "pt-BR": "201 com a resposta guardada de ana, porque a chave e o corpo são iguais.",
+        "es": "201 con la respuesta guardada de ana, porque la clave y el cuerpo son iguales."
+      },
+      {
+        "en": "422, because the key belongs to a request that another person made.",
+        "pt-BR": "422, porque a chave pertence a uma requisição que outra pessoa fez.",
+        "es": "422, porque la clave pertenece a una petición que hizo otra persona."
+      },
+      {
+        "en": "201 with a new sale, because each person has a separate set of keys.",
+        "pt-BR": "201 com uma nova venda, porque cada pessoa tem um conjunto próprio de chaves.",
+        "es": "201 con una venta nueva, porque cada persona tiene su propio conjunto de claves."
+      },
+      {
+        "en": "409, because the stock already changed after the first sale.",
+        "pt-BR": "409, porque o estoque já mudou depois da primeira venda.",
+        "es": "409, porque el stock ya cambió después de la primera venta."
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "The table has one row for each key, whoever sent it, and the service compares the saved request with the new one. The person is part of it, so the two are different and the answer is `key-reused`. Giving the answer of ana to marina would hide a second sale, or show someone a result that belongs to another person. Separate keys for each person would be a possible design, but then the person would have to be part of the primary key. The 409 is for the state of the stock, and here the service refuses before it looks at the stock.",
+      "pt-BR": "A tabela tem uma linha para cada chave, seja quem for que a enviou, e o serviço compara a requisição guardada com a nova. A pessoa faz parte dela, então as duas são diferentes e a resposta é `key-reused`. Dar a resposta de ana a marina esconderia uma segunda venda, ou mostraria a alguém um resultado que é de outra pessoa. Chaves separadas para cada pessoa seriam um desenho possível, mas aí a pessoa teria de fazer parte da chave primária. O 409 é para o estado do estoque, e aqui o serviço recusa antes de olhar para o estoque.",
+      "es": "La tabla tiene una fila para cada clave, la envíe quien la envíe, y el servicio compara la petición guardada con la nueva. La persona es parte de ella, así que las dos son distintas y la respuesta es `key-reused`. Darle a marina la respuesta de ana ocultaría una segunda venta, o mostraría a alguien un resultado que es de otra persona. Claves separadas para cada persona serían un diseño posible, pero entonces la persona tendría que ser parte de la clave primaria. El 409 es para el estado del stock, y aquí el servicio rechaza antes de mirar el stock."
+    },
+    "check": {
+      "run": "python",
+      "code": "from types import SimpleNamespace\n\nfrom app import rules, stock\nfrom app.database import build_engine\nfrom app.errors import PROBLEMS\nfrom app.settings import load_settings\n\nengine = build_engine(load_settings().database_url)\nmarina, ana = SimpleNamespace(id=1, role=\"manager\"), SimpleNamespace(id=2, role=\"seller\")\nsale = (\"CABLE-10\", \"NORTH\", \"sale\", 5, \"till-2-0107\")\nprint(stock.record_movement(engine, ana, *sale)[\"balance\"])\ntry:\n    stock.record_movement(engine, marina, *sale)\nexcept rules.Refusal as refusal:\n    print(PROBLEMS[type(refusal)][:2])",
+      "database": true,
+      "output": [
+        "60",
+        "('key-reused', 422)"
+      ]
+    }
+  },
+  {
+    "id": "quiz-mid-05",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m05.permission-on-each-operation",
+      "m05.who-may-do-what"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Marina changes a rule: a seller may release only the reservations that they made, and a manager may release any. Every private route already knows who is calling. Where does the new check go?",
+      "pt-BR": "Marina muda uma regra: quem vende só pode liberar as reservas que fez, e quem gerencia pode liberar qualquer uma. Toda rota privada já sabe quem está chamando. Onde entra a nova conferência?",
+      "es": "Marina cambia una regla: quien vende solo puede liberar las reservas que hizo, y quien gerencia puede liberar cualquiera. Cada ruta privada ya sabe quién llama. ¿Dónde va la nueva comprobación?"
+    },
+    "options": [
+      {
+        "en": "In the declaration of the route, with a dependency that looks at the role.",
+        "pt-BR": "Na declaração da rota, com uma dependência que olha para o papel.",
+        "es": "En la declaración de la ruta, con una dependencia que mira el rol."
+      },
+      {
+        "en": "In the body of the request, which now also sends the author's name.",
+        "pt-BR": "No corpo da requisição, que agora também envia o nome de quem reservou.",
+        "es": "En el cuerpo de la petición, que ahora también envía el nombre de quien reservó."
+      },
+      {
+        "en": "In a rule that receives the person and the author read with the reservation.",
+        "pt-BR": "Em uma regra que recebe a pessoa e o autor lido junto com a reserva.",
+        "es": "En una regla que recibe a la persona y al autor leído junto con la reserva."
+      },
+      {
+        "en": "In the app of the sellers, which hides the button for the other ones.",
+        "pt-BR": "No aplicativo de quem vende, que esconde o botão nas outras reservas.",
+        "es": "En la aplicación de quien vende, que oculta el botón en las demás reservas."
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "The answer depends on a row: who created this reservation. So the function reads the reservation with its lock and `created_by`, and a rule without HTTP decides with the two people and the role. The declaration of the route runs before anyone reads the row, so it can only decide what depends on the role alone. A name in the body is what the client says about itself, and anyone can write another one. A hidden button is a kindness of the screen, and the request can be sent without it.",
+      "pt-BR": "A resposta depende de uma linha: quem criou esta reserva. Então a função lê a reserva com a trava e com `created_by`, e uma regra sem HTTP decide com as duas pessoas e o papel. A declaração da rota roda antes que alguém leia a linha, então só pode decidir o que depende apenas do papel. Um nome no corpo é o que o cliente diz sobre si mesmo, e qualquer um pode escrever outro. Um botão escondido é uma gentileza da tela, e a requisição pode ser enviada sem ele.",
+      "es": "La respuesta depende de una fila: quién creó esta reserva. Así que la función lee la reserva con su bloqueo y con `created_by`, y una regla sin HTTP decide con las dos personas y el rol. La declaración de la ruta se ejecuta antes de que alguien lea la fila, así que solo puede decidir lo que depende únicamente del rol. Un nombre en el cuerpo es lo que el cliente dice de sí mismo, y cualquiera puede escribir otro. Un botón oculto es una amabilidad de la pantalla, y la petición se puede enviar sin él."
+    }
+  },
+  {
+    "id": "quiz-mid-06",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m02.contract-and-compatibility",
+      "m06.testing-the-contract"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A program of the shop was written last month against the contract of 1.0, and nobody will change it. It ignores fields and headers that it does not know. Which change can break it?",
+      "pt-BR": "Um programa da loja foi escrito no mês passado conforme o contrato da 1.0, e ninguém vai mudá-lo. Ele ignora campos e cabeçalhos que não conhece. Qual mudança pode quebrá-lo?",
+      "es": "Un programa de la tienda se escribió el mes pasado según el contrato de 1.0, y nadie lo va a cambiar. Ignora los campos y las cabeceras que no conoce. ¿Qué cambio puede romperlo?"
+    },
+    "options": [
+      {
+        "en": "In the answer of a sale, `balance` may be `null` during a count.",
+        "pt-BR": "Na resposta de uma venda, `balance` pode ser `null` durante uma contagem.",
+        "es": "En la respuesta de una venta, `balance` puede ser `null` durante un conteo."
+      },
+      {
+        "en": "In a new reservation, `reference` accepts 60 characters and not 40.",
+        "pt-BR": "Em uma nova reserva, `reference` aceita 60 caracteres e não 40.",
+        "es": "En una reserva nueva, `reference` acepta 60 caracteres y no 40."
+      },
+      {
+        "en": "In the list of products, `limit` accepts values up to 200 and not 100.",
+        "pt-BR": "Na lista de produtos, `limit` aceita valores até 200 e não 100.",
+        "es": "En la lista de productos, `limit` acepta valores hasta 200 y no 100."
+      },
+      {
+        "en": "In every answer, a new header says how long the service took.",
+        "pt-BR": "Em toda resposta, um novo cabeçalho diz quanto tempo o serviço levou.",
+        "es": "En cada respuesta, una cabecera nueva dice cuánto tardó el servicio."
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "What enters and what leaves follow opposite rules. The service may accept more than before, because the old program keeps sending what it always sent. It may not answer with something new in a field that already existed: a program that subtracts from `balance` receives `null` on the day of the count and stops. The longer `reference` and the larger `limit` only accept more, and the program ignores the new header.",
+      "pt-BR": "O que entra e o que sai seguem regras opostas. O serviço pode aceitar mais do que antes, porque o programa antigo continua enviando o que sempre enviou. Ele não pode responder com algo novo em um campo que já existia: um programa que subtrai de `balance` recebe `null` no dia da contagem e para. O `reference` mais longo e o `limit` maior só aceitam mais, e o programa ignora o novo cabeçalho.",
+      "es": "Lo que entra y lo que sale siguen reglas opuestas. El servicio puede aceptar más que antes, porque el programa viejo sigue enviando lo que siempre envió. No puede responder con algo nuevo en un campo que ya existía: un programa que resta de `balance` recibe `null` el día del conteo y se detiene. El `reference` más largo y el `limit` mayor solo aceptan más, y el programa ignora la cabecera nueva."
+    },
+    "check": {
+      "run": "python",
+      "code": "import copy\n\nfrom tools.contract import breaking_changes, current\n\nold = current()\n\n\ndef with_change(change):\n    new = copy.deepcopy(old)\n    change(new, new[\"components\"][\"schemas\"])\n    return breaking_changes(old, new)\n\n\ndef null_balance(new, schemas):\n    schemas[\"RecordedMovement\"][\"properties\"][\"balance\"] = {\"anyOf\": [{\"type\": \"integer\"}, {\"type\": \"null\"}]}\n\n\ndef longer_reference(new, schemas):\n    schemas[\"NewReservation\"][\"properties\"][\"reference\"][\"maxLength\"] = 60\n\n\ndef larger_limit(new, schemas):\n    next(one for one in new[\"paths\"][\"/products\"][\"get\"][\"parameters\"] if one[\"name\"] == \"limit\")[\"schema\"][\"maximum\"] = 200\n\n\nfor change in (null_balance, longer_reference, larger_limit):\n    print(with_change(change))",
+      "output": [
+        "['POST /movements 201: the type of balance changed']",
+        "[]",
+        "[]"
+      ]
+    }
+  },
+  {
+    "id": "quiz-mid-07",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m07.the-project-pipeline",
+      "m07.when-to-migrate"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Two branches passed the pipeline, each with a new migration: one is `0005`, the other is `0006`, and both have `down_revision = \"0004\"`. Both entered `main`, and now `alembic upgrade head` says that there are multiple heads. No database has run either of them. What is the best repair?",
+      "pt-BR": "Dois branches passaram no pipeline, cada um com uma nova migração: uma é `0005`, a outra é `0006`, e as duas têm `down_revision = \"0004\"`. As duas entraram em `main`, e agora `alembic upgrade head` diz que há várias pontas (heads). Nenhum banco rodou nenhuma delas. Qual é o melhor reparo?",
+      "es": "Dos ramas pasaron el pipeline, cada una con una migración nueva: una es `0005`, la otra es `0006`, y las dos tienen `down_revision = \"0004\"`. Las dos entraron en `main`, y ahora `alembic upgrade head` dice que hay varias cabezas (heads). Ninguna base de datos ha ejecutado ninguna de las dos. ¿Cuál es el mejor arreglo?"
+    },
+    "options": [
+      {
+        "en": "Run `alembic downgrade 0004` and deliver only one of them in this version.",
+        "pt-BR": "Rodar `alembic downgrade 0004` e entregar só uma delas nesta versão.",
+        "es": "Ejecutar `alembic downgrade 0004` y entregar solo una de ellas en esta versión."
+      },
+      {
+        "en": "Run the pipeline again, because the order of the two merges decided the result.",
+        "pt-BR": "Rodar o pipeline de novo, porque a ordem dos dois merges decidiu o resultado.",
+        "es": "Ejecutar el pipeline de nuevo, porque el orden de los dos merges decidió el resultado."
+      },
+      {
+        "en": "Write `alembic upgrade 0006` in the delivery, because it is the largest number.",
+        "pt-BR": "Escrever `alembic upgrade 0006` na entrega, porque é o maior número.",
+        "es": "Escribir `alembic upgrade 0006` en la entrega, porque es el número más alto."
+      },
+      {
+        "en": "Make `0006` come after `0005`, and test the two together with old data.",
+        "pt-BR": "Fazer `0006` vir depois de `0005`, e testar as duas juntas com dados antigos.",
+        "es": "Hacer que `0006` venga después de `0005`, y probar las dos juntas con datos viejos."
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "Alembic follows `down_revision` and not the size of the number, so today the history has two ends. As nobody has run them, changing `down_revision` of `0006` to `\"0005\"` gives one line again, and the test shows whether one disturbs the other. With `upgrade 0006`, the migration `0005` would never run, and nobody would notice until a column is missing. Going back does not remove the second end, and neither does another run of the pipeline. Each branch was right alone: only a check on the result of the merge sees this.",
+      "pt-BR": "O Alembic segue `down_revision` e não o tamanho do número, então hoje o histórico tem duas pontas. Como ninguém as rodou, mudar o `down_revision` de `0006` para `\"0005\"` volta a dar uma só linha, e o teste mostra se uma atrapalha a outra. Com `upgrade 0006`, a migração `0005` nunca rodaria, e ninguém perceberia até faltar uma coluna. Voltar não remove a segunda ponta, e rodar o pipeline de novo também não. Cada branch estava certo sozinho: só uma conferência no resultado do merge enxerga isso.",
+      "es": "Alembic sigue `down_revision` y no el tamaño del número, así que hoy el historial tiene dos extremos. Como nadie las ha ejecutado, cambiar el `down_revision` de `0006` a `\"0005\"` vuelve a dar una sola línea, y la prueba muestra si una molesta a la otra. Con `upgrade 0006`, la migración `0005` nunca se ejecutaría, y nadie lo notaría hasta que falte una columna. Volver atrás no quita el segundo extremo, y ejecutar otra vez el pipeline tampoco. Cada rama estaba bien sola: solo una comprobación sobre el resultado del merge ve esto."
+    },
+    "check": {
+      "run": "python",
+      "code": "import subprocess\nimport sys\nfrom pathlib import Path\n\n\ndef write(number, before):\n    Path(f\"migrations/versions/{number}_lab.py\").write_text(f'''\nfrom alembic import op\n\nrevision, down_revision, branch_labels, depends_on = \"{number}\", \"{before}\", None, None\n\n\ndef upgrade() -> None:\n    op.execute(\"ALTER TABLE products ADD COLUMN lab_{number} text\")\n''', encoding=\"utf-8\")\n\n\ndef upgrade():\n    done = subprocess.run([sys.executable, \"-m\", \"alembic\", \"upgrade\", \"head\"], capture_output=True, text=True, encoding=\"utf-8\")\n    return done.returncode, \"Multiple head revisions\" in done.stderr + done.stdout\n\n\nwrite(\"0005\", \"0004\")\nwrite(\"0006\", \"0004\")\nprint(upgrade()[1])\nwrite(\"0006\", \"0005\")\nprint(upgrade())",
+      "database": true,
+      "output": [
+        "True",
+        "(0, False)"
+      ]
+    }
+  },
+  {
+    "id": "quiz-mid-08",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m03.indexes-with-evidence",
+      "m04.lists-and-reports"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "The table `movements` has 200,000 rows for 1,000 products, and the index `movements_by_product` on `product_id` and `id`, in this order. For which condition does this index avoid reading most of the table?",
+      "pt-BR": "A tabela `movements` tem 200.000 linhas de 1.000 produtos, e o índice `movements_by_product` em `product_id` e `id`, nessa ordem. Para qual condição esse índice evita ler a maior parte da tabela?",
+      "es": "La tabla `movements` tiene 200.000 filas de 1.000 productos, y el índice `movements_by_product` sobre `product_id` e `id`, en ese orden. ¿Para qué condición evita este índice leer la mayor parte de la tabla?"
+    },
+    "options": [
+      {
+        "en": "`WHERE created_at >= '2026-05-01T00:00:00Z'`",
+        "pt-BR": "`WHERE created_at >= '2026-05-01T00:00:00Z'`",
+        "es": "`WHERE created_at >= '2026-05-01T00:00:00Z'`"
+      },
+      {
+        "en": "`WHERE product_id = 7 AND id < 90000 ORDER BY id DESC LIMIT 51`",
+        "pt-BR": "`WHERE product_id = 7 AND id < 90000 ORDER BY id DESC LIMIT 51`",
+        "es": "`WHERE product_id = 7 AND id < 90000 ORDER BY id DESC LIMIT 51`"
+      },
+      {
+        "en": "`WHERE product_id + 0 = 7 ORDER BY created_at`",
+        "pt-BR": "`WHERE product_id + 0 = 7 ORDER BY created_at`",
+        "es": "`WHERE product_id + 0 = 7 ORDER BY created_at`"
+      },
+      {
+        "en": "`WHERE warehouse_id = 2 ORDER BY created_at DESC LIMIT 51`",
+        "pt-BR": "`WHERE warehouse_id = 2 ORDER BY created_at DESC LIMIT 51`",
+        "es": "`WHERE warehouse_id = 2 ORDER BY created_at DESC LIMIT 51`"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "Inside the index, the rows of product 7 are together and already in the order of `id`. PostgreSQL enters at one point, walks backwards and stops after 51 rows, without sorting. The date and the warehouse are not in the index, so the two conditions that use them read the whole table, even with a `LIMIT`, because the order must be known first. In `product_id + 0`, the index has the column and not the result of the calculation. `EXPLAIN` showed this here with invented data: an index scan for the first one, and a sequential scan for the other three.",
+      "pt-BR": "Dentro do índice, as linhas do produto 7 estão juntas e já na ordem de `id`. O PostgreSQL entra em um ponto, anda para trás e para depois de 51 linhas, sem ordenar. A data e o depósito não estão no índice, então as duas condições que os usam leem a tabela inteira, mesmo com `LIMIT`, porque primeiro é preciso conhecer a ordem. Em `product_id + 0`, o índice tem a coluna e não o resultado da conta. O `EXPLAIN` mostrou isso aqui com dados inventados: leitura pelo índice para a primeira, e leitura sequencial para as outras três.",
+      "es": "Dentro del índice, las filas del producto 7 están juntas y ya en el orden de `id`. PostgreSQL entra en un punto, camina hacia atrás y se detiene después de 51 filas, sin ordenar. La fecha y el almacén no están en el índice, así que las dos condiciones que los usan leen toda la tabla, incluso con `LIMIT`, porque primero hay que conocer el orden. En `product_id + 0`, el índice tiene la columna y no el resultado de la cuenta. `EXPLAIN` mostró esto aquí con datos inventados: lectura por el índice para la primera, y lectura secuencial para las otras tres."
+    }
+  },
+  {
+    "id": "quiz-mid-09",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m04.reservations",
+      "m04.business-rules-in-one-place"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "South has a balance of 25 switches, already without the ones that were delivered. The reservations of this product there are below. A manager sends a correction of -12, and the service refuses it. Which number is in the field `available` of the refusal?",
+      "pt-BR": "O Sul tem um saldo de 25 interruptores, já sem os que foram entregues. As reservas desse produto lá estão abaixo. Uma pessoa que gerencia envia uma correção de -12, e o serviço recusa. Que número está no campo `available` da recusa?",
+      "es": "Sur tiene un saldo de 25 interruptores, ya sin los que se entregaron. Las reservas de este producto allí están abajo. Una persona que gerencia envía una corrección de -12, y el servicio la rechaza. ¿Qué número está en el campo `available` del rechazo?"
+    },
+    "language": "text",
+    "code": "reference  quantity  state\nORDER-21         10  open\nORDER-22          4  released\nORDER-23          5  delivered\nORDER-24          6  open",
+    "answer": "9",
+    "explanation": {
+      "en": "Only the open reservations hold units: 10 and 6 are 16, and 25 minus 16 leaves 9. The released units are free again. The delivered ones already left the balance, so subtracting them again would count them twice and give 4. Adding up every line would give 0. A correction follows the same rule as a sale, because units that were promised are not free, and a person must decide which customer waits.",
+      "pt-BR": "Só as reservas abertas seguram unidades: 10 e 6 são 16, e 25 menos 16 deixa 9. As unidades liberadas estão livres de novo. As entregues já saíram do saldo, então subtrair de novo contaria duas vezes e daria 4. Somar todas as linhas daria 0. Uma correção segue a mesma regra de uma venda, porque unidades prometidas não estão livres, e uma pessoa precisa decidir qual cliente espera.",
+      "es": "Solo las reservas abiertas retienen unidades: 10 y 6 son 16, y 25 menos 16 deja 9. Las unidades liberadas están libres otra vez. Las entregadas ya salieron del saldo, así que restarlas de nuevo las contaría dos veces y daría 4. Sumar todas las líneas daría 0. Una corrección sigue la misma regla que una venta, porque las unidades prometidas no están libres, y una persona debe decidir qué cliente espera."
+    },
+    "check": {
+      "run": "python",
+      "code": "from types import SimpleNamespace\n\nfrom app import rules, stock\nfrom app.database import build_engine\nfrom app.settings import load_settings\n\nengine = build_engine(load_settings().database_url)\nmarina, place = SimpleNamespace(id=1, role=\"manager\"), (\"SWITCH-1\", \"SOUTH\")\nstock.record_movement(engine, marina, *place, \"purchase\", 30)\nnumbers = [stock.reserve(engine, marina, *place, units, reference)[\"id\"]\n           for units, reference in ((10, \"ORDER-21\"), (4, \"ORDER-22\"), (5, \"ORDER-23\"), (6, \"ORDER-24\"))]\nstock.close_reservation(engine, marina, numbers[1], rules.RELEASED)\nstock.close_reservation(engine, marina, numbers[2], rules.DELIVERED)\ntry:\n    stock.record_movement(engine, marina, *place, \"correction\", -12)\nexcept rules.NotEnoughUnits as refusal:\n    print(refusal.extra[\"available\"])",
+      "database": true,
+      "output": [
+        "9"
+      ]
+    }
+  },
+  {
+    "id": "quiz-mid-10",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m06.a-test-plan-by-risk",
+      "m05.adding-login"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A token stops working one hour after the login. PostgreSQL compares `expires_at` with its own clock. Which test proves this rule quickly, and gives the same result in every run?",
+      "pt-BR": "Um token para de funcionar uma hora depois do login. O PostgreSQL compara `expires_at` com o próprio relógio. Qual teste prova essa regra com rapidez e dá o mesmo resultado em toda execução?",
+      "es": "Un token deja de funcionar una hora después del inicio de sesión. PostgreSQL compara `expires_at` con su propio reloj. ¿Qué prueba demuestra esta regla con rapidez y da el mismo resultado en cada ejecución?"
+    },
+    "options": [
+      {
+        "en": "Change the life of a token to 1 second, wait 1 second and expect 401.",
+        "pt-BR": "Mudar a vida de um token para 1 segundo, esperar 1 segundo e esperar 401.",
+        "es": "Cambiar la vida de un token a 1 segundo, esperar 1 segundo y esperar 401."
+      },
+      {
+        "en": "Log in and check that `expires_in` in the answer is exactly 3600.",
+        "pt-BR": "Fazer login e conferir se `expires_in` na resposta é exatamente 3600.",
+        "es": "Iniciar sesión y comprobar que `expires_in` en la respuesta es exactamente 3600."
+      },
+      {
+        "en": "Log in, move `expires_at` of its row to the past and expect 401.",
+        "pt-BR": "Fazer login, mover o `expires_at` da linha para o passado e esperar 401.",
+        "es": "Iniciar sesión, mover el `expires_at` de su fila al pasado y esperar 401."
+      },
+      {
+        "en": "Replace the clock of Python with a false one that is an hour ahead.",
+        "pt-BR": "Trocar o relógio do Python por um falso, adiantado em uma hora.",
+        "es": "Reemplazar el reloj de Python por uno falso, adelantado una hora."
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "The rule compares a stored moment with now. You cannot move now, but the row is yours, so changing the data puts the test exactly in the situation that matters. Waiting about as long as the token lives leaves the result to the speed of the machine. The value `expires_in` is only what the service says: without the condition in the query, it would still be 3600. And a false clock in Python changes nothing, because the comparison happens inside PostgreSQL.",
+      "pt-BR": "A regra compara um momento guardado com o agora. Você não consegue mover o agora, mas a linha é sua, então mudar o dado coloca o teste exatamente na situação que importa. Esperar mais ou menos o tempo de vida do token deixa o resultado para a velocidade da máquina. O valor `expires_in` é só o que o serviço diz: sem a condição na consulta, ele ainda seria 3600. E um relógio falso no Python não muda nada, porque a comparação acontece dentro do PostgreSQL.",
+      "es": "La regla compara un momento guardado con el ahora. No puedes mover el ahora, pero la fila es tuya, así que cambiar el dato pone la prueba exactamente en la situación que importa. Esperar más o menos lo que vive el token deja el resultado a la velocidad de la máquina. El valor `expires_in` es solo lo que el servicio dice: sin la condición en la consulta, seguiría siendo 3600. Y un reloj falso en Python no cambia nada, porque la comparación ocurre dentro de PostgreSQL."
+    }
+  },
+  {
+    "id": "quiz-mid-11",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m08.diagnosing-a-failure"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Since a new monthly report began to run, sales receive 503 now and then. `GET /health` answers 200, and the log has this line. What do you do first?",
+      "pt-BR": "Desde que um novo relatório mensal começou a rodar, as vendas recebem 503 de vez em quando. `GET /health` responde 200, e o log tem esta linha. O que você faz primeiro?",
+      "es": "Desde que un nuevo informe mensual empezó a ejecutarse, las ventas reciben 503 de vez en cuando. `GET /health` responde 200, y el log tiene esta línea. ¿Qué haces primero?"
+    },
+    "language": "json",
+    "code": "{\"level\": \"warning\", \"event\": \"database unavailable\", \"reason\": \"connection failed: ... FATAL:  sorry, too many clients already\"}",
+    "options": [
+      {
+        "en": "Look in `pg_stat_activity` at who holds the connections and since when.",
+        "pt-BR": "Olhar em `pg_stat_activity` quem segura as conexões e desde quando.",
+        "es": "Mirar en `pg_stat_activity` quién retiene las conexiones y desde cuándo."
+      },
+      {
+        "en": "Restart PostgreSQL, because it closes all the connections at once.",
+        "pt-BR": "Reiniciar o PostgreSQL, porque isso fecha todas as conexões de uma vez.",
+        "es": "Reiniciar PostgreSQL, porque eso cierra todas las conexiones de una vez."
+      },
+      {
+        "en": "Raise `max_connections`, because the message says that the limit is low.",
+        "pt-BR": "Aumentar `max_connections`, porque a mensagem diz que o limite está baixo.",
+        "es": "Subir `max_connections`, porque el mensaje dice que el límite es bajo."
+      },
+      {
+        "en": "Check the password and the port in the address, because nobody can connect.",
+        "pt-BR": "Conferir a senha e a porta no endereço, porque ninguém consegue conectar.",
+        "es": "Revisar la contraseña y el puerto en la dirección, porque nadie puede conectarse."
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "PostgreSQL answered, so the address is right: it refused because all the places are taken. The question is by whom. The view shows the program, the state and the start of each connection, and here the suspect is a report that opens connections and does not close them. A restart brings the sales back for a while and erases this evidence. A larger limit costs memory, and a program that never closes its connections fills it too. After the evidence, you may stop the report to help the shop, and correct it calmly.",
+      "pt-BR": "O PostgreSQL respondeu, então o endereço está certo: ele recusou porque todos os lugares estão ocupados. A pergunta é por quem. A visão mostra o programa, o estado e o início de cada conexão, e aqui o suspeito é um relatório que abre conexões e não as fecha. Reiniciar traz as vendas de volta por um tempo e apaga essa evidência. Um limite maior custa memória, e um programa que nunca fecha as conexões também o enche. Depois da evidência, você pode parar o relatório para ajudar a loja, e corrigi-lo com calma.",
+      "es": "PostgreSQL respondió, así que la dirección es correcta: rechazó porque todos los lugares están ocupados. La pregunta es por quién. La vista muestra el programa, el estado y el inicio de cada conexión, y aquí el sospechoso es un informe que abre conexiones y no las cierra. Un reinicio devuelve las ventas por un rato y borra esta evidencia. Un límite mayor cuesta memoria, y un programa que nunca cierra sus conexiones también lo llena. Después de la evidencia, puedes detener el informe para ayudar a la tienda, y corregirlo con calma."
+    }
+  },
+  {
+    "id": "quiz-mid-12",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m01.risks-and-unknowns",
+      "m01.estimating-and-replanning"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "On the first day, three people will type the count of 4,000 products in one weekend. The team is not sure that it fits. Which experiment answers this risk with the least work?",
+      "pt-BR": "No primeiro dia, três pessoas vão digitar a contagem de 4.000 produtos em um fim de semana. A equipe não tem certeza de que cabe. Qual experimento responde a esse risco com menos trabalho?",
+      "es": "El primer día, tres personas van a teclear el conteo de 4.000 productos en un fin de semana. El equipo no está seguro de que alcance. ¿Qué experimento responde a este riesgo con menos trabajo?"
+    },
+    "options": [
+      {
+        "en": "Load 4,000 invented rows with a script and measure how long it takes.",
+        "pt-BR": "Carregar 4.000 linhas inventadas com um script e medir quanto tempo leva.",
+        "es": "Cargar 4.000 filas inventadas con un script y medir cuánto tarda."
+      },
+      {
+        "en": "Build the screen that imports a file, and see whether the team likes it.",
+        "pt-BR": "Construir a tela que importa um arquivo, e ver se a equipe gosta dela.",
+        "es": "Construir la pantalla que importa un archivo, y ver si al equipo le gusta."
+      },
+      {
+        "en": "Ask one person to count and type 50 real products, with a clock.",
+        "pt-BR": "Pedir a uma pessoa que conte e digite 50 produtos reais, com um relógio.",
+        "es": "Pedir a una persona que cuente y teclee 50 productos reales, con un reloj."
+      },
+      {
+        "en": "Ask the three people for an estimate, and add half to be safe.",
+        "pt-BR": "Pedir uma estimativa às três pessoas, e somar metade por segurança.",
+        "es": "Pedir una estimación a las tres personas, y sumar la mitad por seguridad."
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "The doubt is about people, shelves and typing, so the experiment must include them. If 50 products take 50 minutes, 4,000 take about 67 hours of work, or 22 for each person, and the plan changes today. The script measures the database, which nobody doubts. The import screen is days of work before the first answer, and perhaps the right decision after it. An estimate with half added is still the same guess, only larger. Decide before you start which result would change the plan.",
+      "pt-BR": "A dúvida é sobre pessoas, prateleiras e digitação, então o experimento precisa incluí-las. Se 50 produtos levam 50 minutos, 4.000 levam cerca de 67 horas de trabalho, ou 22 para cada pessoa, e o plano muda hoje. O script mede o banco, de que ninguém duvida. A tela de importação são dias de trabalho antes da primeira resposta, e talvez a decisão certa depois dela. Uma estimativa com metade a mais ainda é o mesmo palpite, só que maior. Decida antes de começar qual resultado mudaria o plano.",
+      "es": "La duda es sobre personas, estantes y tecleo, así que el experimento debe incluirlos. Si 50 productos toman 50 minutos, 4.000 toman unas 67 horas de trabajo, o 22 para cada persona, y el plan cambia hoy. El script mide la base de datos, de la que nadie duda. La pantalla de importación son días de trabajo antes de la primera respuesta, y quizá la decisión correcta después de ella. Una estimación con la mitad añadida sigue siendo la misma suposición, solo que más grande. Decide antes de empezar qué resultado cambiaría el plan."
+    }
+  },
+  {
+    "id": "quiz-senior-01",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m04.simultaneous-requests",
+      "m02.choosing-between-options"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Four copies of the service run behind one address. To relieve PostgreSQL, someone proposes that each copy keep the available quantity of each product in its own memory for 30 seconds. Where is this acceptable?",
+      "pt-BR": "Quatro cópias do serviço rodam atrás de um só endereço. Para aliviar o PostgreSQL, alguém propõe que cada cópia guarde a quantidade disponível de cada produto na própria memória por 30 segundos. Onde isso é aceitável?",
+      "es": "Cuatro copias del servicio funcionan detrás de una sola dirección. Para aliviar a PostgreSQL, alguien propone que cada copia guarde en su propia memoria la cantidad disponible de cada producto durante 30 segundos. ¿Dónde es aceptable?"
+    },
+    "options": [
+      {
+        "en": "In the list and in the sale, because the `CHECK` of the table stops any balance below zero.",
+        "pt-BR": "Na lista e na venda, porque o `CHECK` da tabela barra qualquer saldo abaixo de zero.",
+        "es": "En la lista y en la venta, porque el `CHECK` de la tabla frena cualquier saldo por debajo de cero."
+      },
+      {
+        "en": "Only in the list, if Marina accepts an old number, while the sale still reads the locked row.",
+        "pt-BR": "Só na lista, se Marina aceitar um número velho, enquanto a venda ainda lê a linha travada.",
+        "es": "Solo en la lista, si Marina acepta un número viejo, mientras la venta sigue leyendo la fila bloqueada."
+      },
+      {
+        "en": "In the list and in the sale, if each copy erases its number after every sale that it records.",
+        "pt-BR": "Na lista e na venda, se cada cópia apagar o seu número depois de cada venda que registra.",
+        "es": "En la lista y en la venta, si cada copia borra su número después de cada venta que registra."
+      },
+      {
+        "en": "Nowhere, because a number kept outside the database can never be shown to a person.",
+        "pt-BR": "Em lugar nenhum, porque um número guardado fora do banco nunca pode ser mostrado a uma pessoa.",
+        "es": "En ningún lugar, porque un número guardado fuera de la base de datos nunca se puede mostrar a una persona."
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "Showing and deciding are different uses. A list is already old when someone reads it, so 30 seconds may be a fair price, and that is a question for the client. The decision to sell needs the number of now, under the lock. Erasing the memory after a sale reaches only the copy that made it, and the other three keep the old number. The `CHECK` sees the balance and not the units set aside, so it would let promised lamps leave. Before any of this, measure whether the list is what weighs on the database.",
+      "pt-BR": "Mostrar e decidir são usos diferentes. Uma lista já está velha quando alguém a lê, então 30 segundos podem ser um preço justo, e essa é uma pergunta para o cliente. A decisão de vender precisa do número de agora, sob a trava. Apagar a memória depois de uma venda só alcança a cópia que vendeu, e as outras três mantêm o número velho. O `CHECK` vê o saldo e não as unidades separadas, então deixaria sair lâmpadas prometidas. Antes de tudo isso, meça se é mesmo a lista que pesa no banco.",
+      "es": "Mostrar y decidir son usos distintos. Una lista ya es vieja cuando alguien la lee, así que 30 segundos pueden ser un precio justo, y esa es una pregunta para el cliente. La decisión de vender necesita el número de ahora, bajo el bloqueo. Borrar la memoria después de una venta solo alcanza a la copia que vendió, y las otras tres conservan el número viejo. El `CHECK` ve el saldo y no las unidades apartadas, así que dejaría salir lámparas prometidas. Antes de todo esto, mide si la lista es lo que pesa sobre la base de datos."
+    }
+  },
+  {
+    "id": "quiz-senior-02",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m03.changing-a-table-in-use",
+      "m03.rules-in-the-database"
+    ],
+    "type": "boolean",
+    "prompt": {
+      "en": "A large table has old rows that break a new rule. True or false: after the command below, PostgreSQL also accepts new rows that break the rule, until someone runs `VALIDATE CONSTRAINT`.",
+      "pt-BR": "Uma tabela grande tem linhas antigas que quebram uma nova regra. Verdadeiro ou falso: depois do comando abaixo, o PostgreSQL também aceita linhas novas que quebram a regra, até alguém rodar `VALIDATE CONSTRAINT`.",
+      "es": "Una tabla grande tiene filas viejas que rompen una regla nueva. Verdadero o falso: después del comando de abajo, PostgreSQL también acepta filas nuevas que rompen la regla, hasta que alguien ejecute `VALIDATE CONSTRAINT`."
+    },
+    "language": "sql",
+    "code": "ALTER TABLE shelf ADD CONSTRAINT not_below_zero CHECK (units >= 0) NOT VALID;",
+    "answer": false,
+    "explanation": {
+      "en": "`NOT VALID` skips only the check of the rows that already exist. From that moment on, every `INSERT` and `UPDATE` must obey the rule, including an `UPDATE` that touches an old wrong row for another reason. This allows a change in steps: first protect what arrives, then repair the old rows calmly, and at last run `VALIDATE CONSTRAINT`, which reads the table without stopping the writes. The warning for the team is that an old row can begin to refuse an edit that worked yesterday.",
+      "pt-BR": "`NOT VALID` só pula a conferência das linhas que já existem. A partir desse momento, todo `INSERT` e todo `UPDATE` precisam obedecer à regra, inclusive um `UPDATE` que toca uma linha antiga errada por outro motivo. Isso permite uma mudança em etapas: primeiro proteger o que chega, depois corrigir as linhas antigas com calma e, por fim, rodar `VALIDATE CONSTRAINT`, que lê a tabela sem parar as escritas. O aviso para a equipe é que uma linha antiga pode passar a recusar uma edição que ontem funcionava.",
+      "es": "`NOT VALID` solo omite la comprobación de las filas que ya existen. Desde ese momento, cada `INSERT` y cada `UPDATE` debe obedecer la regla, incluso un `UPDATE` que toca una fila vieja incorrecta por otro motivo. Esto permite un cambio por pasos: primero proteger lo que llega, después reparar las filas viejas con calma y, al final, ejecutar `VALIDATE CONSTRAINT`, que lee la tabla sin detener las escrituras. El aviso para el equipo es que una fila vieja puede empezar a rechazar una edición que ayer funcionaba."
+    },
+    "check": {
+      "run": "sql",
+      "code": "CREATE TEMP TABLE shelf (units integer);\nINSERT INTO shelf VALUES (-1);\nALTER TABLE shelf ADD CONSTRAINT not_below_zero CHECK (units >= 0) NOT VALID;\nINSERT INTO shelf VALUES (-2);",
+      "output": [
+        "error: new row for relation \"shelf\" violates check constraint \"not_below_zero\"",
+        "DETAIL:  Failing row contains (-2)."
+      ],
+      "exitCode": 1
+    }
+  },
+  {
+    "id": "quiz-senior-03",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m04.simultaneous-requests",
+      "m06.testing-simultaneous-requests"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "North has 25 lamps. Two people sell 10 at the same moment, each with the same single `UPDATE` in its own transaction, in the default level of PostgreSQL. The second one waits, because the first one holds the row. Which quantity does the second `UPDATE` return after the first commit?",
+      "pt-BR": "O Norte tem 25 lâmpadas. Duas pessoas vendem 10 no mesmo momento, cada uma com o mesmo `UPDATE` único na própria transação, no nível padrão do PostgreSQL. A segunda espera, porque a primeira segura a linha. Que quantidade o segundo `UPDATE` devolve depois da primeira confirmação?",
+      "es": "Norte tiene 25 lámparas. Dos personas venden 10 en el mismo momento, cada una con el mismo `UPDATE` único en su propia transacción, en el nivel predeterminado de PostgreSQL. La segunda espera, porque la primera retiene la fila. ¿Qué cantidad devuelve el segundo `UPDATE` después de la primera confirmación?"
+    },
+    "language": "sql",
+    "code": "UPDATE balances SET quantity = quantity - 10\nWHERE product_id = 1 AND warehouse_id = 1 AND quantity >= 10\nRETURNING quantity;",
+    "answer": "5",
+    "explanation": {
+      "en": "When the row is free, PostgreSQL reads its newest version, checks the `WHERE` again and calculates with 15, not with the 25 that existed when the statement began. So nothing is lost, and with 5 left a third sale would change no row at all. The answer 15 would be the lost update, which happens when the program reads the number, calculates outside and writes the result. This short form protects one number in one row. When the decision also needs the reservations, a lock before the reads says the same with more freedom.",
+      "pt-BR": "Quando a linha fica livre, o PostgreSQL lê a versão mais nova dela, confere o `WHERE` de novo e calcula com 15, não com os 25 que existiam quando o comando começou. Então nada se perde, e com 5 restantes uma terceira venda não mudaria linha nenhuma. A resposta 15 seria a atualização perdida, que acontece quando o programa lê o número, calcula do lado de fora e escreve o resultado. Essa forma curta protege um número em uma linha. Quando a decisão também precisa das reservas, uma trava antes das leituras diz o mesmo com mais liberdade.",
+      "es": "Cuando la fila queda libre, PostgreSQL lee su versión más nueva, comprueba el `WHERE` de nuevo y calcula con 15, no con los 25 que existían cuando la sentencia empezó. Así que nada se pierde, y con 5 restantes una tercera venta no cambiaría ninguna fila. La respuesta 15 sería la actualización perdida, que ocurre cuando el programa lee el número, calcula afuera y escribe el resultado. Esta forma corta protege un número en una fila. Cuando la decisión también necesita las reservas, un bloqueo antes de las lecturas dice lo mismo con más libertad."
+    },
+    "check": {
+      "run": "python",
+      "code": "import threading\nimport time\n\nimport psycopg\n\nfrom app.settings import load_settings\n\nSALE = \"\"\"UPDATE balances SET quantity = quantity - 10\nWHERE product_id = 1 AND warehouse_id = 1 AND quantity >= 10\nRETURNING quantity\"\"\"\nBLOCKED = \"SELECT count(*) FROM pg_locks WHERE NOT granted AND pg_backend_pid() = ANY(pg_blocking_pids(pid))\"\nurl, found = load_settings().database_url.replace(\"+psycopg\", \"\"), []\nwith psycopg.connect(url) as first, psycopg.connect(url) as second:\n    print(first.execute(SALE).fetchone()[0])\n    other = threading.Thread(target=lambda: found.append(second.execute(SALE).fetchone()[0]))\n    other.start()\n    limit = time.monotonic() + 20\n    while not (waited := first.execute(BLOCKED).fetchone()[0]) and time.monotonic() < limit:\n        time.sleep(0.01)\n    first.commit()\n    other.join()\nprint(\"waited:\", waited)\nprint(*found)",
+      "database": true,
+      "output": [
+        "15",
+        "waited: 1",
+        "5"
+      ]
+    }
+  },
+  {
+    "id": "quiz-senior-04",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m05.who-did-it",
+      "m03.balance-and-history"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Marina decides that, one year after a person leaves Lumen, their name must not appear any more. She still wants to know which movements were made by the same person. The history points to `users` by `user_id`. Which change gives her both?",
+      "pt-BR": "Marina decide que, um ano depois de uma pessoa sair da Lumen, o nome dela não deve mais aparecer. Ela ainda quer saber quais movimentações foram feitas pela mesma pessoa. O histórico aponta para `users` por `user_id`. Qual mudança dá as duas coisas?",
+      "es": "Marina decide que, un año después de que una persona deja Lumen, su nombre no debe aparecer más. Todavía quiere saber qué movimientos hizo una misma persona. El historial apunta a `users` por `user_id`. ¿Qué cambio le da las dos cosas?"
+    },
+    "options": [
+      {
+        "en": "Delete the row of the person in `users`, with the option that also deletes what points to it.",
+        "pt-BR": "Apagar a linha da pessoa em `users`, com a opção que também apaga o que aponta para ela.",
+        "es": "Borrar la fila de la persona en `users`, con la opción que también borra lo que apunta a ella."
+      },
+      {
+        "en": "Put `NULL` in the `user_id` of the person's movements, and then delete the row in `users`.",
+        "pt-BR": "Colocar `NULL` no `user_id` das movimentações da pessoa, e depois apagar a linha em `users`.",
+        "es": "Poner `NULL` en el `user_id` de los movimientos de la persona, y después borrar la fila en `users`."
+      },
+      {
+        "en": "Point the movements of everyone who left to one shared user, called `former`.",
+        "pt-BR": "Apontar as movimentações de todos os que saíram para um só usuário, chamado `former`.",
+        "es": "Apuntar los movimientos de todos los que se fueron a un solo usuario, llamado `former`."
+      },
+      {
+        "en": "Keep the row and its `id`, and replace the `username` with a neutral one, such as `former-7`.",
+        "pt-BR": "Manter a linha e o `id` dela, e trocar o `username` por um neutro, como `former-7`.",
+        "es": "Conservar la fila y su `id`, y reemplazar el `username` por uno neutro, como `former-7`."
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "The history keeps a number, and the name lives in one place, so one change removes it from every list. Deleting with everything that points to the row destroys the history, and the balances lose their explanation. With `NULL`, or with one shared user, the name is gone, but nobody can tell the movements of two people apart. Remember the other places: the copies of the database still have the old name until they are thrown away. And whether a neutral name is enough is a question for whoever answers for privacy in the company, not for the code.",
+      "pt-BR": "O histórico guarda um número, e o nome vive em um só lugar, então uma mudança o tira de todas as listas. Apagar com tudo o que aponta para a linha destrói o histórico, e os saldos perdem a explicação. Com `NULL`, ou com um só usuário para todos, o nome some, mas ninguém distingue as movimentações de duas pessoas. Lembre-se dos outros lugares: as cópias do banco ainda têm o nome antigo até serem descartadas. E se um nome neutro basta é uma pergunta para quem responde pela privacidade na empresa, não para o código.",
+      "es": "El historial guarda un número, y el nombre vive en un solo lugar, así que un cambio lo quita de todas las listas. Borrar con todo lo que apunta a la fila destruye el historial, y los saldos pierden su explicación. Con `NULL`, o con un solo usuario para todos, el nombre desaparece, pero nadie distingue los movimientos de dos personas. Recuerda los otros lugares: las copias de la base de datos todavía tienen el nombre viejo hasta que se desechen. Y si un nombre neutro basta es una pregunta para quien responde por la privacidad en la empresa, no para el código."
+    }
+  },
+  {
+    "id": "quiz-senior-05",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m06.testing-migrations",
+      "m07.when-to-migrate"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A migration fills a new column in 3 million movements with one `UPDATE`. Its test starts from the older version, with 5 rows, and passes. The shop will keep selling during the migration. Which risk does this test not show?",
+      "pt-BR": "Uma migração preenche uma nova coluna em 3 milhões de movimentações com um só `UPDATE`. O teste dela parte da versão mais antiga, com 5 linhas, e passa. A loja vai continuar vendendo durante a migração. Que risco esse teste não mostra?",
+      "es": "Una migración llena una columna nueva en 3 millones de movimientos con un solo `UPDATE`. Su prueba parte de la versión más vieja, con 5 filas, y pasa. La tienda seguirá vendiendo durante la migración. ¿Qué riesgo no muestra esta prueba?"
+    },
+    "options": [
+      {
+        "en": "How long the locks last, and which requests wait meanwhile.",
+        "pt-BR": "Quanto tempo as travas duram, e quais requisições esperam nesse meio-tempo.",
+        "es": "Cuánto duran los bloqueos, y qué peticiones esperan mientras tanto."
+      },
+      {
+        "en": "Whether the old rows keep their values after the change.",
+        "pt-BR": "Se as linhas antigas mantêm os seus valores depois da mudança.",
+        "es": "Si las filas viejas conservan sus valores después del cambio."
+      },
+      {
+        "en": "Whether the new column has the type that the models describe.",
+        "pt-BR": "Se a nova coluna tem o tipo que os modelos descrevem.",
+        "es": "Si la columna nueva tiene el tipo que los modelos describen."
+      },
+      {
+        "en": "Whether half of the rows stay changed when the `UPDATE` fails.",
+        "pt-BR": "Se metade das linhas fica mudada quando o `UPDATE` falha.",
+        "es": "Si la mitad de las filas queda cambiada cuando el `UPDATE` falla."
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "Five rows prove what the migration does to the data, and say nothing about time. The `ALTER TABLE` that creates the column takes a strong lock, and in the same transaction it is held until the last of the 3 million rows is written, so sales wait. Measure it on a copy with a realistic size. If it takes too long, add the column in one step, fill it in small groups with a commit in each, and only then make it required. The values and the types are what small tests see well, and a single `UPDATE` never stays half done.",
+      "pt-BR": "Cinco linhas provam o que a migração faz com os dados, e não dizem nada sobre tempo. O `ALTER TABLE` que cria a coluna pega uma trava forte e, na mesma transação, ela fica até a última das 3 milhões de linhas ser escrita, então as vendas esperam. Meça em uma cópia com tamanho realista. Se demorar demais, crie a coluna em uma etapa, preencha em grupos pequenos com uma confirmação em cada um, e só então a torne obrigatória. Os valores e os tipos são o que testes pequenos enxergam bem, e um único `UPDATE` nunca fica pela metade.",
+      "es": "Cinco filas prueban lo que la migración hace con los datos, y no dicen nada del tiempo. El `ALTER TABLE` que crea la columna toma un bloqueo fuerte y, en la misma transacción, lo conserva hasta que se escribe la última de los 3 millones de filas, así que las ventas esperan. Mídelo en una copia de tamaño realista. Si tarda demasiado, crea la columna en un paso, llénala en grupos pequeños con una confirmación en cada uno, y solo entonces hazla obligatoria. Los valores y los tipos son lo que las pruebas pequeñas ven bien, y un solo `UPDATE` nunca queda a medias."
+    }
+  },
+  {
+    "id": "quiz-senior-06",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m07.from-commit-to-version",
+      "m07.an-image-for-stockhouse"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "In a release, one job builds the image, starts it and tests it. The next job builds again from the same commit, with the base and the packages pinned, and publishes that second image. Everything is green. What is still not proven?",
+      "pt-BR": "Em uma release, um job constrói a imagem, inicia e testa. O job seguinte constrói de novo a partir do mesmo commit, com a base e os pacotes fixados, e publica essa segunda imagem. Está tudo verde. O que ainda não foi provado?",
+      "es": "En una release, un job construye la imagen, la arranca y la prueba. El job siguiente construye de nuevo desde el mismo commit, con la base y los paquetes fijados, y publica esa segunda imagen. Todo está en verde. ¿Qué falta por demostrar?"
+    },
+    "options": [
+      {
+        "en": "That the packages of the second image have the versions that the team chose.",
+        "pt-BR": "Que os pacotes da segunda imagem têm as versões que a equipe escolheu.",
+        "es": "Que los paquetes de la segunda imagen tienen las versiones que eligió el equipo."
+      },
+      {
+        "en": "Nothing: the same commit with pinned parts gives the same image, byte by byte.",
+        "pt-BR": "Nada: o mesmo commit com partes fixadas dá a mesma imagem, byte por byte.",
+        "es": "Nada: el mismo commit con partes fijadas da la misma imagen, byte por byte."
+      },
+      {
+        "en": "That the image which was published starts, because nobody ever ran that one.",
+        "pt-BR": "Que a imagem publicada inicia, porque ninguém nunca rodou exatamente aquela.",
+        "es": "Que la imagen publicada arranca, porque nadie ejecutó nunca exactamente esa."
+      },
+      {
+        "en": "That the code inside the second image is the one of the commit with the tag.",
+        "pt-BR": "Que o código dentro da segunda imagem é o do commit que tem a tag.",
+        "es": "Que el código dentro de la segunda imagen es el del commit que tiene la etiqueta."
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "The hashes prove the packages, and the commit proves the code. But the second build is another object: files receive other times, so its digest is normally different, and a full disk or a changed step of that job would reach only the shop. The chance is small, and closing it is cheap: publish the image that was tested, identified by its digest, or start the published one before announcing it. The guide's own workflow builds twice, so this is a real point for a review.",
+      "pt-BR": "Os hashes provam os pacotes, e o commit prova o código. Mas a segunda construção é outro objeto: os arquivos recebem outros horários, então o digest normalmente é diferente, e um disco cheio ou uma etapa mudada naquele job só apareceria na loja. A chance é pequena, e fechar esse buraco é barato: publique a imagem que foi testada, identificada pelo digest, ou inicie a publicada antes de anunciá-la. O próprio workflow do guia constrói duas vezes, então este é um ponto real para uma revisão.",
+      "es": "Los hashes prueban los paquetes, y el commit prueba el código. Pero la segunda construcción es otro objeto: los archivos reciben otras horas, así que su digest normalmente es distinto, y un disco lleno o un paso cambiado de ese job solo aparecería en la tienda. La probabilidad es pequeña, y cerrar ese hueco es barato: publica la imagen que se probó, identificada por su digest, o arranca la publicada antes de anunciarla. El propio workflow de la guía construye dos veces, así que este es un punto real para una revisión."
+    }
+  },
+  {
+    "id": "quiz-senior-07",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m04.transfers-and-transactions",
+      "m04.safe-retries"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "After each sale, the accounting program of Lumen must receive a message by HTTP. A sale must never be lost there, even if one of the two programs stops. The accounting accepts repeated messages with the same number. Which design keeps this promise?",
+      "pt-BR": "Depois de cada venda, o programa de contabilidade da Lumen deve receber uma mensagem por HTTP. Uma venda nunca pode se perder lá, mesmo que um dos dois programas pare. A contabilidade aceita mensagens repetidas com o mesmo número. Qual desenho cumpre essa promessa?",
+      "es": "Después de cada venta, el programa de contabilidad de Lumen debe recibir un mensaje por HTTP. Una venta nunca se puede perder allí, aunque uno de los dos programas se detenga. La contabilidad acepta mensajes repetidos con el mismo número. ¿Qué diseño cumple esta promesa?"
+    },
+    "options": [
+      {
+        "en": "Call the accounting inside the transaction of the sale, with a timeout of 2 seconds.",
+        "pt-BR": "Chamar a contabilidade dentro da transação da venda, com um limite de 2 segundos.",
+        "es": "Llamar a la contabilidad dentro de la transacción de la venta, con un límite de 2 segundos."
+      },
+      {
+        "en": "Write the message in a table with the sale, and let another process send it until it works.",
+        "pt-BR": "Escrever a mensagem em uma tabela junto com a venda, e outro processo a envia até dar certo.",
+        "es": "Escribir el mensaje en una tabla junto con la venta, y que otro proceso lo envíe hasta que funcione."
+      },
+      {
+        "en": "Call the accounting right after the commit, because by then the sale is certain.",
+        "pt-BR": "Chamar a contabilidade logo depois da confirmação, porque aí a venda já é certa.",
+        "es": "Llamar a la contabilidad justo después de la confirmación, porque entonces la venta ya es segura."
+      },
+      {
+        "en": "Start a thread that sends the message, so that the seller does not wait for it.",
+        "pt-BR": "Iniciar uma thread que envia a mensagem, para que quem vende não espere por ela.",
+        "es": "Iniciar un hilo que envía el mensaje, para que quien vende no lo espere."
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "The sale and its message enter in one transaction, so there is no sale without a message waiting. The sender may stop between sending and marking it as sent, and then it sends again: the number makes the repetition harmless. Inside the transaction, the lamps stay locked during the call, and an undone sale cannot take back a message that already left. After the commit, or in a thread, a process that stops at the wrong moment forgets the message, and nothing remembers that it was missing. The price is one more process, a small delay, and someone who watches the messages that never leave.",
+      "pt-BR": "A venda e a mensagem entram em uma só transação, então não existe venda sem uma mensagem à espera. Quem envia pode parar entre enviar e marcar como enviada, e aí envia de novo: o número torna a repetição inofensiva. Dentro da transação, as lâmpadas ficam travadas durante a chamada, e uma venda desfeita não consegue recolher uma mensagem que já saiu. Depois da confirmação, ou em uma thread, um processo que para no momento errado esquece a mensagem, e nada lembra que ela faltou. O preço é mais um processo, um pequeno atraso e alguém que acompanhe as mensagens que nunca saem.",
+      "es": "La venta y su mensaje entran en una sola transacción, así que no hay venta sin un mensaje en espera. Quien envía puede detenerse entre enviar y marcarlo como enviado, y entonces envía de nuevo: el número hace que la repetición sea inofensiva. Dentro de la transacción, las lámparas quedan bloqueadas durante la llamada, y una venta deshecha no puede recoger un mensaje que ya salió. Después de la confirmación, o en un hilo, un proceso que se detiene en el mal momento olvida el mensaje, y nada recuerda que faltó. El precio es un proceso más, un pequeño retraso y alguien que vigile los mensajes que nunca salen."
+    }
+  },
+  {
+    "id": "quiz-senior-08",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m05.basic-security-review"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Stockhouse will answer outside the shop, with HTTPS and three copies of the service. Today nothing counts wrong logins. Which first protection slows down whoever guesses passwords, without giving them a way to keep ana out of work?",
+      "pt-BR": "O Stockhouse vai responder fora da loja, com HTTPS e três cópias do serviço. Hoje nada conta os logins errados. Qual primeira proteção atrasa quem tenta adivinhar senhas, sem dar a essa pessoa um jeito de deixar ana sem trabalhar?",
+      "es": "Stockhouse va a responder fuera de la tienda, con HTTPS y tres copias del servicio. Hoy nada cuenta los inicios de sesión fallidos. ¿Qué primera protección frena a quien adivina contraseñas, sin darle una manera de dejar a ana sin trabajar?"
+    },
+    "options": [
+      {
+        "en": "Disable an account after 5 wrong passwords, until a manager opens it again.",
+        "pt-BR": "Desativar uma conta depois de 5 senhas erradas, até alguém da gerência reabrir.",
+        "es": "Desactivar una cuenta después de 5 contraseñas incorrectas, hasta que gerencia la reabra."
+      },
+      {
+        "en": "Count the wrong logins in the memory of each copy, and block for one minute.",
+        "pt-BR": "Contar os logins errados na memória de cada cópia, e bloquear por um minuto.",
+        "es": "Contar los inicios fallidos en la memoria de cada copia, y bloquear por un minuto."
+      },
+      {
+        "en": "Raise the cost of the hash until each login takes about five seconds.",
+        "pt-BR": "Aumentar o custo do hash até cada login levar cerca de cinco segundos.",
+        "es": "Subir el costo del hash hasta que cada inicio de sesión tarde unos cinco segundos."
+      },
+      {
+        "en": "Count by account and by origin in a shared place, with waits that grow and end.",
+        "pt-BR": "Contar por conta e por origem em um lugar comum, com esperas que crescem e acabam.",
+        "es": "Contar por cuenta y por origen en un lugar común, con esperas que crecen y terminan."
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "One count for the three copies is the real count. Looking at the account and at the origin sees both one person who tries many passwords and one place that tries many names, and a wait that ends does not become a weapon. An account that closes until a manager acts can be closed by anyone who knows the name `ana`. A memory for each copy gives three times the attempts and forgets everything at a restart. A login of five seconds punishes everybody, and a few guesses together take the processor of the whole service. A second factor would come next, for the managers first.",
+      "pt-BR": "Uma só contagem para as três cópias é a contagem real. Olhar para a conta e para a origem enxerga tanto uma pessoa que tenta muitas senhas quanto um lugar que tenta muitos nomes, e uma espera que acaba não vira arma. Uma conta que fecha até a gerência agir pode ser fechada por qualquer um que saiba o nome `ana`. Uma memória em cada cópia dá o triplo de tentativas e esquece tudo ao reiniciar. Um login de cinco segundos castiga todo mundo, e alguns palpites juntos ocupam o processador do serviço inteiro. Um segundo fator viria depois, primeiro para a gerência.",
+      "es": "Una sola cuenta para las tres copias es la cuenta real. Mirar la cuenta de usuario y el origen detecta tanto a una persona que prueba muchas contraseñas como a un lugar que prueba muchos nombres, y una espera que termina no se convierte en un arma. Una cuenta que se cierra hasta que gerencia actúe la puede cerrar cualquiera que sepa el nombre `ana`. Una memoria en cada copia da el triple de intentos y olvida todo al reiniciar. Un inicio de sesión de cinco segundos castiga a todos, y unos pocos intentos juntos ocupan el procesador de todo el servicio. Un segundo factor vendría después, primero para gerencia."
+    }
+  },
+  {
+    "id": "quiz-senior-09",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m01.requirements",
+      "m08.documentation-for-the-next-person"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Marina says: \"If the computer breaks, we can type one hour of paper again. A whole morning would be too much.\" Which plan for the copies of the database meets this, with proof?",
+      "pt-BR": "Marina diz: \"Se o computador quebrar, conseguimos digitar de novo uma hora de papel. Uma manhã inteira seria demais.\" Qual plano para as cópias do banco atende a isso, com prova?",
+      "es": "Marina dice: \"Si la computadora se rompe, podemos teclear de nuevo una hora de papel. Una mañana entera sería demasiado.\" ¿Qué plan para las copias de la base de datos cumple esto, con prueba?"
+    },
+    "options": [
+      {
+        "en": "A copy every night on another machine, and a restore that was rehearsed and timed.",
+        "pt-BR": "Uma cópia toda noite em outra máquina, e uma restauração já ensaiada e cronometrada.",
+        "es": "Una copia cada noche en otra máquina, y una restauración ya ensayada y cronometrada."
+      },
+      {
+        "en": "A copy every 30 minutes on the same disk, with an alert when one of them fails.",
+        "pt-BR": "Uma cópia a cada 30 minutos no mesmo disco, com um alerta quando alguma falha.",
+        "es": "Una copia cada 30 minutos en el mismo disco, con una alerta cuando alguna falla."
+      },
+      {
+        "en": "A copy every 30 minutes on another machine, and a restore that was rehearsed and timed.",
+        "pt-BR": "Uma cópia a cada 30 minutos em outra máquina, e uma restauração já ensaiada e cronometrada.",
+        "es": "Una copia cada 30 minutos en otra máquina, y una restauración ya ensayada y cronometrada."
+      },
+      {
+        "en": "A second PostgreSQL that repeats every change at once, in place of any copies.",
+        "pt-BR": "Um segundo PostgreSQL que repete cada mudança na hora, no lugar de qualquer cópia.",
+        "es": "Un segundo PostgreSQL que repite cada cambio al instante, en lugar de cualquier copia."
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "Her sentence has two limits: how much work may be lost, and, behind it, how long the shop can wait. Copies every 30 minutes lose at most about half an hour, another machine survives the broken one, and the timed rehearsal says when the shop returns. A nightly copy loses the whole morning. A copy on the same disk breaks with it, and an alert does not change that. The second server helps when a machine stops, but it also repeats a wrong `DELETE` at once, so it does not replace the copies. Show Marina the measured time, because she may answer that it is too long.",
+      "pt-BR": "A frase dela tem dois limites: quanto trabalho pode se perder e, por trás disso, quanto tempo a loja pode esperar. Cópias a cada 30 minutos perdem no máximo cerca de meia hora, outra máquina sobrevive à que quebrou, e o ensaio cronometrado diz quando a loja volta. Uma cópia noturna perde a manhã inteira. Uma cópia no mesmo disco quebra junto com ele, e um alerta não muda isso. O segundo servidor ajuda quando uma máquina para, mas também repete na hora um `DELETE` errado, então não substitui as cópias. Mostre a Marina o tempo medido, porque ela pode responder que é demais.",
+      "es": "Su frase tiene dos límites: cuánto trabajo se puede perder y, detrás de eso, cuánto puede esperar la tienda. Copias cada 30 minutos pierden como máximo cerca de media hora, otra máquina sobrevive a la que se rompió, y el ensayo cronometrado dice cuándo vuelve la tienda. Una copia nocturna pierde toda la mañana. Una copia en el mismo disco se rompe con él, y una alerta no cambia eso. El segundo servidor ayuda cuando una máquina se detiene, pero también repite al instante un `DELETE` equivocado, así que no reemplaza las copias. Muéstrale a Marina el tiempo medido, porque ella puede responder que es demasiado."
+    }
+  },
+  {
+    "id": "quiz-senior-10",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m03.from-domain-to-tables",
+      "m04.first-complete-slice"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "The table `products` has three rows, with the `id` 1, 2 and 3, and its column `id` is `GENERATED ALWAYS AS IDENTITY`. `LAMP-E27` is one of them, and nobody else uses the table. Which `id` does the last statement return?",
+      "pt-BR": "A tabela `products` tem três linhas, com os `id` 1, 2 e 3, e a coluna `id` dela é `GENERATED ALWAYS AS IDENTITY`. `LAMP-E27` é uma delas, e ninguém mais usa a tabela. Que `id` o último comando devolve?",
+      "es": "La tabla `products` tiene tres filas, con los `id` 1, 2 y 3, y su columna `id` es `GENERATED ALWAYS AS IDENTITY`. `LAMP-E27` es una de ellas, y nadie más usa la tabla. ¿Qué `id` devuelve la última sentencia?"
+    },
+    "language": "sql",
+    "code": "INSERT INTO products (sku, name) VALUES ('LAMP-E27', 'Again') ON CONFLICT DO NOTHING;\nINSERT INTO products (sku, name) VALUES ('LAMP-E27', 'Again') ON CONFLICT DO NOTHING;\nINSERT INTO products (sku, name) VALUES ('PLUG-3', 'Plug, 3 pins') RETURNING id;",
+    "answer": "6",
+    "explanation": {
+      "en": "PostgreSQL takes the next number before it discovers the conflict, and a number that was taken never comes back, not even when the transaction is undone. The two refused rows spent 4 and 5. Giving the numbers back would force every insert to wait for the previous transaction to end. So an `id` identifies a row and says nothing else: it does not count the products, a gap is not a deleted row, and it cannot serve as the number of an invoice that must have no gaps.",
+      "pt-BR": "O PostgreSQL pega o próximo número antes de descobrir o conflito, e um número que foi pego nunca volta, nem quando a transação é desfeita. As duas linhas recusadas gastaram 4 e 5. Devolver os números obrigaria cada inserção a esperar o fim da transação anterior. Então um `id` identifica uma linha e não diz mais nada: não conta os produtos, um buraco não é uma linha apagada, e ele não serve como número de uma nota fiscal que não pode ter buracos.",
+      "es": "PostgreSQL toma el siguiente número antes de descubrir el conflicto, y un número que se tomó nunca vuelve, ni siquiera cuando la transacción se deshace. Las dos filas rechazadas gastaron 4 y 5. Devolver los números obligaría a cada inserción a esperar el fin de la transacción anterior. Así que un `id` identifica una fila y no dice nada más: no cuenta los productos, un hueco no es una fila borrada, y no sirve como número de una factura que no puede tener huecos."
+    },
+    "check": {
+      "run": "sql",
+      "output": [
+        "INSERT 0 0",
+        "INSERT 0 0",
+        "id",
+        "6",
+        "(1 rows)"
+      ]
+    }
+  },
+  {
+    "id": "quiz-senior-11",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m04.safe-retries",
+      "m04.transfers-and-transactions"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "You review this change in the function `once`, whose `work` does the whole operation. Its author says: \"now a refused request also keeps its answer, so a repetition is cheaper\". `work` raises `Refusal`, and the transaction is around `once`. What is the most serious effect?",
+      "pt-BR": "Você revisa esta mudança na função `once`, cujo `work` faz a operação inteira. Quem escreveu diz: \"agora uma requisição recusada também guarda a resposta, então repetir fica mais barato\". `work` lança `Refusal`, e a transação está em volta de `once`. Qual é o efeito mais grave?",
+      "es": "Revisas este cambio en la función `once`, cuyo `work` hace toda la operación. Quien lo escribió dice: \"ahora una petición rechazada también guarda su respuesta, así que repetirla cuesta menos\". `work` lanza `Refusal`, y la transacción está alrededor de `once`. ¿Cuál es el efecto más grave?"
+    },
+    "language": "diff",
+    "code": "-    answer = work()\n+    try:\n+        answer = work()\n+    except rules.Refusal as refusal:\n+        answer = {\"refused\": refusal.detail}",
+    "options": [
+      {
+        "en": "Two requests with the same key both do the work, because the first one no longer waits.",
+        "pt-BR": "Duas requisições com a mesma chave fazem o trabalho, porque a primeira não espera mais.",
+        "es": "Dos peticiones con la misma clave hacen el trabajo, porque la primera ya no espera."
+      },
+      {
+        "en": "A refused transfer may keep the half that was written, because no exception undoes it.",
+        "pt-BR": "Uma transferência recusada pode manter a metade já escrita, porque nenhuma exceção a desfaz.",
+        "es": "Una transferencia rechazada puede conservar la mitad ya escrita, porque ninguna excepción la deshace."
+      },
+      {
+        "en": "The table of keys grows faster, because the refused requests now leave a row there too.",
+        "pt-BR": "A tabela de chaves cresce mais rápido, porque as requisições recusadas agora deixam uma linha nela.",
+        "es": "La tabla de claves crece más rápido, porque las peticiones rechazadas ahora dejan una fila en ella."
+      },
+      {
+        "en": "The rows stay locked for ever, because the transaction never learns that the work failed.",
+        "pt-BR": "As linhas ficam travadas para sempre, porque a transação nunca descobre que o trabalho falhou.",
+        "es": "Las filas quedan bloqueadas para siempre, porque la transacción nunca descubre que el trabajo falló."
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "In Stockhouse, an exception that crosses the transaction is what undoes everything. Here it stops inside, and the transaction commits. A transfer of 10 lamps from South, which has none, to North writes North first, because the order is alphabetical, and then South refuses: North ends with 10 lamps from nowhere. There is a second effect: after a new purchase, a repetition with the same key would still receive the old refusal. The table does grow, but that is only a cost. The unique key still makes the second request wait, and the locks end at the commit.",
+      "pt-BR": "No Stockhouse, uma exceção que atravessa a transação é o que desfaz tudo. Aqui ela para lá dentro, e a transação confirma. Uma transferência de 10 lâmpadas do Sul, que não tem nenhuma, para o Norte escreve primeiro no Norte, porque a ordem é alfabética, e depois o Sul recusa: o Norte termina com 10 lâmpadas vindas do nada. Há um segundo efeito: depois de uma nova compra, uma repetição com a mesma chave ainda receberia a recusa antiga. A tabela cresce mesmo, mas isso é só um custo. A chave única ainda faz a segunda requisição esperar, e as travas terminam na confirmação.",
+      "es": "En Stockhouse, una excepción que cruza la transacción es lo que deshace todo. Aquí se detiene adentro, y la transacción confirma. Una transferencia de 10 lámparas de Sur, que no tiene ninguna, a Norte escribe primero en Norte, porque el orden es alfabético, y después Sur rechaza: Norte termina con 10 lámparas salidas de la nada. Hay un segundo efecto: después de una compra nueva, una repetición con la misma clave todavía recibiría el rechazo viejo. La tabla sí crece, pero eso es solo un costo. La clave única todavía hace esperar a la segunda petición, y los bloqueos terminan en la confirmación."
+    },
+    "check": {
+      "run": "python",
+      "code": "from types import SimpleNamespace\n\nfrom app import rules, stock\nfrom app.catalog import list_balances\nfrom app.database import build_engine\nfrom app.settings import load_settings\n\n\ndef once(session, key, request, work):\n    try:\n        return work()\n    except rules.Refusal as refusal:\n        return {\"refused\": refusal.detail}\n\n\ndef lamps():\n    return [(line[\"warehouse\"], line[\"quantity\"]) for line in list_balances(engine, \"LAMP-E27\")[\"balances\"]]\n\n\nengine, ana = build_engine(load_settings().database_url), SimpleNamespace(id=2, role=\"seller\")\nprint(lamps())\nstock.once = once\nprint(stock.transfer(engine, ana, \"LAMP-E27\", \"SOUTH\", \"NORTH\", 10))\nprint(lamps())",
+      "database": true,
+      "output": [
+        "[('NORTH', 25), ('SOUTH', 0)]",
+        "{'refused': '0 units of LAMP-E27 are available in SOUTH.'}",
+        "[('NORTH', 35), ('SOUTH', 0)]"
+      ]
+    }
+  },
+  {
+    "id": "quiz-senior-12",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m08.diagnosing-a-failure",
+      "m00.running-the-first-milestone"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Version 1.1 was delivered this morning, with one new operation. Three copies run behind one address. Since then, about one in three requests to the new operation answers 404, and the others work. The code has no defect that you can reproduce. Which evidence do you look for first?",
+      "pt-BR": "A versão 1.1 foi entregue hoje de manhã, com uma nova operação. Três cópias rodam atrás de um só endereço. Desde então, cerca de uma em cada três requisições à nova operação responde 404, e as outras funcionam. O código não tem nenhum defeito que você consiga reproduzir. Que evidência você procura primeiro?",
+      "es": "La versión 1.1 se entregó esta mañana, con una operación nueva. Tres copias funcionan detrás de una sola dirección. Desde entonces, cerca de una de cada tres peticiones a la operación nueva responde 404, y las demás funcionan. El código no tiene ningún defecto que puedas reproducir. ¿Qué evidencia buscas primero?"
+    },
+    "options": [
+      {
+        "en": "The version that each copy says in `GET /health`, asked one by one.",
+        "pt-BR": "A versão que cada cópia informa em `GET /health`, perguntada uma por uma.",
+        "es": "La versión que cada copia dice en `GET /health`, preguntada una por una."
+      },
+      {
+        "en": "The plan of the queries of the new operation, with `EXPLAIN`.",
+        "pt-BR": "O plano das consultas da nova operação, com `EXPLAIN`.",
+        "es": "El plan de las consultas de la operación nueva, con `EXPLAIN`."
+      },
+      {
+        "en": "The number of the last migration, in the table `alembic_version`.",
+        "pt-BR": "O número da última migração, na tabela `alembic_version`.",
+        "es": "El número de la última migración, en la tabla `alembic_version`."
+      },
+      {
+        "en": "The answer of `GET /ready` at the shared address, repeated many times.",
+        "pt-BR": "A resposta de `GET /ready` no endereço comum, repetida muitas vezes.",
+        "es": "La respuesta de `GET /ready` en la dirección común, repetida muchas veces."
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "One in three, with three copies, points to one copy that is different, and an operation that does not exist there gives exactly a 404. Asking each copy directly confirms it in seconds: one of them probably still says 1.0. The three share one database, so a wrong migration would fail in all of them. A slow plan gives a slow answer, not a 404. And an old copy is ready too, because its tables are there, so `/ready` says yes every time. Then look at why that copy stayed behind, or the next delivery will repeat it.",
+      "pt-BR": "Uma em cada três, com três cópias, aponta para uma cópia que é diferente, e uma operação que não existe lá dá exatamente um 404. Perguntar direto a cada cópia confirma em segundos: uma delas provavelmente ainda diz 1.0. As três usam o mesmo banco, então uma migração errada falharia em todas. Um plano lento dá uma resposta lenta, não um 404. E uma cópia antiga também está pronta, porque as tabelas dela existem, então `/ready` diz sim todas as vezes. Depois veja por que aquela cópia ficou para trás, ou a próxima entrega vai repetir isso.",
+      "es": "Una de cada tres, con tres copias, apunta a una copia que es distinta, y una operación que no existe allí da exactamente un 404. Preguntar directamente a cada copia lo confirma en segundos: una de ellas probablemente todavía dice 1.0. Las tres usan la misma base de datos, así que una migración incorrecta fallaría en todas. Un plan lento da una respuesta lenta, no un 404. Y una copia vieja también está lista, porque sus tablas existen, así que `/ready` dice que sí todas las veces. Después mira por qué esa copia se quedó atrás, o la próxima entrega lo repetirá."
+    }
+  }
+]

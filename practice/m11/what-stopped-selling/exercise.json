@@ -1,0 +1,60 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_product_that_was_never_sold_comes_first",
+    "test_a_sale_in_the_first_second_of_the_day_counts",
+    "test_an_old_sale_does_not_hide_a_recent_one",
+    "test_the_units_of_the_sample_data",
+    "test_the_units_of_two_warehouses_are_added_once"
+  ],
+  "defects": [
+    {
+      "name": "a product that was never sold disappears",
+      "file": "queries/what-stopped-selling.sql",
+      "old": "LEFT JOIN (",
+      "new": "JOIN (",
+      "fails": [
+        "test_a_product_that_was_never_sold_comes_first"
+      ]
+    },
+    {
+      "name": "everything that leaves is a sale",
+      "file": "queries/what-stopped-selling.sql",
+      "old": "WHERE reason = 'sale'",
+      "new": "WHERE change < 0",
+      "fails": [
+        "test_a_product_that_was_never_sold_comes_first",
+        "test_a_transfer_and_a_correction_are_not_sales",
+        "test_the_units_of_the_sample_data",
+        "test_the_units_of_two_warehouses_are_added_once"
+      ]
+    },
+    {
+      "name": "the first second of the day is lost",
+      "file": "queries/what-stopped-selling.sql",
+      "old": "s.latest < '2026",
+      "new": "s.latest <= '2026",
+      "fails": [
+        "test_a_sale_in_the_first_second_of_the_day_counts"
+      ]
+    },
+    {
+      "name": "empty shelves appear",
+      "file": "queries/what-stopped-selling.sql",
+      "old": "b.quantity > 0 AND ",
+      "new": "",
+      "fails": [
+        "test_a_product_without_units_does_not_appear"
+      ]
+    },
+    {
+      "name": "the ones never sold go to the end",
+      "file": "queries/what-stopped-selling.sql",
+      "old": "NULLS FIRST",
+      "new": "NULLS LAST",
+      "fails": [
+        "test_a_product_that_was_never_sold_comes_first"
+      ]
+    }
+  ]
+}

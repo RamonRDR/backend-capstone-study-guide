@@ -1,0 +1,5 @@
+reference,sku,warehouse,reason,quantity
+P-1041,SWITCH-1,NORTH,purchase,40
+P-1042,SWITCH-1,NORTH,sale,45
+P-1043,LAMP-E27,SOUTH,purchase,1_000
+P-1044,CABLE-10,SOUTH,purchase,12

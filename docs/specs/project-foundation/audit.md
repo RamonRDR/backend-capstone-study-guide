@@ -67,3 +67,19 @@ Checked locally on 2026-12-28 on Linux, with Python 3.13, Docker with Compose an
 - The 76 official pages of the reference were opened.
 
 Not verified: the workflows of the learner on GitHub, which were checked with actionlint and by running their steps here; publishing an image or a release; the lessons on Windows and with an installed PostgreSQL. CI on Windows runs the milestones and the checker with a native PostgreSQL, but no container. The pages for the next person were not tried by someone who never saw the project. The case of the 503 at the commit was found by reading, not reproduced. In the reference, two anchors of official pages and the text of the status codes in RFC 9110 were not confirmed. The times and sizes belong to one machine.
+
+## Sprint 6
+
+Sprint 5 closed on 2026-12-28: PR 6 squashed as `3cb3eff`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-28 on Linux, with Python 3.13 and PostgreSQL 17 in Docker:
+
+- The fixed tests accept the 20 answers of the projects and challenges, and reject the 20 starts and the 102 planted defects, each with the exact tests expected. CI repeats all of it on Ubuntu, and the answers and starts on Windows.
+- The tests of simultaneous requests decide the order themselves. Each was run at least 20 times with the same result.
+- The outputs in the solutions come from real runs. The service of the project of your own was really built to write its example, and its demonstration was never presented to anyone, as the page says.
+- The answers of 15 quizzes are proved by running them, and CI repeats this on both systems. The others were reviewed by reading, with the documentation or with a separate run.
+- The people, shops and schools are invented. The security content is defensive.
+
+Not verified: the projects and challenges on a Windows machine, step by step as a learner; CI there runs only their tests. Nobody else has followed a project from start to end, and no external person reviewed the model answers. The hours of each project are estimates. Passing the checker does not prove that the work is good: each page says what the checker does not see.
+
+Two known limits stay for the final review. The example workflow `release.yml` tests one image and publishes another one, built again from the same commit; a quiz says it openly. The suite of 1.0 does not look at the second warehouse after a reservation, and a project teaches with this hole.

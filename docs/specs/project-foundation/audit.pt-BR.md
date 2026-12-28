@@ -67,3 +67,19 @@ Conferido localmente em 28/12/2026 no Linux, com Python 3.13, Docker com Compose
 - As 76 páginas oficiais da referência foram abertas.
 
 Não verificado: os workflows do aluno no GitHub, que foram conferidos com o actionlint e com a execução dos passos aqui; a publicação de uma imagem ou de uma release; as aulas no Windows e com um PostgreSQL instalado. O CI no Windows roda os marcos e o verificador com um PostgreSQL nativo, mas nenhum container. As páginas para a próxima pessoa não foram testadas por alguém que nunca viu o projeto. O caso do 503 na hora do commit foi achado pela leitura, não reproduzido. Na referência, duas âncoras de páginas oficiais e o texto dos códigos de status na RFC 9110 não foram confirmados. Os tempos e os tamanhos são de uma só máquina.
+
+## Sprint 6
+
+O Sprint 5 foi encerrado em 28/12/2026: o PR 6 entrou por squash como `3cb3eff`, com os quatro checks obrigatórios verdes na `main`.
+
+Conferido localmente em 28/12/2026 no Linux, com Python 3.13 e PostgreSQL 17 no Docker:
+
+- Os testes fixos aceitam as 20 respostas dos projetos e desafios, e recusam os 20 inícios e os 102 defeitos plantados, cada um com exatamente os testes esperados. O CI repete tudo no Ubuntu, e as respostas e os inícios no Windows.
+- Os testes de requisições simultâneas decidem a ordem eles mesmos. Cada um foi executado pelo menos 20 vezes, com o mesmo resultado.
+- As saídas mostradas nas soluções vêm de execuções reais. O serviço do projeto de escolha própria foi mesmo construído para escrever o exemplo, e a demonstração dele nunca foi apresentada a ninguém, como a página diz.
+- As respostas de 15 quizzes são provadas pela execução, e o CI repete isso nos dois sistemas. As outras foram revisadas por leitura, com a documentação ou com uma execução à parte.
+- As pessoas, lojas e escolas são inventadas. O conteúdo de segurança é defensivo.
+
+Não verificado: os projetos e desafios em uma máquina Windows, passo a passo como um aluno; lá o CI executa só os testes deles. Nenhuma outra pessoa fez um projeto do início ao fim, e nenhuma pessoa externa revisou as respostas-modelo. As horas de cada projeto são estimativas. Passar no verificador não prova que o trabalho é bom: cada página diz o que o verificador não vê.
+
+Dois limites conhecidos ficam para a revisão final. O workflow de exemplo `release.yml` testa uma imagem e publica outra, construída de novo a partir do mesmo commit; um quiz diz isso abertamente. A suíte do 1.0 não olha para o segundo depósito depois de uma reserva, e um projeto ensina com essa lacuna.

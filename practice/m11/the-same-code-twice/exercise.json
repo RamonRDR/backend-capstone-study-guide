@@ -1,0 +1,37 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_the_same_code_is_refused",
+    "test_two_warehouses_may_have_the_same_name"
+  ],
+  "defects": [
+    {
+      "name": "the second request changes the name",
+      "file": "app/catalog.py",
+      "old": "values(code=code, name=name).on_conflict_do_nothing(index_elements=[\"code\"])",
+      "new": "values(code=code, name=name).on_conflict_do_update(index_elements=[\"code\"], set_={\"name\": name})",
+      "fails": [
+        "test_the_refusal_changes_nothing",
+        "test_the_same_code_is_refused"
+      ]
+    },
+    {
+      "name": "the refusal is silent",
+      "file": "app/catalog.py",
+      "old": "raise AlreadyExists(f\"There is already a warehouse {code}.\")",
+      "new": "pass",
+      "fails": [
+        "test_the_same_code_is_refused"
+      ]
+    },
+    {
+      "name": "the name must be unique too",
+      "file": "app/catalog.py",
+      "old": "def add_warehouse(engine: Engine, code: str, name: str) -> dict:\n    with transaction(engine) as session:\n",
+      "new": "def add_warehouse(engine: Engine, code: str, name: str) -> dict:\n    with transaction(engine) as session:\n        if session.scalar(select(Warehouse.id).where(Warehouse.name == name)):\n            raise AlreadyExists(\"This name is in use.\")\n",
+      "fails": [
+        "test_two_warehouses_may_have_the_same_name"
+      ]
+    }
+  ]
+}

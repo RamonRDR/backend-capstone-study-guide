@@ -1,0 +1,38 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "your tests do not notice: one unit is lost on the way",
+    "your tests do not notice: the answer exchanges the two balances",
+    "your tests do not notice: the history calls it a correction",
+    "your tests do not notice: the same warehouse is accepted"
+  ],
+  "suite": [
+    "tests/test_transfers.py"
+  ],
+  "notice": [
+    {
+      "name": "one unit is lost on the way",
+      "file": "app/stock.py",
+      "old": "changes = {origin: -quantity, destination: quantity}",
+      "new": "changes = {origin: -quantity, destination: quantity - 1}"
+    },
+    {
+      "name": "the answer exchanges the two balances",
+      "file": "app/stock.py",
+      "old": "\"origin_balance\": balances[origin], \"destination_balance\": balances[destination]",
+      "new": "\"origin_balance\": balances[destination], \"destination_balance\": balances[origin]"
+    },
+    {
+      "name": "the history calls it a correction",
+      "file": "app/stock.py",
+      "old": "changes[code], rules.TRANSFER)",
+      "new": "changes[code], rules.CORRECTION)"
+    },
+    {
+      "name": "the same warehouse is accepted",
+      "file": "app/rules.py",
+      "old": "if origin == destination:",
+      "new": "if False:"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_failure_without_a_reason_shows_its_status",
+    "test_a_person_who_tries_again_counts_once",
+    "test_requests_that_happen_together_keep_their_own_cause",
+    "test_the_order_of_the_lines_does_not_matter",
+    "test_what_is_not_a_line_of_the_service_is_ignored"
+  ],
+  "defects": [
+    {
+      "name": "a number is taken for a line",
+      "file": "tools/causes.py",
+      "old": "        if isinstance(entry, dict) and \"event\" in entry:\n            found.append(entry)",
+      "new": "        found.append(entry)",
+      "fails": [
+        "test_what_is_not_a_line_of_the_service_is_ignored"
+      ]
+    },
+    {
+      "name": "each request counts as another person",
+      "file": "tools/causes.py",
+      "old": "len({entry[\"user\"] for entry in group if \"user\" in entry})",
+      "new": "len([entry[\"user\"] for entry in group if \"user\" in entry])",
+      "fails": [
+        "test_a_person_who_tries_again_counts_once"
+      ]
+    },
+    {
+      "name": "the first line is taken as the oldest",
+      "file": "tools/causes.py",
+      "old": "min(entry[\"time\"] for entry in group)",
+      "new": "group[0][\"time\"]",
+      "fails": [
+        "test_the_order_of_the_lines_does_not_matter"
+      ]
+    },
+    {
+      "name": "refusals are failures",
+      "file": "tools/causes.py",
+      "old": "entry[\"status\"] >= 500",
+      "new": "entry[\"status\"] >= 400",
+      "fails": [
+        "test_a_refusal_is_not_a_failure"
+      ]
+    }
+  ]
+}
