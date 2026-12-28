@@ -32,8 +32,10 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Foundation, locale links and heuristic secret checks
+      - name: Foundation, locale links, pinned actions and heuristic secret checks
         run: python scripts/validate.py
+      - name: Curriculum contract (standard library only)
+        run: python -m scripts.validate_curriculum
       - name: Unit tests (standard library only)
         run: python -m unittest discover -s tests -v
 
@@ -54,5 +56,9 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Start, use and restart the sample project
-        run: python -m scripts.project_smoke
+      - name: Install the locked packages of Stockhouse
+        run: >-
+          python -m pip install --require-hashes --only-binary :all: -r stockhouse/requirements/dev.txt
+      # Linux containers run only on Ubuntu. Windows uses the PostgreSQL of the runner image.
+      - name: Test and run every Stockhouse milestone
+        run: python -m scripts.project_smoke ${{ runner.os == 'Linux' && 'compose' || 'native' }}

@@ -4,10 +4,12 @@
 
 **Study. Understand. Practice.**
 
-A free, independent guide of integrating backend projects with Python, in English, Portuguese and Spanish. It is planned as the step after CI/CD in the Junior Python Backend path.
+A free, independent guide in which you build one backend service from start to finish, in English, Portuguese and Spanish. You will turn the request of a client into a plan, design the API and the database, protect the stock from simultaneous requests, test, package, document and demonstrate version 1.0.0. The project is Stockhouse, the stock API of a fictional company, with Python, FastAPI and PostgreSQL.
 
-**Status:** reserved. The curriculum has not been defined, and no lesson has been published yet.
+**Status:** in development. The first milestone of Stockhouse is ready, and no lesson has been published yet.
 
 - [Roadmap](docs/roadmap.md)
+- [Specification](docs/specs/project-foundation/specification.md)
+- [What the other guides already teach](docs/specs/project-foundation/overlap-map.md)
 - [Contributing](CONTRIBUTING.md)
 - [MIT License](LICENSE)

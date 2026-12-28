@@ -9,7 +9,15 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_DOCS = ("README", "AGENTS", "AUTHORS", "CHANGELOG", "CODE_OF_CONDUCT",
              "CONTRIBUTING", "SECURITY", "SUPPORT")
+SPEC_DOCS = ("constitution", "specification", "implementation-plan",
+             "acceptance-criteria", "audit", "overlap-map")
 LOCALES = (".pt-BR", ".es")
+ADR_SLUGS = (
+    "independent-guide", "localization", "dependency-policy",
+    "safe-execution", "stockhouse-project", "assessment-model",
+    "integration-contract", "runtime-boundaries", "repository-governance",
+    "platform-compatibility",
+)
 LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\(([^)\s]+)\)")
 # Narrow heuristics, not an exhaustive secret scanner.
 SECRET = re.compile(
@@ -22,13 +30,30 @@ PRIVATE_DRIVE = re.compile(r"https://(?:drive|docs)\.google\.com/")
 def required_groups():
     for name in ROOT_DOCS:
         yield [name + ".md"] + ["docs/localized/" + name + s + ".md" for s in LOCALES]
-    for base in ("docs/roadmap",):
+    for base in ["docs/roadmap", "docs/adr/README"] + [
+        "docs/specs/project-foundation/" + n for n in SPEC_DOCS
+    ] + ["docs/specs/project-foundation/contracts/README"] + [
+        "docs/adr/%04d-%s" % (i, n) for i, n in enumerate(ADR_SLUGS, 1)]:
         yield [base + ".md"] + [base + s + ".md" for s in LOCALES]
 
 REGULAR_MODES = {"100644", "100755"}
 REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   ".github/pull_request_template.md", ".github/workflows/quality.yml",
-                  "scripts/project_smoke.py", "sample/app.py")
+                  "scripts/project_smoke.py", "scripts/validate_curriculum.py",
+                  "curriculum/manifest.json", "schemas/curriculum-manifest.schema.json",
+                  "stockhouse/compose.yaml", "stockhouse/requirements/runtime.txt",
+                  "stockhouse/requirements/dev.txt", "stockhouse/0.1/app/main.py")
+# ADR-0003: a workflow never runs an action by a tag or branch, which can move.
+USES = re.compile(r"^\s*(?:-\s+)?uses:\s*(\S+)", re.MULTILINE)
+PINNED = re.compile(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+@[0-9a-f]{40}")
+
+
+def unpinned_actions(text):
+    """Return each action without a full commit SHA. Local actions are part of the repository."""
+    return [name for name in USES.findall(text)
+            if not name.startswith("./") and not PINNED.fullmatch(name)]
+
+
 def confined_regular(root, relative):
     """Preflight a Git-style path without reading file contents."""
     if not relative or "\\" in relative or ":" in relative:
@@ -188,6 +213,8 @@ def validate(root=ROOT):
         if PRIVATE_DRIVE.search(content):
             errors.append("private Drive link: " + relative)
     for relative, content in contents.items():
+        if relative.startswith(".github/workflows/"):
+            errors.extend("unpinned action: " + relative + " -> " + name for name in unpinned_actions(content))
         if SECRET.search(content):
             errors.append("possible secret: " + relative)
     return errors, len(markdown)

@@ -5,3 +5,4 @@
 ## Unreleased
 
 - Basic documents, a small sample project and CI on Ubuntu and Windows.
+- Sprint 1: foundation documents, ten ADRs, the planned curriculum (12 modules, 96 entries) with its schema and validator, the overlap map and Stockhouse 0.1 with PostgreSQL, which replaces the sample project.

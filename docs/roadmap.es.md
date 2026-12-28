@@ -1,7 +1,19 @@
-# Roadmap
+# Roadmap hasta v1.0.0
 
 [English](roadmap.md) · [Português](roadmap.pt-BR.md) · [Español](roadmap.es.md)
 
-1. Repositorio, checks en Ubuntu y Windows y documentos básicos: este primer PR.
-2. Alcance, perfil y currículo: planificados después de la guía de CI/CD, con aprobación aparte.
-3. Lecciones, proyectos y evaluaciones: solo después de aprobar el currículo.
+Cada sprint es un PR, con su propia revisión y autorización de squash.
+
+| Sprint | Entrega | Estado |
+|---:|---|---|
+| 1 | Fundación, CI, currículo planificado, Stockhouse 0.1 y mapa de superposición | En curso |
+| 2 | M00 y el verificador de los hitos | Planificado |
+| 3 | M01, M02 y M03 | Planificado |
+| 4 | M04, M05 y M06 | Planificado |
+| 5 | M07, M08 y M10 | Planificado |
+| 6 | Proyectos de M09 y evaluaciones de M11 | Planificado |
+| 7 | QA final del currículo y contrato de integración | Planificado |
+| 8 | Identidad visual y README | Planificado |
+| 9 | Release v1.0.0 | Planificado |
+
+La integración con Learning Hub llega después de la release y exige una aprobación aparte.
