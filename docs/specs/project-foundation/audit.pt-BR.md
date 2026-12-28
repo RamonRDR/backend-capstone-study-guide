@@ -52,3 +52,18 @@ Conferido localmente em 28/12/2026 no Linux, com Python 3.13 e PostgreSQL 17 no 
 - A escrita das aulas achou defeitos no nosso próprio serviço. Agora o erro do banco esconde os valores do comando, que incluíam o hash de uma senha, e uma migração que falha fecha a conexão a partir do 0.5. O nome com letra maiúscula, que pode ser cadastrado e nunca consegue entrar, está escrito como item aberto.
 
 Não verificado: as aulas no Windows e sem Docker, e os comandos delas no Windows PowerShell 5.1. O CI roda os marcos e o verificador no Windows, mas não os passos das aulas. Os tempos e a memória medidos são de uma só máquina. A perda de uma chave salva em transação própria foi deduzida, não executada. As definições dos códigos de status HTTP não foram comparadas com a RFC 9110. Os defeitos plantados provam só que esses defeitos são percebidos.
+
+## Sprint 5
+
+O Sprint 4 foi encerrado em 28/12/2026: o PR 5 entrou por squash como `6b545e1`, com os quatro checks obrigatórios verdes na `main`.
+
+Conferido localmente em 28/12/2026 no Linux, com Python 3.13, Docker com Compose e PostgreSQL 17:
+
+- Os comandos do M07 e do M08 foram executados em pastas separadas, como um aluno faz, do 0.5 ao 0.6 e do 0.6 ao 1.0. Os caminhos terminam com 189 e 204 testes, nenhum problema no verificador, e 14 e 16 defeitos plantados percebidos.
+- Uma cópia limpa do 0.6 e do 1.0 constrói a imagem e sobe com um comando. O processo não é root, e a imagem tem só quatro nomes. Com as configurações da loja, a mesma imagem recusa a senha pública e as pessoas de exemplo. O CI repete isso no Ubuntu.
+- Uma cópia dos dados foi restaurada em outro banco, o banco foi parado e religado com o serviço no ar, e a versão 0.6.0 rodou com os dados da 1.0.0.
+- A escrita das aulas achou lacunas nas nossas próprias páginas. O `delivery.md` agora diz que uma imagem antiga precisa de `--no-deps` depois de uma migração nova, que o `/ready` não lê as linhas, e como migrar sem parar as vendas. O `closing.md` admite que não há comando para uma senha esquecida, e que um 503 pode estar errado quando a conexão cai na hora do commit.
+- O CI achou um teste que dependia da sorte. No 0.5, no 0.6 e no 1.0, o teste da entrega repetida deixou escapar o defeito plantado 4 vezes em 20 execuções aqui. Agora ele decide a ordem e percebeu o defeito 20 vezes em 20, assim como o das transferências opostas. A resposta do M06 conta essa história.
+- As 76 páginas oficiais da referência foram abertas.
+
+Não verificado: os workflows do aluno no GitHub, que foram conferidos com o actionlint e com a execução dos passos aqui; a publicação de uma imagem ou de uma release; as aulas no Windows e com um PostgreSQL instalado. O CI no Windows roda os marcos e o verificador com um PostgreSQL nativo, mas nenhum container. As páginas para a próxima pessoa não foram testadas por alguém que nunca viu o projeto. O caso do 503 na hora do commit foi achado pela leitura, não reproduzido. Na referência, duas âncoras de páginas oficiais e o texto dos códigos de status na RFC 9110 não foram confirmados. Os tempos e os tamanhos são de uma só máquina.

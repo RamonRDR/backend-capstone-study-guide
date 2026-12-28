@@ -9,3 +9,4 @@
 - Sprint 2: M00 with seven lessons and answers, and the checker that the learner uses on each milestone, proven in CI with eight planted defects.
 - Sprint 3: M01, M02 and M03 with 24 lessons and answers, and Stockhouse 0.2 with migrations, sample data, queries and its project documents, proven in CI with six more planted defects.
 - Sprint 4: M04, M05 and M06 with 22 lessons and answers, and Stockhouse 0.3 to 0.5 with movements, transfers, reservations, login, roles, authors and a suite that judges itself, proven in CI with 27 more planted defects.
+- Sprint 5: M07 and M08 with 15 lessons and answers, the M10 reference with 100 entries, and Stockhouse 0.6 and 1.0 with an image, a rehearsal of the shop, workflows, one log line for each request and the pages that close the project, proven in CI from a clean copy and with eight more planted defects.

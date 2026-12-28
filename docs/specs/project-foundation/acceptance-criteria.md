@@ -48,7 +48,20 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-04.04 · Every operation outside the public list refuses a request without a token, and only managers correct the stock
 - [x] AC-04.05 · The checker rejects the planted defects of 0.3, 0.4 and 0.5, each for the expected reason
 - [x] AC-04.06 · The suite of Stockhouse 0.5 notices its twelve planted defects
-- [ ] AC-04.07 · The same proof passes on Ubuntu and Windows
-- [ ] AC-04.08 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-04.09 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-04.10 · Authorized squash and check of main after the merge
+- [x] AC-04.07 · The same proof passes on Ubuntu and Windows
+- [x] AC-04.08 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-04.09 · Codex Review and separate audit on the exact HEAD
+- [x] AC-04.10 · Authorized squash and check of main after the merge
+
+## Sprint 5
+
+- [x] AC-05.01 · Fifteen lessons of M07 and M08 in three languages, with the same code, answers and navigation
+- [x] AC-05.02 · Twelve reference categories with 100 entries, each with syntax, example, caution, lesson and official page, checked by a test
+- [x] AC-05.03 · Every output shown observed on Linux, and each limit of the verification written in the lesson or in the audit
+- [x] AC-05.04 · A clean copy of 0.6 and of 1.0 starts with one command, without root and only with what the service needs in the image
+- [x] AC-05.05 · The same image refuses the public password and the sample people with the settings of the shop
+- [x] AC-05.06 · Every answer of 1.0 has a number chosen by the service, and the log has no password, token or name
+- [x] AC-05.07 · The suites notice their 14 and 16 planted defects, and the checker rejects the 8 of 0.6 and 1.0
+- [ ] AC-05.08 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-05.09 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-05.10 · Authorized squash and check of main after the merge

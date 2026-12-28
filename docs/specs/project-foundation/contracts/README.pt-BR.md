@@ -15,7 +15,7 @@ O [manifesto](../../../../curriculum/manifest.json) é o inventário planejado, 
 
 ## Referência
 
-Doze categorias, com 100 registros no total. Os campos de cada registro são definidos no Sprint 5.
+Doze categorias, com 100 registros no total. Cada registro tem um título único em toda a referência, a finalidade, um bloco de sintaxe, um bloco de exemplo, um cuidado, a aula que ensina o assunto e uma página oficial. Os títulos e o código são iguais nos três idiomas. O `tests/test_reference.py` confere isso.
 
 ## Stockhouse
 
@@ -28,6 +28,10 @@ O [Stockhouse 0.3](../../../../stockhouse/0.3/docs/api.md) acrescenta as operaç
 O [Stockhouse 0.4](../../../../stockhouse/0.4/docs/roles.md) pede um token em toda operação, menos em `GET /health`, `GET /ready` e `POST /login`. Só um gerente corrige o estoque e cadastra produtos ou depósitos. As pessoas de exemplo têm uma senha pública e existem só para a prática. Os [riscos abertos](../../../../stockhouse/0.4/docs/security.md) fazem parte do contrato: esta versão não está pronta para uma rede.
 
 O [Stockhouse 0.5](../../../../stockhouse/0.5/docs/testing.md) tem o mesmo comportamento. O `contract.json` é a promessa da API, e `tools/contract.py` encontra o que quebraria um cliente. O `tools/judge.py` planta os defeitos de `tools/defects.json` em cópias, e a suíte precisa perceber cada um.
+
+O [Stockhouse 0.6](../../../../stockhouse/0.6/docs/delivery.md) tem a mesma API. O `compose.yaml` sobe tudo a partir de uma cópia limpa, e o `compose.shop.yaml` executa uma imagem que já existe com regras rígidas, que são o padrão: a senha pública só funciona com `STOCKHOUSE_ENVIRONMENT=practice`. O endereço pode vir do arquivo indicado em `STOCKHOUSE_DATABASE_URL_FILE`. O `tools/version.py` recusa versão, changelog, contrato e tag que não combinam. Os workflows são para o repositório do aluno e nunca rodam neste.
+
+O [Stockhouse 1.0](../../../../stockhouse/1.0/docs/operation.md) acrescenta uma linha de JSON por requisição e o cabeçalho `X-Request-ID`, sempre escolhido pelo serviço. Um erro inesperado responde 500 com o mesmo número. O que falta está na [página de encerramento](../../../../stockhouse/1.0/docs/closing.md): esta versão não está pronta para uma rede.
 
 ## Prática
 

@@ -47,7 +47,11 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "stockhouse/0.2/app/main.py", "practice/defects/0.2.json",
                   "stockhouse/0.3/app/rules.py", "practice/defects/0.3.json",
                   "stockhouse/0.4/app/access.py", "practice/defects/0.4.json",
-                  "stockhouse/0.5/contract.json", "stockhouse/0.5/tools/defects.json", "practice/defects/0.5.json")
+                  "stockhouse/0.5/contract.json", "stockhouse/0.5/tools/defects.json", "practice/defects/0.5.json",
+                  "stockhouse/0.6/contract.json", "stockhouse/0.6/tools/defects.json", "practice/defects/0.6.json",
+                  "stockhouse/0.6/Dockerfile", "stockhouse/0.6/compose.yaml", "stockhouse/0.6/compose.shop.yaml",
+                  "stockhouse/1.0/contract.json", "stockhouse/1.0/tools/defects.json", "practice/defects/1.0.json",
+                  "stockhouse/1.0/Dockerfile", "stockhouse/1.0/compose.yaml", "stockhouse/1.0/compose.shop.yaml")
 # ADR-0003: a workflow never runs an action by a tag or branch, which can move.
 USES = re.compile(r"^\s*(?:-\s+)?uses:\s*(\S+)", re.MULTILINE)
 PINNED = re.compile(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+@[0-9a-f]{40}")

@@ -1,0 +1,16 @@
+[
+  {"name": "the balance is read without a lock", "file": "app/stock.py", "old": ".with_for_update()).one()", "new": ").one()"},
+  {"name": "transfers lock in the order of the request", "file": "app/stock.py", "old": "for code in sorted(changes)}", "new": "for code in changes}"},
+  {"name": "the state of a reservation is read without a lock", "file": "app/stock.py", "old": "found = read_reservation(session, number, lock=True)", "new": "found = read_reservation(session, number)"},
+  {"name": "units set aside can be sold", "file": "app/rules.py", "old": "available = balance - reserved", "new": "available = balance"},
+  {"name": "a closed reservation still reduces the list", "file": "app/catalog.py", "old": "Reservation.product_id == Product.id, Reservation.state == OPEN", "new": "Reservation.product_id == Product.id"},
+  {"name": "the page repeats a movement", "file": "app/catalog.py", "old": "Movement.id < after", "new": "Movement.id <= after"},
+  {"name": "a seller may correct", "file": "app/rules.py", "old": "if reason == CORRECTION:\n        check_manager(role)", "new": "if reason == CORRECTION:\n        pass"},
+  {"name": "an old token still works", "file": "app/access.py", "old": "Token.expires_at > func.now(), ", "new": ""},
+  {"name": "a password is cheap to guess", "file": "app/access.py", "old": "N, R, P = 2**14, 8, 5", "new": "N, R, P = 2**4, 8, 1"},
+  {"name": "a number of the answer becomes a text", "file": "app/schemas.py", "old": "expires_in: Annotated[int, Field(description=\"In seconds.\")]", "new": "expires_in: Annotated[str, Field(description=\"In seconds.\", coerce_numbers_to_str=True)]"},
+  {"name": "the contract forgets a refusal", "file": "app/routes.py", "old": "response_model=schemas.RecordedTransfer, responses=refusals(404, 409, 422)", "new": "response_model=schemas.RecordedTransfer, responses=refusals(404, 422)"},
+  {"name": "a migration loses old corrections", "file": "migrations/versions/0003_transfers_and_reservations.py", "old": "def upgrade() -> None:\n", "new": "def upgrade() -> None:\n    op.execute(\"DELETE FROM movements WHERE reason = 'correction'\")\n"},
+  {"name": "two versions migrate at the same time", "file": "migrations/env.py", "old": "                context.execute(\"SELECT pg_advisory_xact_lock(hashtext('stockhouse ' || current_schema()))\")\n", "new": ""},
+  {"name": "the shop accepts the public password", "file": "app/settings.py", "old": "environment.get(ENVIRONMENT, SHOP)", "new": "environment.get(ENVIRONMENT, PRACTICE)"}
+]

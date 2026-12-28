@@ -142,6 +142,8 @@ def test_a_reservation_is_delivered_once_by_twenty_requests(shop):
     assert (codes.count(200), codes.count(409)) == (1, 19) and units(shop)[0] == (20, 20)
 ```
 
+This test still depends on luck: the requests must meet. When we planted the defect twenty times, it was missed four. The file that you copy in item 3 removes the luck: the test plays the first of the twenty deliveries, holds the row, and frees it only when another one waits.
+
 2. The test of the milestone. After each action the available quantity must be equal to the balance:
 
 ```python

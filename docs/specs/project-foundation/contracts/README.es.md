@@ -15,7 +15,7 @@ El [manifiesto](../../../../curriculum/manifest.json) es el inventario planifica
 
 ## Referencia
 
-Doce categorías, con 100 registros en total. Los campos de cada registro se definen en el Sprint 5.
+Doce categorías, con 100 registros en total. Cada registro tiene un título único en toda la referencia, su finalidad, un bloque de sintaxis, un bloque de ejemplo, un cuidado, la lección que enseña el tema y una página oficial. Los títulos y el código son iguales en los tres idiomas. `tests/test_reference.py` lo comprueba.
 
 ## Stockhouse
 
@@ -28,6 +28,10 @@ Doce categorías, con 100 registros en total. Los campos de cada registro se def
 [Stockhouse 0.4](../../../../stockhouse/0.4/docs/roles.md) pide un token en toda operación, salvo en `GET /health`, `GET /ready` y `POST /login`. Solo un gerente corrige las existencias y registra productos o almacenes. Las personas de ejemplo tienen una contraseña pública y existen solo para la práctica. Los [riesgos abiertos](../../../../stockhouse/0.4/docs/security.md) forman parte del contrato: esta versión no está lista para una red.
 
 [Stockhouse 0.5](../../../../stockhouse/0.5/docs/testing.md) tiene el mismo comportamiento. `contract.json` es la promesa de la API, y `tools/contract.py` encuentra lo que rompería a un cliente. `tools/judge.py` planta los defectos de `tools/defects.json` en copias, y la suite debe detectar cada uno.
+
+[Stockhouse 0.6](../../../../stockhouse/0.6/docs/delivery.md) tiene la misma API. `compose.yaml` inicia todo desde una copia limpia, y `compose.shop.yaml` ejecuta una imagen que ya existe con reglas estrictas, que son las predeterminadas: la contraseña pública solo funciona con `STOCKHOUSE_ENVIRONMENT=practice`. La dirección puede venir del archivo indicado en `STOCKHOUSE_DATABASE_URL_FILE`. `tools/version.py` rechaza una versión, un changelog, un contrato y una etiqueta que no coinciden. Los workflows son para el repositorio del estudiante y nunca se ejecutan en este.
+
+[Stockhouse 1.0](../../../../stockhouse/1.0/docs/operation.md) añade una línea de JSON por petición y la cabecera `X-Request-ID`, siempre elegida por el servicio. Un error inesperado responde 500 con el mismo número. Lo que falta está en la [página de cierre](../../../../stockhouse/1.0/docs/closing.md): esta versión no está lista para una red.
 
 ## Práctica
 

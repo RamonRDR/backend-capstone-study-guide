@@ -10,6 +10,7 @@ from pathlib import Path
 
 from practice.check import MILESTONES, Client, main, problems
 from scripts.project_smoke import SOURCE, milestones, plant, read_defects
+from scripts.validate import unpinned_actions
 
 
 def good(database=True):
@@ -107,6 +108,25 @@ class CheckerTests(unittest.TestCase):
             self.assertTrue(output.getvalue().endswith("Milestone 0.1, database running: %s\n" % last))
         with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             main(["0.1", "--url", "http://example.com"])
+
+
+class DeliveryTests(unittest.TestCase):
+    """The milestones that build an image are complete projects, with their own packages and workflows."""
+
+    def test_the_copies_of_the_locked_packages_are_equal(self):
+        delivered = [milestone for milestone in milestones() if (milestone / "Dockerfile").exists()]
+        self.assertEqual([path.name for path in delivered], ["0.6", "1.0"])
+        shared = {path.name: path.read_bytes() for path in (SOURCE / "requirements").iterdir()}
+        for milestone in delivered:
+            with self.subTest(milestone=milestone.name):
+                self.assertEqual({path.name: path.read_bytes() for path in (milestone / "requirements").iterdir()}, shared)
+
+    def test_their_workflows_use_pinned_actions(self):
+        workflows = list(SOURCE.glob("*/.github/workflows/*.yml"))
+        self.assertEqual(len(workflows), 4)
+        for path in workflows:
+            with self.subTest(path=str(path)):
+                self.assertEqual(unpinned_actions(path.read_text(encoding="utf-8")), [])
 
 
 class DefectTests(unittest.TestCase):

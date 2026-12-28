@@ -1,0 +1,70 @@
+# What must be true before a change enters main. The name of each job says what it proves.
+name: Pipeline
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests and migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      database:
+        image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+        env:
+          POSTGRES_USER: stockhouse
+          POSTGRES_PASSWORD: practice-only
+          POSTGRES_DB: stockhouse
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U stockhouse -d stockhouse"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      STOCKHOUSE_ENVIRONMENT: practice
+      STOCKHOUSE_DATABASE_URL: postgresql+psycopg://stockhouse:practice-only@127.0.0.1:5433/stockhouse
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install the locked packages
+        run: >-
+          python -m pip install --require-hashes --only-binary :all: -r requirements/dev.txt
+      - name: The version is the same everywhere
+        run: python tools/version.py
+      - name: The migrations create what the models describe
+        run: |
+          python -m alembic upgrade head
+          python -m alembic check
+      - name: Tests
+        run: python -m pytest -q
+
+  image:
+    name: Image from a clean copy
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Start everything with one command
+        run: docker compose up --build --detach --wait
+      - name: The service answers and does not run as root
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:8000/ready
+          test "$(docker compose exec -T api id -u)" = 10001
+      - name: Show what happened
+        if: failure()
+        run: docker compose logs
+      - name: Remove everything
+        if: always()
+        run: docker compose down --volumes

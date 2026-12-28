@@ -35,7 +35,7 @@ class Client:
         parts = urlsplit(url)
         if parts.scheme != "http" or parts.hostname not in LOCAL or parts.path not in ("", "/"):
             raise ValueError("the address must look like http://127.0.0.1:8000")
-        self.token = None
+        self.token = self.number = None
         self.url, self.host, self.port = url.rstrip("/"), parts.hostname, parts.port or 80
 
     def get(self, path):
@@ -57,6 +57,7 @@ class Client:
             connection.request(method, path, data, headers)
             response = connection.getresponse()
             status, body = response.status, response.read()
+            self.number = response.getheader("X-Request-ID")
         except (OSError, http.client.HTTPException) as error:
             raise Unreachable("no answer from %s%s: %s" % (self.url, path, type(error).__name__)) from error
         finally:
@@ -350,6 +351,28 @@ def milestone_0_5(client, database):
     yield from milestone_0_4(client, database, "0.5.")
 
 
+def milestone_0_6(client, database):
+    """The API is the one of 0.5. What is new in 0.6 is how it is delivered, and docker compose shows it."""
+    yield from milestone_0_4(client, database, "0.6.")
+
+
+def numbers(client):
+    """Every answer, also a refusal, has a number of its own, chosen by the service."""
+    found = []
+    for path in ("/health", "/health", "/no-such-address", "/products"):
+        client.send("GET", path, headers={"X-Request-ID": "chosen", "Authorization": ""})
+        if not client.number:
+            yield "GET %s: the header X-Request-ID is missing" % path
+        found.append(client.number)
+    if "chosen" in found or len(set(found) - {None}) < len(found) - found.count(None):
+        yield "X-Request-ID: expected a new number in each answer, chosen by the service"
+
+
+def milestone_1_0(client, database):
+    yield from milestone_0_4(client, database, "1.0.")
+    yield from numbers(client)
+
+
 # The check of each milestone, and the states of the database that it knows.
 MILESTONES = {
     "0.1": (milestone_0_1, ("running", "stopped")),
@@ -357,6 +380,8 @@ MILESTONES = {
     "0.3": (milestone_0_3, ("running", "empty", "stopped")),
     "0.4": (milestone_0_4, ("running", "empty", "stopped")),
     "0.5": (milestone_0_5, ("running", "empty", "stopped")),
+    "0.6": (milestone_0_6, ("running", "empty", "stopped")),
+    "1.0": (milestone_1_0, ("running", "empty", "stopped")),
 }
 
 

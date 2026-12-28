@@ -1,0 +1,56 @@
+# The practice environment, from a clean copy to a working API:
+#     docker compose up --build --detach --wait
+# The password is public and protects nothing. Every port is open only to this machine.
+name: stockhouse
+
+x-stockhouse: &stockhouse
+  image: stockhouse:${STOCKHOUSE_VERSION:-dev}
+  build: .
+  environment:
+    STOCKHOUSE_ENVIRONMENT: practice
+    STOCKHOUSE_DATABASE_URL: postgresql+psycopg://stockhouse:practice-only@database:5432/stockhouse
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  database:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      POSTGRES_USER: stockhouse
+      POSTGRES_PASSWORD: practice-only
+      POSTGRES_DB: stockhouse
+    ports:
+      - "127.0.0.1:${STOCKHOUSE_DB_PORT:-5433}:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      # TCP, because the setup server of the image answers only on the socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U stockhouse -d stockhouse"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Runs once and ends. The API waits for its success: see docs/decisions/0008.
+  migrate:
+    <<: *stockhouse
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    depends_on:
+      database:
+        condition: service_healthy
+
+  api:
+    <<: *stockhouse
+    ports:
+      - "127.0.0.1:${STOCKHOUSE_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2)"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  data:

@@ -52,3 +52,18 @@ Checked locally on 2026-12-28 on Linux, with Python 3.13 and PostgreSQL 17 in Do
 - The writing of the lessons found defects in our own service. Now the error of the database hides the values of the statement, which included the hash of a password, and a failed migration closes its connection from 0.5 on. The name with a capital letter, which can be added and never log in, is written as an open item.
 
 Not verified: the lessons on Windows and without Docker, and their commands in Windows PowerShell 5.1. CI runs the milestones and the checker on Windows, but not the steps of the lessons. The times and the memory measured belong to one machine. The loss of a key saved in its own transaction was reasoned, not run. The definitions of HTTP status codes were not compared with RFC 9110. The planted defects prove only that these defects are noticed.
+
+## Sprint 5
+
+Sprint 4 closed on 2026-12-28: PR 5 squashed as `6b545e1`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-28 on Linux, with Python 3.13, Docker with Compose and PostgreSQL 17:
+
+- The commands of M07 and M08 were run in separate folders, as a learner does, from 0.5 to 0.6 and from 0.6 to 1.0. The paths end with 189 and 204 tests, no problem in the checker, and 14 and 16 planted defects noticed.
+- A clean copy of 0.6 and of 1.0 builds its image and starts with one command. The process is not root, and the image has only four names. With the settings of the shop, the same image refuses the public password and the sample people. CI repeats this on Ubuntu.
+- A copy of the data was restored in another database, the database was stopped and started under the service, and version 0.6.0 ran on the data of 1.0.0.
+- The writing of the lessons found gaps in our own pages. `delivery.md` now says that an old image needs `--no-deps` after a new migration, that `/ready` does not read the rows, and how to migrate without stopping the sales. `closing.md` admits that a forgotten password has no command, and that a 503 may be wrong when the connection falls at the commit.
+- CI found a test that depended on luck. In 0.5, 0.6 and 1.0, the test of the repeated delivery missed its planted defect 4 times in 20 runs here. Now it decides the order itself and noticed it 20 times in 20, and so does the one of opposite transfers. The answer of M06 tells this story.
+- The 76 official pages of the reference were opened.
+
+Not verified: the workflows of the learner on GitHub, which were checked with actionlint and by running their steps here; publishing an image or a release; the lessons on Windows and with an installed PostgreSQL. CI on Windows runs the milestones and the checker with a native PostgreSQL, but no container. The pages for the next person were not tried by someone who never saw the project. The case of the 503 at the commit was found by reading, not reproduced. In the reference, two anchors of official pages and the text of the status codes in RFC 9110 were not confirmed. The times and sizes belong to one machine.

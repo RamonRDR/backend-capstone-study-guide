@@ -1,0 +1,60 @@
+"""Add or disable a person. There is no route for this, so that nobody can do it from the network.
+
+    python -m app.users add bruno seller
+    python -m app.users disable bruno
+"""
+import argparse
+import getpass
+import sys
+
+from sqlalchemy import Engine, delete, update
+from sqlalchemy.dialects.postgresql import insert
+
+from app.access import hash_password
+from app.database import build_engine, transaction
+from app.models import Token, User
+from app.rules import MANAGER, SELLER
+from app.settings import load_settings
+
+SHORTEST = 12
+
+
+def add(engine: Engine, username: str, role: str, password: str) -> None:
+    if len(password) < SHORTEST:
+        raise SystemExit(f"The password needs at least {SHORTEST} characters.")
+    with transaction(engine) as session:
+        new = insert(User).values(username=username, role=role, password=hash_password(password)).on_conflict_do_nothing()
+        if session.scalar(new.returning(User.id)) is None:
+            raise SystemExit(f"There is already a user {username}.")
+
+
+def disable(engine: Engine, username: str) -> None:
+    """The row stays, because the history points to it. The open tokens stop at once."""
+    with transaction(engine) as session:
+        found = session.scalar(update(User).where(User.username == username).values(active=False).returning(User.id))
+        if found is None:
+            raise SystemExit(f"There is no user {username}.")
+        session.execute(delete(Token).where(Token.user_id == found))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Add or disable a person.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    adding = commands.add_parser("add")
+    adding.add_argument("username")
+    adding.add_argument("role", choices=[SELLER, MANAGER])
+    commands.add_parser("disable").add_argument("username")
+    options = parser.parse_args()
+    engine = build_engine(load_settings().database_url)
+    if options.command == "add":
+        # Never as an argument: the terminal keeps a history, and other programs can see the arguments.
+        password = getpass.getpass() if sys.stdin.isatty() else sys.stdin.readline().rstrip("\r\n")
+        add(engine, options.username, options.role, password)
+    else:
+        disable(engine, options.username)
+    engine.dispose()
+    print("Done.")
+
+
+if __name__ == "__main__":
+    main()
