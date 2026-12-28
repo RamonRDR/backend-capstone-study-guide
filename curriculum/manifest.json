@@ -884,7 +884,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/from-domain-to-tables/README.md",
             "pt-BR": "modules/m03/from-domain-to-tables/README.pt-BR.md",
@@ -917,7 +917,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/rules-in-the-database/README.md",
             "pt-BR": "modules/m03/rules-in-the-database/README.pt-BR.md",
@@ -950,7 +950,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/balance-and-history/README.md",
             "pt-BR": "modules/m03/balance-and-history/README.pt-BR.md",
@@ -983,7 +983,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/first-migration/README.md",
             "pt-BR": "modules/m03/first-migration/README.pt-BR.md",
@@ -1016,7 +1016,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/seed-data/README.md",
             "pt-BR": "modules/m03/seed-data/README.pt-BR.md",
@@ -1049,7 +1049,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/queries-for-real-questions/README.md",
             "pt-BR": "modules/m03/queries-for-real-questions/README.pt-BR.md",
@@ -1082,7 +1082,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/indexes-with-evidence/README.md",
             "pt-BR": "modules/m03/indexes-with-evidence/README.pt-BR.md",
@@ -1115,7 +1115,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m03/changing-a-table-in-use/README.md",
             "pt-BR": "modules/m03/changing-a-table-in-use/README.pt-BR.md",
