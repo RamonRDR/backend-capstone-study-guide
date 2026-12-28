@@ -18,4 +18,4 @@ Option 3. In Compose, it is the service `migrate`, with the same image and anoth
 
 ## Consequences
 
-When a migration fails, the new version does not start, and the log of `migrate` says why. While the migration runs, the old version may still be working, so the new tables must also serve the old code: first add, and remove only in a later version. The lock protects only who uses this file. SQL typed by hand does not ask for it.
+When a migration fails, the new version does not start, and the log of `migrate` says why. A plain `docker compose up` has already replaced the old version by then. [delivery.md](../delivery.md) shows how to run `migrate` first and keep the old one working. For that, the new tables must also serve the old code: first add, and remove only in a later version. The lock protects only who uses this file. SQL typed by hand does not ask for it.

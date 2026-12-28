@@ -32,7 +32,7 @@ Look first, change later. Start with the first line of this table that is true.
 | What you see | Where to look | Usual cause |
 |---|---|---|
 | Nobody can connect | `docker compose ps --all` | The machine or the container stopped, or the port changed |
-| `migrate` ended with an error, and `api` did not start | `docker compose logs migrate` | A migration was refused. The old version can come back: see [delivery.md](delivery.md) |
+| `migrate` ended with an error, and `api` did not start | `docker compose logs migrate` | A migration was refused, and the old version was already replaced. It can come back: see "Going back" in [delivery.md](delivery.md) |
 | `api` restarts without end | The last lines of `docker compose logs api` | A setting is missing or wrong, and the message names it |
 | 503, `database unavailable` | The line `database unavailable`, field `reason`, and `docker compose logs database` | The database stopped, or the password is not the one of its first start. The service returns by itself when the database returns |
 | 503, `database not migrated` | `docker compose logs migrate` | The database is older than the image |

@@ -32,6 +32,8 @@ What was asked, compared with what was delivered. Nothing here is hidden in "fut
 |---|---|---|
 | HTTPS | Everyone, as soon as another machine connects | Before the service leaves this machine |
 | A limit of wrong logins | Whoever has a weak password, and everyone when many arrive together | The same moment |
+| A command that changes a forgotten password | Whoever forgets it: today the account cannot be recovered | The first day with real people |
+| A 503 that knows whether the change was recorded | Whoever loses the connection at the exact moment of the commit: the answer says "Nothing was changed", and it may be wrong | The first week of real use. Until then, repeating with the same `Idempotency-Key` is safe |
 | A daily copy that runs by itself | Marina, on the day of a broken disk | The first week of real use |
 | The app and the charts | The sellers | After the first month, with the list in use |
 

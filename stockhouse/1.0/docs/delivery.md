@@ -27,9 +27,16 @@ Then `git tag v1.0.0` on `main`, and `git push origin v1.0.0`. The workflow `rel
 
     python tools/new_secrets.py
 
+## Without stopping the sales
+
+`docker compose up` replaces the old `api` before `migrate` ends, so a refused migration leaves nobody working. When there is a new migration, run it first, while the old version still answers, and start the new version only if it ends with 0:
+
+    docker compose run --rm migrate
+    docker compose up --detach --wait
+
 ## Going back
 
-Going back means running the previous image with the database of now. It is possible while that image finds every table and column that it uses. `GET /ready` answers exactly this question.
+Going back means running the previous image with the database of now. It is possible while that image understands the tables and the rows of now. `GET /ready` answers only the first half: it looks for every table and column, and never reads the rows. A row in a state that the old version does not know makes the requests that touch it answer 500.
 
 | From | To | Possible? |
 |---|---|---|
@@ -37,5 +44,9 @@ Going back means running the previous image with the database of now. It is poss
 | 0.6 | 0.5 | Yes: no table changed |
 | 0.6 | 0.3 | It would start and work, but without a login. Do not do it |
 | Migration 0003 or later | Migration 0002 | Only before the first transfer: the old table refuses that reason, and `alembic downgrade` stops |
+
+When both versions have the same migrations, `docker compose up --detach --wait` with the previous `STOCKHOUSE_VERSION` is enough. When the newer one added a migration, the old image does not know it, and its step `migrate` stops the start. Skip that step:
+
+    docker compose up --detach --wait --no-deps api
 
 A migration that removes or renames something closes the way back at that moment. So it goes out in a later version, when nobody needs the old one any more. When there is no way back, the way is forward: a new version with the correction, or the copy of the database made before the migration, which loses what was recorded after it.
