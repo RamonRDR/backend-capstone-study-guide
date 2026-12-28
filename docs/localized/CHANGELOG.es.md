@@ -5,3 +5,4 @@
 ## Sin publicar
 
 - Documentos básicos, un pequeño proyecto de ejemplo y CI en Ubuntu y Windows.
+- Sprint 1: documentos de fundación, diez ADR, el currículo planificado (12 módulos, 96 entradas) con su esquema y validador, el mapa de superposición y Stockhouse 0.1 con PostgreSQL, que reemplaza el proyecto de ejemplo.

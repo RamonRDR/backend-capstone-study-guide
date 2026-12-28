@@ -1,0 +1,26 @@
+# Preliminary contracts
+
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
+
+Version 0.1.0. No integration is active.
+
+## Curriculum manifest
+
+The [manifest](../../../../curriculum/manifest.json) is the planned inventory, checked against its [schema](../../../../schemas/curriculum-manifest.schema.json).
+
+- Entry IDs follow `mNN.semantic-slug` and do not change with titles or translations.
+- Order is the navigation order. Prerequisites only point to earlier modules and entries, so cycles are impossible.
+- Titles and objectives exist in `en`, `pt-BR` and `es`, with the same number of objectives.
+- A planned path must not exist yet. A published entry needs its three files, and a published lesson also needs the fixed section structure.
+
+## Reference
+
+Twelve categories with 100 entries in total. The fields of each entry are defined in Sprint 5.
+
+## Stockhouse
+
+[Stockhouse](../../../../stockhouse/0.1/app/main.py) 0.1 reads `STOCKHOUSE_DATABASE_URL`, which must start with `postgresql+psycopg://`; without it the service does not start, and the error never shows the value. `GET /health` returns 200 and the version while the process is alive. `GET /ready` returns 200 when PostgreSQL answers and 503 when it does not, and recovers without a restart. The version has one source, `app/__init__.py`, and begins with the name of the milestone folder. Later milestones extend this contract.
+
+## Learning Hub
+
+The consumer, the lock and the negative cases arrive in Sprint 7.

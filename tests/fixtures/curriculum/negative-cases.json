@@ -149,7 +149,7 @@
       0,
       "targetEntries"
     ],
-    "value": 8,
+    "value": 7,
     "expect": "reference entry target mismatch"
   },
   {

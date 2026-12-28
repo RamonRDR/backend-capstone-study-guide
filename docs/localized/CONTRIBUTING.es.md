@@ -12,6 +12,13 @@ Necesitas Python 3.12 y Git. Estas usan solo la biblioteca estándar:
 
 ```bash
 python scripts/validate.py
+python -m scripts.validate_curriculum
 python -m unittest discover -s tests -v
-python -m scripts.project_smoke
+```
+
+Para probar y ejecutar Stockhouse, instala los paquetes bloqueados en un entorno virtual y elige de dónde viene PostgreSQL: `compose` usa Docker, y `native` usa el PostgreSQL instalado en tu equipo (define `PGBIN` con su carpeta `bin` si no se encuentra).
+
+```bash
+python -m pip install --require-hashes -r stockhouse/requirements/dev.txt
+python -m scripts.project_smoke compose
 ```
