@@ -66,9 +66,17 @@ class CheckerTests(unittest.TestCase):
                 ("/health", ["ok"], 'GET /health: expected "status": "ok"'),
                 ("/ready", {}, 'GET /ready: the "status" of the body does not match the code 200'),
                 ("/openapi.json", b"", "GET /openapi.json: the contract is missing"),
-                ("/openapi.json", {"info": {"version": "0.1.0"}, "paths": []}, "GET /openapi.json: GET /health is missing")):
+                ("/openapi.json", {"info": {"version": "0.1.0"}, "paths": []}, "GET /openapi.json: GET /health is missing or has no map of responses")):
             with self.subTest(path=path, body=body):
                 self.assertIn(expected, self.found(dict(good(), **{path: (200, body)})))
+
+    def test_malformed_responses_are_a_problem_and_not_a_crash(self):
+        for responses in (200, "200 503", ["200", "503"], None):
+            answers = good()
+            answers["/openapi.json"][1]["paths"]["/ready"]["get"]["responses"] = responses
+            with self.subTest(responses=responses):
+                self.assertEqual(self.found(answers),
+                                 ["GET /openapi.json: GET /ready is missing or has no map of responses"])
 
     def test_no_service_is_one_problem(self):
         with serving({}) as url:

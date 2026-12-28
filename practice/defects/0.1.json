@@ -62,8 +62,8 @@
       "file": "app/main.py",
       "old": "@app.get(\"/ready\",",
       "new": "@app.get(\"/readiness\",",
-      "running": ["GET /ready: expected 200, got 404", "GET /openapi.json: GET /ready is missing"],
-      "stopped": ["GET /ready: expected 503, got 404", "GET /openapi.json: GET /ready is missing"]
+      "running": ["GET /ready: expected 200, got 404", "GET /openapi.json: GET /ready is missing or has no map of responses"],
+      "stopped": ["GET /ready: expected 503, got 404", "GET /openapi.json: GET /ready is missing or has no map of responses"]
     }
   ]
 }

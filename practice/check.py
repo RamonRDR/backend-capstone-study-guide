@@ -66,8 +66,8 @@ def operations(client, wanted):
         yield "GET /openapi.json: the version is not the one of GET /health"
     for (method, path), statuses in wanted.items():
         responses = field(contract, "paths", path, method.lower(), "responses")
-        if responses is None:
-            yield "GET /openapi.json: %s %s is missing" % (method, path)
+        if not isinstance(responses, dict):
+            yield "GET /openapi.json: %s %s is missing or has no map of responses" % (method, path)
             continue
         for code in statuses:
             if str(code) not in responses:
