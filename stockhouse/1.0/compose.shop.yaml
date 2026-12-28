@@ -1,0 +1,63 @@
+# A rehearsal of the shop: the same image, other settings, and secrets that come from files.
+#     docker compose --file compose.shop.yaml up --detach --wait
+# It never builds: it runs a version that was already built. docs/delivery.md says how to create the two files.
+# It still speaks HTTP only to this machine. Another machine needs a proxy with HTTPS in front of it.
+name: stockhouse-shop
+
+x-stockhouse: &stockhouse
+  image: ${STOCKHOUSE_IMAGE:-stockhouse}:${STOCKHOUSE_VERSION:?say which version to run, such as 1.0.0}
+  pull_policy: missing
+  environment:
+    # Without STOCKHOUSE_ENVIRONMENT, the service is strict: it refuses the public password.
+    STOCKHOUSE_DATABASE_URL_FILE: /run/secrets/database_url
+  secrets: [database_url]
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  database:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: stockhouse
+      POSTGRES_PASSWORD_FILE: /run/secrets/database_password
+      POSTGRES_DB: stockhouse
+    secrets: [database_password]
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U stockhouse -d stockhouse"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *stockhouse
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    depends_on:
+      database:
+        condition: service_healthy
+
+  api:
+    <<: *stockhouse
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${STOCKHOUSE_PORT:-8080}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2)"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+secrets:
+  database_password:
+    file: ./secrets/database_password
+  database_url:
+    file: ./secrets/database_url
+
+volumes:
+  data:

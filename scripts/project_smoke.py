@@ -36,6 +36,8 @@ NO_DATABASE = "postgresql+psycopg://nobody:nothing@127.0.0.1:1/none"
 # Each milestone works in a schema of its own, so that no milestone sees the tables of another one.
 IN_SCHEMA = "?options=-csearch_path%3D"
 PASSWORD = "practice-only"
+# From 0.6 on, the public password works only for whoever asks for practice.
+os.environ["STOCKHOUSE_ENVIRONMENT"] = "practice"
 SERVER = "import uvicorn; from app.main import create_app; uvicorn.run(create_app(), host='127.0.0.1', port=%d, log_level='warning')"
 
 
@@ -184,7 +186,8 @@ def expect(label, actual, expected):
 def running(folder, environment, port):
     """Start the service of a milestone folder and give its address."""
     base = "http://127.0.0.1:%d" % port
-    process = subprocess.Popen([sys.executable, "-c", SERVER % port], cwd=folder, env=environment)
+    process = subprocess.Popen([sys.executable, "-c", SERVER % port], cwd=folder, env=environment,
+                               stdout=subprocess.DEVNULL)  # one line for each request, from 1.0 on
     try:
         wait_until_up(process, base + "/health")
         yield base
@@ -273,6 +276,65 @@ def check_defects(milestone, states):
             expect("%s defect, database %s: %s" % (milestone.name, state, defect["name"]), result, defect[state])
 
 
+class Delivery:
+    """A clean copy of a milestone, started with its own Compose file, as docs/delivery.md says."""
+
+    def __init__(self, folder, file, version, port, database_port):
+        self.folder, self.base = folder, "http://127.0.0.1:%d" % port
+        self.command = ["docker", "compose", "--project-name", "stockhouse-smoke-%d" % port, "--file", file]
+        extra = os.environ.get("STOCKHOUSE_SMOKE_COMPOSE")  # for a machine whose network needs its own certificates
+        if extra and file == "compose.yaml":
+            self.command += ["--file", extra]
+        self.environment = dict(os.environ, STOCKHOUSE_VERSION=version, STOCKHOUSE_PORT=str(port),
+                                STOCKHOUSE_DB_PORT=str(database_port))
+
+    def run(self, *arguments, check=True, **options):
+        return subprocess.run(self.command + list(arguments), cwd=self.folder, env=self.environment, check=check, text=True, **options)
+
+    def output(self, *arguments):
+        done = self.run(*arguments, check=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        return done.returncode, done.stdout.strip()
+
+
+@contextmanager
+def delivered(folder, file, version, *start):
+    delivery = Delivery(folder, file, version, *free_ports(2))
+    try:
+        delivery.run("up", "--detach", "--wait", *start)
+        yield delivery
+    except subprocess.CalledProcessError:
+        delivery.run("logs", check=False)
+        raise
+    finally:
+        delivery.run("down", "--volumes")
+
+
+def check_delivery(milestone):
+    """One command from a clean copy, and then the same image with the strict rules of the shop."""
+    name, version = milestone.name, "smoke-" + uuid.uuid4().hex[:8]
+    with workspace() as folder:
+        copy = folder / "copy"
+        shutil.copytree(milestone, copy, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", "secrets"))
+        try:
+            with delivered(copy, "compose.yaml", version, "--build") as practice:
+                practice.run("run", "--rm", "api", "python", "-m", "app.seed")
+                expect(name + " starts with one command and is accepted by the checker", problems(name, practice.base), [])
+                expect(name + " does not run as root", practice.output("exec", "-T", "api", "id", "-u"), (0, "10001"))
+                files = practice.output("exec", "-T", "api", "ls", "-A")[1].split()
+                expect(name + " has only what the service needs in its image", files,
+                       ["alembic.ini", "app", "migrations", "requirements"])
+            subprocess.run([sys.executable, "tools/new_secrets.py"], cwd=copy, check=True)
+            with delivered(copy, "compose.shop.yaml", version) as shop:
+                expect(name + " is ready with the settings of the shop", call(shop.base + "/ready")[0], 200)
+                expect(name + " refuses the sample people in the shop",
+                       shop.output("run", "--rm", "api", "python", "-m", "app.seed")[0] != 0, True)
+                expect(name + " refuses the public password in the shop",
+                       shop.output("run", "--rm", "--env", "STOCKHOUSE_DATABASE_URL_FILE=", "--env",
+                                   VARIABLE + "=postgresql+psycopg://stockhouse:%s@database/stockhouse" % PASSWORD, "api")[0] != 0, True)
+        finally:
+            subprocess.run(["docker", "image", "rm", "--force", "stockhouse:" + version], check=False, stdout=subprocess.DEVNULL)
+
+
 def check_oversell(url):
     """The experiment of M01 must sell units that do not exist, the one of M04 must not, and no table stays behind."""
     environment = dict(os.environ, **{VARIABLE: url})
@@ -309,6 +371,8 @@ def main(arguments):
             # One system is enough to judge the tests. Both systems run them.
             if arguments[0] == "compose" and (milestone / "tools/judge.py").exists():
                 judge(milestone, url)
+            if arguments[0] == "compose" and (milestone / "Dockerfile").exists():
+                check_delivery(milestone)
     print("Project smoke: %d milestone(s) passed with %s PostgreSQL." % (len(found), arguments[0]))
 
 

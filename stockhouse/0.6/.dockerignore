@@ -1,0 +1,7 @@
+# Everything stays out, except what the Dockerfile copies. A new secret file is then out by default.
+*
+!alembic.ini
+!app
+!migrations
+!requirements/runtime.txt
+**/__pycache__
