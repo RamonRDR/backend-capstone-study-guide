@@ -21,6 +21,10 @@ Doce categorías, con 100 registros en total. Los campos de cada registro se def
 
 [Stockhouse](../../../../stockhouse/0.1/app/main.py) 0.1 lee `STOCKHOUSE_DATABASE_URL`, que debe empezar con `postgresql+psycopg://`; sin ella el servicio no inicia, y el error nunca muestra el valor. `GET /health` devuelve 200 y la versión mientras el proceso está vivo. `GET /ready` devuelve 200 cuando PostgreSQL responde y 503 cuando no responde, y se recupera sin reiniciar. La versión tiene una sola fuente, `app/__init__.py`, y empieza con el nombre de la carpeta del hito. Los hitos siguientes amplían este contrato.
 
+## Práctica
+
+[`practice/check.py`](../../../../practice/check.py) comprueba un servicio en ejecución desde fuera, como hace un cliente. Recibe el hito, la dirección y el estado de la base de datos, envía peticiones solo al propio equipo del estudiante, muestra cada problema y termina con 1 cuando hay alguno. Nunca lee ni ejecuta el código del estudiante. [`practice/defects/`](../../../../practice/defects/0.1.json) tiene un archivo por hito, con defectos plantados y los problemas exactos que cada uno debe causar. `scripts/project_smoke.py` demuestra ambos en CI. Un hito nuevo trae su comprobación y sus defectos.
+
 ## Learning Hub
 
 El consumidor, el lock y los casos negativos llegan en el Sprint 7.

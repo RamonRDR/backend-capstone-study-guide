@@ -2,7 +2,9 @@
 
 [English](acceptance-criteria.md) · [Português](acceptance-criteria.pt-BR.md) · [Español](acceptance-criteria.es.md)
 
-Sprint 1. A checked item has evidence in the repository; the others depend on GitHub.
+A checked item has evidence in the repository; the others depend on GitHub.
+
+## Sprint 1
 
 - [x] AC-01.01 · Foundation documents and ten ADRs in three languages
 - [x] AC-01.02 · Manifest with 12 modules and 96 planned entries, stable IDs, objectives and prerequisites
@@ -11,7 +13,17 @@ Sprint 1. A checked item has evidence in the repository; the others depend on Gi
 - [x] AC-01.05 · Stockhouse 0.1 passes its tests, starts, loses the database and recovers, with PostgreSQL in Docker and without Docker
 - [x] AC-01.06 · Every action is pinned by full commit SHA
 - [x] AC-01.07 · Public repository, MIT license and approved settings, read back
-- [ ] AC-01.08 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-01.08 · CI passes on Ubuntu and Windows, with logs read
 - [x] AC-01.09 · Four required checks in strict mode, read back
-- [ ] AC-01.10 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-01.11 · Authorized squash and check of main after the merge
+- [x] AC-01.10 · Codex Review and separate audit on the exact HEAD
+- [x] AC-01.11 · Authorized squash and check of main after the merge
+
+## Sprint 2
+
+- [x] AC-02.01 · Seven M00 lessons in three languages, with the same code, answers and navigation
+- [x] AC-02.02 · Every output shown observed on Linux, and each limit of the verification written in the lesson or in the audit
+- [x] AC-02.03 · The checker accepts Stockhouse 0.1 and rejects the eight planted defects, each for the expected reason, with the database running and stopped
+- [ ] AC-02.04 · The same proof passes on Ubuntu and Windows
+- [ ] AC-02.05 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-02.06 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-02.07 · Authorized squash and check of main after the merge

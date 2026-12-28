@@ -109,6 +109,7 @@ class BootstrapTests(unittest.TestCase):
 
     def test_quality_tooling_uses_standard_library_only(self):
         for relative in ("scripts/validate.py", "scripts/project_smoke.py", "scripts/validate_curriculum.py",
+                         "practice/check.py", "tests/test_practice.py", "tests/test_lessons.py",
                          "tests/test_bootstrap.py", "tests/test_curriculum.py", "tests/test_project_smoke.py"):
             tree = ast.parse((ROOT / relative).read_text(encoding="utf-8"))
             for node in ast.walk(tree):
@@ -121,7 +122,7 @@ class BootstrapTests(unittest.TestCase):
                 for name in names:
                     top = name.split(".")[0]
                     with self.subTest(relative=relative, module=name):
-                        self.assertTrue(top in sys.stdlib_module_names or top == "scripts")
+                        self.assertTrue(top in sys.stdlib_module_names or top in ("scripts", "practice"))
 
 
 if __name__ == "__main__":

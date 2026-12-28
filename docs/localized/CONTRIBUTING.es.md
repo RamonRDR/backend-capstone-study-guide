@@ -22,3 +22,5 @@ Para probar y ejecutar Stockhouse, instala los paquetes bloqueados en un entorno
 python -m pip install --require-hashes -r stockhouse/requirements/dev.txt
 python -m scripts.project_smoke compose
 ```
+
+El mismo comando demuestra el verificador de los hitos, `practice/check.py`, contra los defectos de `practice/defects`.

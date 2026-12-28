@@ -42,7 +42,8 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "scripts/project_smoke.py", "scripts/validate_curriculum.py",
                   "curriculum/manifest.json", "schemas/curriculum-manifest.schema.json",
                   "stockhouse/compose.yaml", "stockhouse/requirements/runtime.txt",
-                  "stockhouse/requirements/dev.txt", "stockhouse/0.1/app/main.py")
+                  "stockhouse/requirements/dev.txt", "stockhouse/0.1/app/main.py",
+                  "practice/check.py", "practice/defects/0.1.json")
 # ADR-0003: a workflow never runs an action by a tag or branch, which can move.
 USES = re.compile(r"^\s*(?:-\s+)?uses:\s*(\S+)", re.MULTILINE)
 PINNED = re.compile(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+@[0-9a-f]{40}")

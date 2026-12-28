@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
   "guideId": "backend-capstone-study-guide",
-  "status": "planned",
+  "status": "in-progress",
   "locales": [
     "en",
     "pt-BR",
@@ -83,7 +83,7 @@
           "prerequisites": [],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/what-is-a-capstone/README.md",
             "pt-BR": "modules/m00/what-is-a-capstone/README.pt-BR.md",
@@ -116,7 +116,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/readiness-check/README.md",
             "pt-BR": "modules/m00/readiness-check/README.pt-BR.md",
@@ -149,7 +149,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/the-client-and-the-request/README.md",
             "pt-BR": "modules/m00/the-client-and-the-request/README.pt-BR.md",
@@ -182,7 +182,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/the-stockhouse-project/README.md",
             "pt-BR": "modules/m00/the-stockhouse-project/README.pt-BR.md",
@@ -215,7 +215,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/preparing-the-environment/README.md",
             "pt-BR": "modules/m00/preparing-the-environment/README.pt-BR.md",
@@ -248,7 +248,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/running-the-first-milestone/README.md",
             "pt-BR": "modules/m00/running-the-first-milestone/README.pt-BR.md",
@@ -281,7 +281,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/working-rhythm/README.md",
             "pt-BR": "modules/m00/working-rhythm/README.pt-BR.md",

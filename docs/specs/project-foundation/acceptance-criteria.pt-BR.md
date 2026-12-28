@@ -2,7 +2,9 @@
 
 [English](acceptance-criteria.md) · [Português](acceptance-criteria.pt-BR.md) · [Español](acceptance-criteria.es.md)
 
-Sprint 1. Um item marcado tem evidência no repositório; os outros dependem do GitHub.
+Um item marcado tem evidência no repositório; os outros dependem do GitHub.
+
+## Sprint 1
 
 - [x] AC-01.01 · Documentos de fundação e dez ADRs em três idiomas
 - [x] AC-01.02 · Manifesto com 12 módulos e 96 entradas planejadas, IDs estáveis, objetivos e pré-requisitos
@@ -11,7 +13,17 @@ Sprint 1. Um item marcado tem evidência no repositório; os outros dependem do 
 - [x] AC-01.05 · O Stockhouse 0.1 passa nos testes, inicia, perde o banco e se recupera, com o PostgreSQL no Docker e sem o Docker
 - [x] AC-01.06 · Toda action é fixada pelo SHA completo do commit
 - [x] AC-01.07 · Repositório público, licença MIT e configurações aprovadas, conferidos por leitura
-- [ ] AC-01.08 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-01.08 · CI aprovado no Ubuntu e no Windows, com logs lidos
 - [x] AC-01.09 · Quatro checks obrigatórios em modo estrito, conferidos por leitura
-- [ ] AC-01.10 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-01.11 · Squash autorizado e conferência da main depois do merge
+- [x] AC-01.10 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-01.11 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 2
+
+- [x] AC-02.01 · Sete aulas do M00 em três idiomas, com o mesmo código, respostas e navegação
+- [x] AC-02.02 · Toda saída mostrada foi observada no Linux, e cada limite da conferência está escrito na aula ou na auditoria
+- [x] AC-02.03 · O verificador aceita o Stockhouse 0.1 e recusa os oito defeitos plantados, cada um pelo motivo esperado, com o banco rodando e parado
+- [ ] AC-02.04 · A mesma prova passa no Ubuntu e no Windows
+- [ ] AC-02.05 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-02.06 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-02.07 · Squash autorizado e conferência da main depois do merge

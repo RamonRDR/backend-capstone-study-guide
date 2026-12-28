@@ -22,3 +22,5 @@ Para testar e executar o Stockhouse, instale os pacotes travados em um ambiente 
 python -m pip install --require-hashes -r stockhouse/requirements/dev.txt
 python -m scripts.project_smoke compose
 ```
+
+O mesmo comando prova o verificador dos marcos, `practice/check.py`, contra os defeitos de `practice/defects`.

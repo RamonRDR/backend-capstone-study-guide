@@ -21,6 +21,10 @@ Twelve categories with 100 entries in total. The fields of each entry are define
 
 [Stockhouse](../../../../stockhouse/0.1/app/main.py) 0.1 reads `STOCKHOUSE_DATABASE_URL`, which must start with `postgresql+psycopg://`; without it the service does not start, and the error never shows the value. `GET /health` returns 200 and the version while the process is alive. `GET /ready` returns 200 when PostgreSQL answers and 503 when it does not, and recovers without a restart. The version has one source, `app/__init__.py`, and begins with the name of the milestone folder. Later milestones extend this contract.
 
+## Practice
+
+[`practice/check.py`](../../../../practice/check.py) checks a running service from the outside, as a client does. It takes the milestone, the address and the state of the database, sends requests only to the learner's own machine, prints each problem and ends with 1 when there is any. It never reads or runs the learner's code. [`practice/defects/`](../../../../practice/defects/0.1.json) has one file per milestone with planted defects and the exact problems that each one must cause. `scripts/project_smoke.py` proves both in CI. A new milestone brings its check and its defects.
+
 ## Learning Hub
 
 The consumer, the lock and the negative cases arrive in Sprint 7.

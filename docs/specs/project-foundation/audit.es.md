@@ -13,3 +13,15 @@ Verificado localmente el 28/12/2026 en Linux:
 Repositorio verificado por lectura el 28/12/2026: público, MIT, `main` en `2c64c2e`. El ruleset `main protection` (30489965) está activo y exige los cuatro checks en modo estricto.
 
 Este registro no verifica: los runners de GitHub ni Codex Review. Su evidencia queda en el PR.
+
+## Sprint 2
+
+El Sprint 1 se cerró el 28/12/2026: el PR 2 entró por squash como `9b39642`, con los cuatro checks obligatorios en verde en `main`.
+
+Verificado localmente el 28/12/2026 en Linux, con Python 3.13 y PostgreSQL 17 en Docker:
+
+- Los comandos de M00 se ejecutaron en una carpeta separada, como hace un estudiante, y las salidas mostradas vienen de ellos.
+- El verificador acepta Stockhouse 0.1 con la base de datos en ejecución y detenida, y rechaza los ocho defectos plantados, cada uno con los problemas exactos esperados. Cuatro de ellos pasan mientras la base de datos está en ejecución, y la lección sobre `/ready` muestra por qué importan los dos estados.
+- Los enlaces a otras guías llevan a releases publicadas, en los tres idiomas.
+
+No verificado: la instalación de Python, Docker y PostgreSQL, que se leyó en la documentación oficial. Los comandos PowerShell que copian archivos y manejan la variable se ejecutaron con PowerShell 7 en Linux, no en Windows; el script de activación y `curl.exe` no se ejecutaron.
