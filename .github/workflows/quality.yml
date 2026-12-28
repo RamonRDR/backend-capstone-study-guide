@@ -36,6 +36,10 @@ jobs:
         run: python scripts/validate.py
       - name: Curriculum contract (standard library only)
         run: python -m scripts.validate_curriculum
+      - name: README and curriculum index (standard library only)
+        run: python -m scripts.presentation
+      - name: Visual identity (standard library only)
+        run: python -m scripts.validate_assets
       - name: Unit tests (standard library only)
         run: python -m unittest discover -s tests -v
 

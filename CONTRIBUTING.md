@@ -13,6 +13,8 @@ You need Python 3.12 and Git. These use only the standard library:
 ```bash
 python scripts/validate.py
 python -m scripts.validate_curriculum
+python -m scripts.presentation
+python -m scripts.validate_assets
 python -m unittest discover -s tests -v
 ```
 

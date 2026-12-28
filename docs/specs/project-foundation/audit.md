@@ -100,3 +100,19 @@ Checked locally on 2026-12-28 on Linux:
 One limit stays on purpose: the suite of 1.0 does not look at the second warehouse after a reservation, and a project teaches with this hole.
 
 Not verified: the external documentation links were read in the earlier sprints and were not opened again. A site does not use the content yet, so nobody saw it there. No person has followed the guide from start to end, and mistakes may remain in the Spanish and English pages that were not read again.
+
+## Sprint 8
+
+Sprint 7 closed on 2026-12-28: PR 8 squashed as `34f4e65`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-28 on Linux:
+
+- The maintainer chose the symbol A, a stone arch with its top stone in place, and the olive green `#5C940D` from a sheet with four symbols and three colors.
+- The olive green has a contrast of 5.14:1 with the navy background and 3.36:1 with the light one, so it is used in shapes, not in small text. At 24 pixels, the stones of the arch, the book and the code symbol lose detail.
+- The name of the guide is long, so the title of the banner is a little smaller than in the other guides, and the study badges say "Capstone".
+- The 27 shared badges are equal, byte by byte, to the ones in the Learning Hub at the commit recorded in the provenance.
+- The README was seen in a simulation of GitHub, on desktop and mobile widths, light and dark. The technical badges were approximations, because their site was not reachable from there.
+- The numbers of the technical badges come from the logs of the run on `main` that the README links: 72 repository tests, 204 tests of Stockhouse 1.0, 142 proofs of the exercises and 15 proved quizzes.
+- The README does not link the Docker and CI/CD guides, because their versions 1.0.0 are not published yet.
+
+Not verified by this record: the README on GitHub itself, how each site shows the preview image, which the maintainer uploads in the settings of GitHub, and Windows and Codex Review, which belong to the PR.

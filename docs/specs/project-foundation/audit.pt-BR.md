@@ -100,3 +100,19 @@ Conferido localmente em 28/12/2026 no Linux:
 Um limite fica de propósito: a suíte do 1.0 não olha para o segundo depósito depois de uma reserva, e um projeto ensina com essa lacuna.
 
 Não verificado: os links externos de documentação foram lidos nos sprints anteriores e não foram abertos de novo. Nenhum site usa o conteúdo ainda, então ninguém o viu lá. Nenhuma pessoa seguiu o guia do início ao fim, e podem restar erros nas páginas em espanhol e inglês que não foram relidas.
+
+## Sprint 8
+
+O Sprint 7 foi encerrado em 28/12/2026: o PR 8 entrou por squash como `34f4e65`, com os quatro checks obrigatórios verdes na `main`.
+
+Conferido localmente em 28/12/2026 no Linux:
+
+- O mantenedor escolheu o símbolo A, um arco de pedras com a pedra do topo no lugar, e o verde-oliva `#5C940D` em uma prancha com quatro símbolos e três cores.
+- O verde-oliva tem contraste de 5,14:1 com o fundo azul-marinho e de 3,36:1 com o claro, então serve para formas, não para texto pequeno. Em 24 pixels, as pedras do arco, o livro e o símbolo de código perdem detalhe.
+- O nome do guia é longo, então o título do banner é um pouco menor que nos outros guias, e os badges de estudo dizem "Capstone".
+- Os 27 badges compartilhados são iguais, byte a byte, aos do Learning Hub no commit registrado na proveniência.
+- O README foi visto em uma simulação do GitHub, em larguras de computador e celular, claro e escuro. Os badges técnicos eram aproximações, porque o site deles não estava acessível dali.
+- Os números dos badges técnicos vêm dos logs da execução na `main` que o README indica: 72 testes do repositório, 204 testes do Stockhouse 1.0, 142 provas dos exercícios e 15 quizzes provados.
+- O README não tem link para os guias de Docker e CI/CD, porque as versões 1.0.0 deles ainda não foram publicadas.
+
+Este registro não verifica: o README no próprio GitHub, como cada site mostra a imagem de prévia, que o mantenedor envia nas configurações do GitHub, e o Windows e o Codex Review, que pertencem ao PR.
