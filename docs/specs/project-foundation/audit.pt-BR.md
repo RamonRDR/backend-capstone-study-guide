@@ -46,7 +46,7 @@ O Sprint 3 foi encerrado em 28/12/2026: o PR 4 entrou por squash como `cd07dcd`,
 Conferido localmente em 28/12/2026 no Linux, com Python 3.13 e PostgreSQL 17 no Docker:
 
 - Os comandos do M04, M05 e M06 foram executados em pastas separadas, como um aluno faz, cada caminho partindo do marco anterior, e as saídas mostradas vêm deles. Os caminhos terminam no Stockhouse 0.3, 0.4 e 0.5, sem nenhum problema no verificador.
-- As suítes dos marcos passam com 108, 150 e 172 testes. O verificador recusa 12, 12 e 3 defeitos plantados.
+- As suítes dos marcos passam com 108, 150 e 175 testes. O verificador recusa 12, 12 e 3 defeitos plantados.
 - A suíte do 0.5 percebe os 12 defeitos plantados dela. A suíte do 0.4 não vê quatro deles, e mais um faz com que ela rode sem fim. O M06 ensina com esses buracos, por isso o 0.3 e o 0.4 continuam com eles.
 - O experimento do M01 vende unidades que não existem, e o corrigido do M04 não vende. O CI repete os dois.
 - A escrita das aulas achou defeitos no nosso próprio serviço. Agora o erro do banco esconde os valores do comando, que incluíam o hash de uma senha, e uma migração que falha fecha a conexão a partir do 0.5. O nome com letra maiúscula, que pode ser cadastrado e nunca consegue entrar, está escrito como item aberto.

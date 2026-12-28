@@ -72,7 +72,7 @@ POST /transfers: the status 409 is gone
 
 Os dois testes falham nas duas vezes, em 0,1 s. A segunda mudança é sutil: o serviço ainda responde 409, e só o contrato esqueceu. Quem escrever um cliente novo a partir do contrato não vai se preparar para uma recusa que virá.
 
-A mesma ferramenta também conta uma história real. Comparando os contratos dos marcos 0.3 e 0.4, ela achou 22 mudanças que quebram: 11 operações que agora pedem login e 11 limites novos. Elas estavam certas e foram feitas de propósito antes do 1.0. A ferramenta não as proíbe. Ela faz você dizê-las em voz alta.
+A mesma ferramenta também conta uma história real. Comparando os contratos dos marcos 0.3 e 0.4, ela achou 33 mudanças que quebram: 11 operações que agora pedem login e 22 limites novos. Elas estavam certas e foram feitas de propósito antes do 1.0. A ferramenta não as proíbe. Ela faz você dizê-las em voz alta.
 
 ## Erros comuns
 

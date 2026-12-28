@@ -32,6 +32,25 @@ def lost(old: dict, new: dict, label: str) -> Iterator[str]:
     yield from (f"{label} {name} is gone" for name in old if name not in new)
 
 
+def value_of(schema: dict) -> dict:
+    """An optional value is written as "this or null". Return the part that is not null."""
+    return next((one for one in schema.get("anyOf", []) if one.get("type") != "null"), schema)
+
+
+def accepts_less(old: dict, new: dict, label: str, name: str) -> Iterator[str]:
+    """A value that a client sends today: another type, a limit that is harder, or a choice that is gone."""
+    old, new = value_of(old), value_of(new)
+    if old.get("type") != new.get("type"):
+        yield f"{label}: the type of {name} changed"
+        return
+    for limit, harder in (("maximum", -1), ("maxLength", -1), ("minimum", 1), ("minLength", 1)):
+        was, now = old.get(limit), new.get(limit)
+        if now is not None and (was is None or (now - was) * harder > 0):
+            yield f"{label}: the {limit} of {name} is now {now}"
+    if "enum" in new:
+        yield from (f"{label}: {name} does not accept {value} any more" for value in old.get("enum", []) if value not in new["enum"])
+
+
 def asks_more(old: dict, new: dict, label: str) -> Iterator[str]:
     """What a client sends today must still be accepted tomorrow."""
     before, after = old.get("properties", {}), new.get("properties", {})
@@ -40,10 +59,7 @@ def asks_more(old: dict, new: dict, label: str) -> Iterator[str]:
         if name not in old.get("required", []):
             yield f"{label}: the field {name} is now required"
     for name in before.keys() & after.keys():
-        for limit, harder in (("maximum", -1), ("maxLength", -1), ("minimum", 1), ("minLength", 1)):
-            was, now = before[name].get(limit), after[name].get(limit)
-            if now is not None and (was is None or (now - was) * harder > 0):
-                yield f"{label}: the {limit} of {name} is now {now}"
+        yield from accepts_less(before[name], after[name], label, name)
 
 
 def answers_less(old_contract: dict, old: dict, new_contract: dict, new: dict, label: str) -> Iterator[str]:
@@ -67,10 +83,13 @@ def breaking_changes(old: dict, new: dict) -> list[str]:
             if now is None:
                 found.append(label + " is gone")
                 continue
-            known = {(one["in"], one["name"]) for one in was.get("parameters", [])}
+            known = {(one["in"], one["name"]): one for one in was.get("parameters", [])}
             for one in now.get("parameters", []):
-                if one.get("required") and (one["in"], one["name"]) not in known:
+                before = known.get((one["in"], one["name"]), {})
+                if one.get("required") and not before.get("required"):
                     found.append(f"{label}: {one['name']} is now required")
+                if before:
+                    found += accepts_less(before["schema"], one["schema"], label, one["name"])
             if "security" in now and "security" not in was:
                 found.append(label + " now asks for a login")
             found += asks_more(body(old, was.get("requestBody", {}).get("content", {})),

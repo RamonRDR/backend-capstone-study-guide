@@ -72,7 +72,7 @@ POST /transfers: the status 409 is gone
 
 Both tests fail each time, in 0.1 s. The second change is subtle: the service still answers 409, and only the contract forgot it. Someone who writes a new client from the contract would not prepare for a refusal that will come.
 
-The same tool also tells a real story. Comparing the contracts of milestones 0.3 and 0.4, it found 22 breaking changes: 11 operations that now ask for a login, and 11 new limits. They were right, and made on purpose before 1.0. The tool does not forbid them. It makes you say them aloud.
+The same tool also tells a real story. Comparing the contracts of milestones 0.3 and 0.4, it found 33 breaking changes: 11 operations that now ask for a login, and 22 new limits. They were right, and made on purpose before 1.0. The tool does not forbid them. It makes you say them aloud.
 
 ## Common errors
 

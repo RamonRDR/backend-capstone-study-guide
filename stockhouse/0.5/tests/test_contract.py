@@ -34,6 +34,12 @@ def schemas(contract):
      "GET /products/{sku}/balances 200: balances: the type of quantity changed"),
     (lambda c: schemas(c)["NewTransfer"]["required"].append("driver"), "POST /transfers: the field driver is now required"),
     (lambda c: schemas(c)["NewTransfer"]["properties"]["quantity"].update(maximum=100), "POST /transfers: the maximum of quantity is now 100"),
+    (lambda c: schemas(c)["NewTransfer"]["properties"].update(quantity={"type": "string"}),
+     "POST /transfers: the type of quantity changed"),
+    (lambda c: schemas(c)["NewMovement"]["properties"]["reason"]["enum"].remove("purchase"),
+     "POST /movements: reason does not accept purchase any more"),
+    (lambda c: c["paths"]["/reservations/{id}"]["get"]["parameters"][0].update(schema={"type": "string"}),
+     "GET /reservations/{id}: the type of id changed"),
 ])
 def test_a_breaking_change_is_found(promised, change, expected):
     new = copy.deepcopy(promised)

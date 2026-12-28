@@ -159,7 +159,7 @@ Cables start with 65: the first 5 come back, and the next 5 leave.
 3. `test_the_promise_is_up_to_date` fails, because the version is part of the contract. `python tools/contract.py` shows no breaking change, so `python tools/contract.py save` is right. Then, here:
 
 ```text
-173 passed in 14.52s
+176 passed in 16.79s
 12 of 12 defects caught.
 Milestone 0.5, database running: 0 problem(s).
 ```
