@@ -22,3 +22,5 @@ To test and run Stockhouse, install the locked packages in a virtual environment
 python -m pip install --require-hashes -r stockhouse/requirements/dev.txt
 python -m scripts.project_smoke compose
 ```
+
+The same command proves the checker of the milestones, `practice/check.py`, against the defects of `practice/defects`.

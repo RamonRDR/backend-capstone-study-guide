@@ -21,6 +21,10 @@ Doze categorias, com 100 registros no total. Os campos de cada registro são def
 
 O [Stockhouse](../../../../stockhouse/0.1/app/main.py) 0.1 lê `STOCKHOUSE_DATABASE_URL`, que deve começar com `postgresql+psycopg://`; sem ela o serviço não inicia, e o erro nunca mostra o valor. `GET /health` devolve 200 e a versão enquanto o processo está vivo. `GET /ready` devolve 200 quando o PostgreSQL responde e 503 quando não responde, e se recupera sem reiniciar. A versão tem uma só fonte, `app/__init__.py`, e começa com o nome da pasta do marco. Os marcos seguintes ampliam este contrato.
 
+## Prática
+
+[`practice/check.py`](../../../../practice/check.py) confere um serviço em execução pelo lado de fora, como um cliente faz. Ele recebe o marco, o endereço e o estado do banco, envia requisições só para a própria máquina do aluno, mostra cada problema e termina com 1 quando existe algum. Nunca lê nem executa o código do aluno. [`practice/defects/`](../../../../practice/defects/0.1.json) tem um arquivo por marco, com defeitos plantados e os problemas exatos que cada um deve causar. `scripts/project_smoke.py` prova os dois no CI. Um marco novo traz a sua conferência e os seus defeitos.
+
 ## Learning Hub
 
 O consumidor, o lock e os casos negativos chegam no Sprint 7.

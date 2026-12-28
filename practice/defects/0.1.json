@@ -1,0 +1,69 @@
+{
+  "about": "Planted defects. Each one is a wrong copy of stockhouse/0.1 that practice/check.py must reject. Do not copy them.",
+  "defects": [
+    {
+      "name": "ready without asking the database",
+      "file": "app/main.py",
+      "old": "if is_ready(request.app.state.engine):",
+      "new": "if True:",
+      "running": [],
+      "stopped": ["GET /ready: expected 503, got 200"]
+    },
+    {
+      "name": "alive only with the database",
+      "file": "app/main.py",
+      "old": "    def health() -> dict[str, str]:\n",
+      "new": "    def health(request: Request, response: Response) -> dict[str, str]:\n        response.status_code = 200 if is_ready(request.app.state.engine) else 503\n",
+      "running": [],
+      "stopped": ["GET /health: expected 200, got 503"]
+    },
+    {
+      "name": "the error of the database reaches the client",
+      "file": "app/database.py",
+      "old": "except SQLAlchemyError:",
+      "new": "except ValueError:",
+      "running": [],
+      "stopped": ["GET /ready: expected 503, got 500"]
+    },
+    {
+      "name": "the code says no and the body says yes",
+      "file": "app/main.py",
+      "old": "\"database unavailable\"",
+      "new": "\"ready\"",
+      "running": [],
+      "stopped": ["GET /ready: the \"status\" of the body does not match the code 503"]
+    },
+    {
+      "name": "the version of another milestone",
+      "file": "app/__init__.py",
+      "old": "0.1.0",
+      "new": "0.2.0",
+      "running": ["GET /health: expected a version that starts with 0.1."],
+      "stopped": ["GET /health: expected a version that starts with 0.1."]
+    },
+    {
+      "name": "the version written in two places",
+      "file": "app/main.py",
+      "old": "version=__version__, lifespan",
+      "new": "version=\"0.1.1\", lifespan",
+      "running": ["GET /openapi.json: the version is not the one of GET /health"],
+      "stopped": ["GET /openapi.json: the version is not the one of GET /health"]
+    },
+    {
+      "name": "a status that the contract does not name",
+      "file": "app/main.py",
+      "old": "@app.get(\"/ready\", responses={503: {\"description\": \"The database does not answer\"}})",
+      "new": "@app.get(\"/ready\")",
+      "running": ["GET /openapi.json: GET /ready does not name the status 503"],
+      "stopped": ["GET /openapi.json: GET /ready does not name the status 503"]
+    },
+    {
+      "name": "another path",
+      "file": "app/main.py",
+      "old": "@app.get(\"/ready\",",
+      "new": "@app.get(\"/readiness\",",
+      "running": ["GET /ready: expected 200, got 404", "GET /openapi.json: GET /ready is missing"],
+      "stopped": ["GET /ready: expected 503, got 404", "GET /openapi.json: GET /ready is missing"]
+    }
+  ]
+}
