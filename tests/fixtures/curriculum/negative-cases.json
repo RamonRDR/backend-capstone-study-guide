@@ -1,0 +1,328 @@
+[
+  {
+    "name": "duplicate-id",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      1,
+      "id"
+    ],
+    "value": "m00.why-automate",
+    "expect": "duplicate ID"
+  },
+  {
+    "name": "missing-locale",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      0,
+      "titles",
+      "es"
+    ],
+    "remove": true,
+    "expect": "missing es"
+  },
+  {
+    "name": "invalid-order",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      1,
+      "order"
+    ],
+    "value": 1,
+    "expect": "entry order mismatch"
+  },
+  {
+    "name": "unknown-prerequisite",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      1,
+      "prerequisites"
+    ],
+    "value": [
+      "m00.nonexistent"
+    ],
+    "expect": "unknown, self or forward"
+  },
+  {
+    "name": "cycle",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      0,
+      "prerequisites"
+    ],
+    "value": [
+      "m00.integration-delivery-deployment"
+    ],
+    "expect": "unknown, self or forward"
+  },
+  {
+    "name": "unsafe-path",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      0,
+      "localizedPaths",
+      "en"
+    ],
+    "value": "../README.md",
+    "expect": "invalid pattern"
+  },
+  {
+    "name": "noncanonical-path",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      0,
+      "localizedPaths",
+      "en"
+    ],
+    "value": "modules/m00/other/README.md",
+    "expect": "noncanonical localized path"
+  },
+  {
+    "name": "standard-quiz-drift",
+    "path": [
+      "inventory",
+      "quizzes"
+    ],
+    "value": [
+      13,
+      12,
+      12
+    ],
+    "expect": "const mismatch"
+  },
+  {
+    "name": "standard-challenge-drift",
+    "path": [
+      "inventory",
+      "challenges"
+    ],
+    "value": [
+      5,
+      4,
+      4
+    ],
+    "expect": "const mismatch"
+  },
+  {
+    "name": "false-published",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      0,
+      "status"
+    ],
+    "value": "published",
+    "expect": "published path missing"
+  },
+  {
+    "name": "wrong-type",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      0,
+      "order"
+    ],
+    "value": true,
+    "expect": "invalid type"
+  },
+  {
+    "name": "reference-drift",
+    "path": [
+      "modules",
+      10,
+      "entries",
+      0,
+      "targetEntries"
+    ],
+    "value": 8,
+    "expect": "reference entry target mismatch"
+  },
+  {
+    "name": "unknown-module-prerequisite",
+    "path": [
+      "modules",
+      0,
+      "prerequisites"
+    ],
+    "value": [
+      "M11"
+    ],
+    "expect": "unknown, self or forward module"
+  },
+  {
+    "name": "module-id-out-of-range",
+    "path": [
+      "modules",
+      11,
+      "id"
+    ],
+    "value": "M12",
+    "expect": "invalid pattern"
+  },
+  {
+    "name": "blank-objective",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      0,
+      "objectives",
+      "en"
+    ],
+    "value": [
+      " "
+    ],
+    "expect": "empty localized text"
+  },
+  {
+    "name": "unknown-field",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      0,
+      "unexpected"
+    ],
+    "value": "x",
+    "expect": "unexpected unexpected"
+  },
+  {
+    "name": "blank-module-title",
+    "path": [
+      "modules",
+      0,
+      "titles",
+      "pt-BR"
+    ],
+    "value": " \t\n",
+    "expect": "empty localized module title"
+  },
+  {
+    "name": "objective-parity-drift",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      0,
+      "objectives",
+      "en"
+    ],
+    "value": [
+      "Explain which problems a container solves",
+      "Identify a separate concept"
+    ],
+    "expect": "localized objective count mismatch"
+  },
+  {
+    "name": "project-seniority-drift",
+    "path": [
+      "modules",
+      9,
+      "entries",
+      0,
+      "recommendedSeniority"
+    ],
+    "value": "senior",
+    "expect": "project seniority mismatch"
+  },
+  {
+    "name": "assessment-seniority-drift",
+    "path": [
+      "modules",
+      11,
+      "entries",
+      3,
+      "recommendedSeniority"
+    ],
+    "value": "junior",
+    "expect": "assessment seniority mismatch"
+  },
+  {
+    "name": "reference-entry-wrong-type",
+    "path": [
+      "modules",
+      10,
+      "entries",
+      0,
+      "type"
+    ],
+    "value": "lesson",
+    "expect": "module or type mismatch"
+  },
+  {
+    "name": "unknown-status",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      0,
+      "status"
+    ],
+    "value": "draft",
+    "expect": "enum mismatch"
+  },
+  {
+    "name": "unsupported-version",
+    "path": [
+      "schemaVersion"
+    ],
+    "value": "9.0.0",
+    "expect": "const mismatch"
+  },
+  {
+    "name": "lesson-on-project-module",
+    "path": [
+      "modules",
+      9,
+      "entries",
+      0,
+      "type"
+    ],
+    "value": "lesson",
+    "expect": "module or type mismatch"
+  },
+  {
+    "name": "standard-reference-drift",
+    "path": [
+      "inventory",
+      "referenceEntries"
+    ],
+    "value": 99,
+    "expect": "const mismatch"
+  },
+  {
+    "name": "reference-target-on-lesson",
+    "path": [
+      "modules",
+      0,
+      "entries",
+      0,
+      "targetEntries"
+    ],
+    "value": 1,
+    "expect": "reference entry target on non-reference entry"
+  },
+  {
+    "name": "wrong-guide-id",
+    "path": [
+      "guideId"
+    ],
+    "value": "http-api-study-guide",
+    "expect": "const mismatch"
+  }
+]

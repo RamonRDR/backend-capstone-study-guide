@@ -7,7 +7,8 @@ from unittest.mock import patch
 from pathlib import Path
 
 from scripts.validate import (SECRET, PRIVATE_DRIVE, required_groups, safe_target,
-                              validate, confined_regular, tracked_regular_files)
+                              validate, confined_regular, tracked_regular_files,
+                              unpinned_actions)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -98,9 +99,17 @@ class BootstrapTests(unittest.TestCase):
             self.assertEqual(count, 0)
 
 
+    def test_actions_need_a_full_commit_sha(self):
+        sha = "a" * 40
+        text = "steps:\n  - uses: actions/checkout@" + sha + " # v7\n  - uses: ./local\n"
+        self.assertEqual(unpinned_actions(text), [])
+        for name in ("actions/checkout@v7", "actions/checkout@main", "actions/checkout", "actions/checkout@" + sha[:7]):
+            with self.subTest(name=name):
+                self.assertEqual(unpinned_actions(text + "  - name: Checkout\n    uses: " + name + "\n"), [name])
+
     def test_quality_tooling_uses_standard_library_only(self):
-        for relative in ("scripts/validate.py", "scripts/project_smoke.py", "sample/app.py",
-                         "tests/test_bootstrap.py", "tests/test_project_smoke.py"):
+        for relative in ("scripts/validate.py", "scripts/project_smoke.py", "scripts/validate_curriculum.py",
+                         "tests/test_bootstrap.py", "tests/test_curriculum.py", "tests/test_project_smoke.py"):
             tree = ast.parse((ROOT / relative).read_text(encoding="utf-8"))
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):
@@ -112,7 +121,7 @@ class BootstrapTests(unittest.TestCase):
                 for name in names:
                     top = name.split(".")[0]
                     with self.subTest(relative=relative, module=name):
-                        self.assertTrue(top in sys.stdlib_module_names or top in ("scripts", "sample"))
+                        self.assertTrue(top in sys.stdlib_module_names or top == "scripts")
 
 
 if __name__ == "__main__":
