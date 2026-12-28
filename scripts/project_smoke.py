@@ -248,6 +248,14 @@ def plant(milestone, defect, folder):
     path.write_text(text.replace(defect["old"], defect["new"]), encoding="utf-8")
 
 
+def judge(milestone, url):
+    """The suite of the milestone must notice every defect of its tools/defects.json. The first run has no defect."""
+    environment = dict(os.environ, **{VARIABLE: url})
+    done = subprocess.run([sys.executable, "tools/judge.py"], cwd=milestone, env=environment, stdout=subprocess.PIPE, text=True)
+    print(done.stdout, end="", flush=True)
+    expect(milestone.name + " has a suite that notices every planted defect", done.returncode, 0)
+
+
 def check_defects(milestone, states):
     """The checker must reject each planted defect, for the expected reason and no other."""
     cases = [(defect, state) for defect in read_defects(milestone) for state in states if state in defect]
@@ -291,6 +299,9 @@ def main(arguments):
                 with running(milestone, states["empty"], *free_ports(1)) as base:
                     expect(milestone.name + " waits for its migrations", problems(milestone.name, base, "empty"), [])
             check_defects(milestone, states)
+            # One system is enough to judge the tests. Both systems run them.
+            if arguments[0] == "compose" and (milestone / "tools/judge.py").exists():
+                judge(milestone, url)
     print("Project smoke: %d milestone(s) passed with %s PostgreSQL." % (len(found), arguments[0]))
 
 

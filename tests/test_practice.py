@@ -118,7 +118,7 @@ class DefectTests(unittest.TestCase):
             for defect in defects:
                 with self.subTest(milestone=milestone.name, defect=defect["name"]), \
                         tempfile.TemporaryDirectory() as folder:
-                    self.assertTrue(any(defect[state] for state in MILESTONES[milestone.name][1]))
+                    self.assertTrue(any(defect.get(state) for state in MILESTONES[milestone.name][1]))
                     copy = Path(folder) / "copy"
                     plant(milestone, defect, copy)
                     compile((copy / defect["file"]).read_text(encoding="utf-8"), defect["file"], "exec")

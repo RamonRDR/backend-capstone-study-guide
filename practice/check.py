@@ -327,8 +327,8 @@ def access_rules(client, seller):
     yield from expect("a token after the logout", seller.get("/products"), 401, type="/problems/not-authenticated")
 
 
-def milestone_0_4(client, database):
-    yield from alive(client, "0.4.")
+def milestone_0_4(client, database, version="0.4."):
+    yield from alive(client, version)
     yield from ready(client, database)
     yield from operations(client, CONTRACT_0_4)
     if database == "running":
@@ -344,12 +344,18 @@ def milestone_0_4(client, database):
         yield from Shop(client).expect("POST /login without the database", answer, 503, type="/problems/unavailable")
 
 
+def milestone_0_5(client, database):
+    """The service is the one of 0.4. What is new in 0.5 is its suite, and tools/judge.py judges it."""
+    yield from milestone_0_4(client, database, "0.5.")
+
+
 # The check of each milestone, and the states of the database that it knows.
 MILESTONES = {
     "0.1": (milestone_0_1, ("running", "stopped")),
     "0.2": (milestone_0_2, ("running", "empty", "stopped")),
     "0.3": (milestone_0_3, ("running", "empty", "stopped")),
     "0.4": (milestone_0_4, ("running", "empty", "stopped")),
+    "0.5": (milestone_0_5, ("running", "empty", "stopped")),
 }
 
 

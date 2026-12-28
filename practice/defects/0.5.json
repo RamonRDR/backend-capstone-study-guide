@@ -1,0 +1,39 @@
+{
+  "about": "Planted defects. Each one is a wrong copy of stockhouse/0.5 that practice/check.py must reject. Do not copy them. A defect lists only the states of the database in which it matters.",
+  "defects": [
+    {
+      "name": "a new route is left open",
+      "file": "app/routes.py",
+      "old": "@private.get(\"/reservations/{id}\"",
+      "new": "@public.get(\"/reservations/{id}\"",
+      "running": [
+        "GET /openapi.json: GET /reservations/{id} does not name the status 401",
+        "GET /reservations/{id} without a token: expected 401, got 404"
+      ]
+    },
+    {
+      "name": "a seller sees who corrected",
+      "file": "app/catalog.py",
+      "old": "if role == MANAGER:",
+      "new": "if role:",
+      "running": [
+        "the history for a seller shows who did each movement"
+      ]
+    },
+    {
+      "name": "the version of the previous milestone",
+      "file": "app/__init__.py",
+      "old": "0.5.0",
+      "new": "0.4.0",
+      "running": [
+        "GET /health: expected a version that starts with 0.5."
+      ],
+      "empty": [
+        "GET /health: expected a version that starts with 0.5."
+      ],
+      "stopped": [
+        "GET /health: expected a version that starts with 0.5."
+      ]
+    }
+  ]
+}
