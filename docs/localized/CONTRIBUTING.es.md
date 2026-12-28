@@ -24,3 +24,11 @@ python -m scripts.project_smoke compose
 ```
 
 El mismo comando demuestra el verificador de los hitos, `practice/check.py`, contra los defectos de `practice/defects`.
+
+Los proyectos de M09 y los desafíos de M11 están en `practice/m09` y `practice/m11`, cada uno con un inicio, una respuesta, pruebas fijas y defectos plantados. Las páginas de los quizzes, desafíos y entrevistas vienen de los archivos de `assessments`: edita esos archivos y crea las páginas de nuevo. Con `STOCKHOUSE_DATABASE_URL` y `STOCKHOUSE_ENVIRONMENT=practice`, demuestra un ejercicio y los quizzes que tienen una comprobación:
+
+```bash
+python -m scripts.practice_contract m09/supplier-registry
+python -m scripts.assessments --write
+python -m scripts.assessments --run
+```

@@ -37,6 +37,14 @@ Twelve categories with 100 entries in total. Each entry has a heading that is un
 
 [`practice/check.py`](../../../../practice/check.py) checks a running service from the outside, as a client does. It takes the milestone, the address and the state of the database, sends requests only to the learner's own machine, prints each problem and ends with 1 when there is any. It never reads or runs the learner's code. [`practice/defects/`](../../../../practice/defects/0.1.json) has one file per milestone with planted defects and the exact problems that each one must cause. `scripts/project_smoke.py` proves both in CI. A new milestone brings its check and its defects.
 
+## Projects and assessments
+
+[`practice/exercise.py`](../../../../practice/exercise.py) starts a project or a challenge in a new folder and checks it. It copies the work, runs the fixed tests of the exercise in a schema of its own, and never changes the folder of the learner. When the exercise asks for tests, it also plants defects and expects the tests of the learner to notice them. It runs the code of that folder, so use it only with your own work.
+
+Each `exercise.json` names the milestone, the problems of the start and the planted defects, with the tests that must fail. [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) proves all of it. Files that are wrong on purpose say so in their first lines. [`scripts/projects.py`](../../../../scripts/projects.py) compares the pages of the projects with the files.
+
+The files of [`assessments`](../../../../assessments/quizzes.json) are the source of `quizzes`, `challenges` and `interviews`. Nobody edits these pages by hand: `python -m scripts.assessments --write` creates them, and CI refuses a page that differs. Each record has an ID that does not change and at least one lesson.
+
 ## Learning Hub
 
 The consumer, the lock and the negative cases arrive in Sprint 7.

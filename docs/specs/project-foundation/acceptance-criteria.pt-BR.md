@@ -62,6 +62,18 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-05.05 · A mesma imagem recusa a senha pública e as pessoas de exemplo com as configurações da loja
 - [x] AC-05.06 · Toda resposta do 1.0 tem um número escolhido pelo serviço, e o log não tem senha, token nem nome
 - [x] AC-05.07 · As suítes percebem os 14 e os 16 defeitos plantados delas, e o verificador recusa os 8 do 0.6 e do 1.0
-- [ ] AC-05.08 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-05.09 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-05.10 · Squash autorizado e conferência da main depois do merge
+- [x] AC-05.08 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-05.09 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-05.10 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 6
+
+- [x] AC-06.01 · Oito projetos com soluções nos três idiomas: três Junior, três Mid-level e dois Senior
+- [x] AC-06.02 · 36 quizzes, 12 desafios, 24 perguntas e três entrevistas simuladas de 30, 45 e 60 minutos, cada um com a sua resposta
+- [x] AC-06.03 · Os testes fixos aceitam a resposta de cada projeto e desafio, e recusam o início e todo defeito plantado
+- [x] AC-06.04 · No projeto só com documentos, o verificador procura partes em aberto, e a página diz que o resto precisa de uma pessoa e da rubrica
+- [x] AC-06.05 · As páginas das avaliações são iguais aos dados, e 15 quizzes são provados pela execução
+- [x] AC-06.06 · Os testes falham quando falta uma contagem, um idioma, uma resposta ou um link para uma aula
+- [ ] AC-06.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-06.08 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-06.09 · Squash autorizado e conferência da main depois do merge

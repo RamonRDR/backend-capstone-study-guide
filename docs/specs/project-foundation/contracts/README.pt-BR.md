@@ -37,6 +37,14 @@ O [Stockhouse 1.0](../../../../stockhouse/1.0/docs/operation.md) acrescenta uma 
 
 [`practice/check.py`](../../../../practice/check.py) confere um serviço em execução pelo lado de fora, como um cliente faz. Ele recebe o marco, o endereço e o estado do banco, envia requisições só para a própria máquina do aluno, mostra cada problema e termina com 1 quando existe algum. Nunca lê nem executa o código do aluno. [`practice/defects/`](../../../../practice/defects/0.1.json) tem um arquivo por marco, com defeitos plantados e os problemas exatos que cada um deve causar. `scripts/project_smoke.py` prova os dois no CI. Um marco novo traz a sua conferência e os seus defeitos.
 
+## Projetos e avaliações
+
+O [`practice/exercise.py`](../../../../practice/exercise.py) inicia um projeto ou um desafio em uma pasta nova e o confere. Ele copia o trabalho, executa os testes fixos do exercício em um esquema só dele, e nunca muda a pasta do aluno. Quando o exercício pede testes, ele também planta defeitos e espera que os testes do aluno os percebam. Ele executa o código daquela pasta, então use-o só com o seu próprio trabalho.
+
+Cada `exercise.json` indica o marco, os problemas do início e os defeitos plantados, com os testes que precisam falhar. O [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) prova tudo isso. Os arquivos errados de propósito dizem isso nas primeiras linhas. O [`scripts/projects.py`](../../../../scripts/projects.py) compara as páginas dos projetos com os arquivos.
+
+Os arquivos de [`assessments`](../../../../assessments/quizzes.json) são a fonte de `quizzes`, `challenges` e `interviews`. Ninguém edita essas páginas à mão: `python -m scripts.assessments --write` as cria, e o CI recusa uma página diferente. Cada registro tem um ID que não muda e pelo menos uma aula.
+
 ## Learning Hub
 
 O consumidor, o lock e os casos negativos chegam no Sprint 7.

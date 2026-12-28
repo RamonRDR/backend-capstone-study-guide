@@ -37,6 +37,14 @@ Doce categorías, con 100 registros en total. Cada registro tiene un título ún
 
 [`practice/check.py`](../../../../practice/check.py) comprueba un servicio en ejecución desde fuera, como hace un cliente. Recibe el hito, la dirección y el estado de la base de datos, envía peticiones solo al propio equipo del estudiante, muestra cada problema y termina con 1 cuando hay alguno. Nunca lee ni ejecuta el código del estudiante. [`practice/defects/`](../../../../practice/defects/0.1.json) tiene un archivo por hito, con defectos plantados y los problemas exactos que cada uno debe causar. `scripts/project_smoke.py` demuestra ambos en CI. Un hito nuevo trae su comprobación y sus defectos.
 
+## Proyectos y evaluaciones
+
+[`practice/exercise.py`](../../../../practice/exercise.py) inicia un proyecto o un desafío en una carpeta nueva y lo comprueba. Copia el trabajo, ejecuta las pruebas fijas del ejercicio en un esquema propio, y nunca cambia la carpeta del estudiante. Cuando el ejercicio pide pruebas, también planta defectos y espera que las pruebas del estudiante los detecten. Ejecuta el código de esa carpeta, así que úsalo solo con tu propio trabajo.
+
+Cada `exercise.json` indica el hito, los problemas del inicio y los defectos plantados, con las pruebas que deben fallar. [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) demuestra todo eso. Los archivos equivocados a propósito lo dicen en sus primeras líneas. [`scripts/projects.py`](../../../../scripts/projects.py) compara las páginas de los proyectos con los archivos.
+
+Los archivos de [`assessments`](../../../../assessments/quizzes.json) son la fuente de `quizzes`, `challenges` e `interviews`. Nadie edita esas páginas a mano: `python -m scripts.assessments --write` las crea, y CI rechaza una página diferente. Cada registro tiene un ID que no cambia y al menos una lección.
+
 ## Learning Hub
 
 El consumidor, el lock y los casos negativos llegan en el Sprint 7.

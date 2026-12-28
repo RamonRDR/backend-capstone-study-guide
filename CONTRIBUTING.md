@@ -24,3 +24,11 @@ python -m scripts.project_smoke compose
 ```
 
 The same command proves the checker of the milestones, `practice/check.py`, against the defects of `practice/defects`.
+
+The projects of M09 and the challenges of M11 live in `practice/m09` and `practice/m11`, each with a start, an answer, fixed tests and planted defects. The pages of the quizzes, challenges and interviews come from the files of `assessments`: edit those files and create the pages again. With `STOCKHOUSE_DATABASE_URL` and `STOCKHOUSE_ENVIRONMENT=practice`, prove one exercise and the quizzes that have a check:
+
+```bash
+python -m scripts.practice_contract m09/supplier-registry
+python -m scripts.assessments --write
+python -m scripts.assessments --run
+```
