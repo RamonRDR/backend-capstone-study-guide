@@ -17,6 +17,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+import uuid
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -58,8 +59,8 @@ def program(name, environment=os.environ):
 
 class Native:
     def __init__(self, folder, port):
-        self.data, self.log, self.port = Path(folder) / "data", Path(folder) / "server.log", port
-        secret = Path(folder) / "password"
+        self.data, self.log, self.port = folder / "data", folder / "server.log", port
+        secret = folder / "password"
         secret.write_text(PASSWORD, encoding="ascii")
         subprocess.run([program("initdb"), "--pgdata", str(self.data), "--username", "stockhouse",
                         "--pwfile", str(secret), "--auth", "scram-sha-256", "--encoding", "UTF8", "--locale", "C"],
@@ -105,8 +106,27 @@ class Compose:
 
 
 @contextmanager
+def workspace():
+    """A temporary folder that PostgreSQL can read.
+
+    On Windows, tempfile gives access only to the owner. When an administrator runs initdb, it
+    drops that privilege and can no longer open the folder. A plain folder inherits the access of the user.
+    """
+    if os.name != "nt":
+        with tempfile.TemporaryDirectory() as folder:
+            yield Path(folder)
+        return
+    folder = Path(tempfile.gettempdir()) / ("stockhouse-smoke-" + uuid.uuid4().hex)
+    folder.mkdir()
+    try:
+        yield folder
+    finally:
+        shutil.rmtree(folder)
+
+
+@contextmanager
 def disposable(kind):
-    with tempfile.TemporaryDirectory() as folder:
+    with workspace() as folder:
         database = kind(folder, free_port())
         try:
             database.start()

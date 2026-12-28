@@ -8,7 +8,7 @@
       1,
       "id"
     ],
-    "value": "m00.why-automate",
+    "value": "m00.what-is-a-capstone",
     "expect": "duplicate ID"
   },
   {
@@ -60,7 +60,7 @@
       "prerequisites"
     ],
     "value": [
-      "m00.integration-delivery-deployment"
+      "m00.readiness-check"
     ],
     "expect": "unknown, self or forward"
   },
