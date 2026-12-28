@@ -45,3 +45,8 @@ A client decides by `type` and reads extra fields such as `available`. The texts
 ## Compatibility
 
 A new optional field, a new operation and a new field in an answer are compatible, and clients must ignore what they do not know. Removing or renaming anything, a new required field, and a new meaning for a status are not. Before 1.0, such a change needs a line in the changelog. After 1.0, it needs a new address, `/v2`, beside the old one.
+
+## Open questions
+
+- Which reason do the two movements of a transfer have? Before the transfer slice, in 0.3.
+- How does a client say "this is the same request again"? Before the first `POST` is used, in 0.3.

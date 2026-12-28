@@ -5,7 +5,6 @@ from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Identity, Index, M
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
-
 class Base(DeclarativeBase):
     # Every constraint gets a name that a later migration and an error message can use.
     metadata = MetaData(naming_convention={

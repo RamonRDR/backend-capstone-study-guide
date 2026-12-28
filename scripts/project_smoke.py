@@ -27,6 +27,7 @@ from practice.check import MILESTONES, problems
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "stockhouse"
 DEFECTS = ROOT / "practice/defects"
+OVERSELL = ROOT / "practice/m01/risks-and-unknowns/oversell.py"
 MILESTONE = re.compile(r"[0-9]+\.[0-9]+")
 VARIABLE = "STOCKHOUSE_DATABASE_URL"
 # Port 1 is reserved, and nothing listens on it: for the service, this is a database that is stopped.
@@ -263,14 +264,27 @@ def check_defects(milestone, states):
             expect("%s defect, database %s: %s" % (milestone.name, state, defect["name"]), result, defect[state])
 
 
+def check_oversell(url):
+    """The experiment of M01 must really sell units that do not exist, and leave no table behind."""
+    environment = dict(os.environ, **{VARIABLE: url})
+    printed = subprocess.run([sys.executable, str(OVERSELL)], env=environment, check=True,
+                             stdout=subprocess.PIPE, text=True).stdout
+    expect("M01 experiment sells units that do not exist",
+           int(re.search(r"^sold without stock: +(\d+)$", printed, re.M)[1]) > 0, True)
+    table = subprocess.run([sys.executable, "tools/sql.py", "SELECT to_regclass('oversell_experiment') IS NULL AS gone"],
+                           cwd=SOURCE / "0.2", env=environment, check=True, stdout=subprocess.PIPE, text=True).stdout
+    expect("M01 experiment leaves no table behind", "True" in table, True)
+
+
 def main(arguments):
     kinds = {"compose": Compose, "native": Native}
     if len(arguments) != 1 or arguments[0] not in kinds:
         raise SystemExit(__doc__)
     found = milestones()
     with disposable(kinds[arguments[0]]) as database:
+        url = "postgresql+psycopg://stockhouse:%s@127.0.0.1:%d/%s" % (PASSWORD, database.port, database.name)
+        check_oversell(url)
         for milestone in found:
-            url = "postgresql+psycopg://stockhouse:%s@127.0.0.1:%d/%s" % (PASSWORD, database.port, database.name)
             states = states_of(milestone, url)
             check(milestone, database, url, states)
             if "empty" in states:
