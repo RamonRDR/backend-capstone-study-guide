@@ -48,7 +48,20 @@ Un elemento marcado tiene evidencia en el repositorio; los demás dependen de Gi
 - [x] AC-04.04 · Toda operación fuera de la lista pública rechaza una petición sin token, y solo los gerentes corrigen las existencias
 - [x] AC-04.05 · El verificador rechaza los defectos plantados de 0.3, 0.4 y 0.5, cada uno por el motivo esperado
 - [x] AC-04.06 · La suite de Stockhouse 0.5 detecta sus doce defectos plantados
-- [ ] AC-04.07 · La misma demostración pasa en Ubuntu y Windows
-- [ ] AC-04.08 · CI aprobado en Ubuntu y Windows, con logs leídos
-- [ ] AC-04.09 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-04.10 · Squash autorizado y verificación de main después del merge
+- [x] AC-04.07 · La misma demostración pasa en Ubuntu y Windows
+- [x] AC-04.08 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [x] AC-04.09 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-04.10 · Squash autorizado y verificación de main después del merge
+
+## Sprint 5
+
+- [x] AC-05.01 · Quince lecciones de M07 y M08 en tres idiomas, con el mismo código, respuestas y navegación
+- [x] AC-05.02 · Doce categorías de referencia con 100 registros, cada uno con sintaxis, ejemplo, cuidado, lección y página oficial, comprobados por una prueba
+- [x] AC-05.03 · Toda salida mostrada se observó en Linux, y cada límite de la verificación está escrito en la lección o en la auditoría
+- [x] AC-05.04 · Una copia limpia de 0.6 y de 1.0 se inicia con un comando, sin root y solo con lo que el servicio necesita en la imagen
+- [x] AC-05.05 · La misma imagen rechaza la contraseña pública y las personas de ejemplo con la configuración de la tienda
+- [x] AC-05.06 · Toda respuesta de 1.0 tiene un número elegido por el servicio, y el log no tiene contraseña, token ni nombre
+- [x] AC-05.07 · Las suites detectan sus 14 y 16 defectos plantados, y el verificador rechaza los 8 de 0.6 y 1.0
+- [ ] AC-05.08 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [ ] AC-05.09 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-05.10 · Squash autorizado y verificación de main después del merge

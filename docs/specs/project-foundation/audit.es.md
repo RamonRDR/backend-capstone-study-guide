@@ -52,3 +52,17 @@ Verificado localmente el 28/12/2026 en Linux, con Python 3.13 y PostgreSQL 17 en
 - La escritura de las lecciones encontró defectos en nuestro propio servicio. Ahora el error de la base de datos oculta los valores de la sentencia, que incluían el hash de una contraseña, y una migración que falla cierra su conexión a partir de 0.5. El nombre con mayúscula, que se puede registrar y nunca puede entrar, está escrito como punto abierto.
 
 No verificado: las lecciones en Windows y sin Docker, y sus comandos en Windows PowerShell 5.1. CI ejecuta los hitos y el verificador en Windows, pero no los pasos de las lecciones. Los tiempos y la memoria medidos son de una sola máquina. La pérdida de una clave guardada en su propia transacción se dedujo, no se ejecutó. Las definiciones de los códigos de estado HTTP no se compararon con la RFC 9110. Los defectos plantados demuestran solo que esos defectos se detectan.
+
+## Sprint 5
+
+El Sprint 4 se cerró el 28/12/2026: el PR 5 entró por squash como `6b545e1`, con los cuatro checks obligatorios en verde en `main`.
+
+Verificado localmente el 28/12/2026 en Linux, con Python 3.13, Docker con Compose y PostgreSQL 17:
+
+- Los comandos de M07 y M08 se ejecutaron en carpetas separadas, como hace un estudiante, de 0.5 a 0.6 y de 0.6 a 1.0. Los caminos terminan con 189 y 204 pruebas, ningún problema en el verificador, y 14 y 16 defectos plantados detectados.
+- Una copia limpia de 0.6 y de 1.0 construye su imagen y se inicia con un comando. El proceso no es root, y la imagen tiene solo cuatro nombres. Con la configuración de la tienda, la misma imagen rechaza la contraseña pública y las personas de ejemplo. CI lo repite en Ubuntu.
+- Una copia de los datos se restauró en otra base de datos, la base de datos se detuvo y volvió con el servicio activo, y la versión 0.6.0 se ejecutó con los datos de la 1.0.0.
+- La escritura de las lecciones encontró huecos en nuestras propias páginas. `delivery.md` ahora dice que una imagen anterior necesita `--no-deps` después de una migración nueva, que `/ready` no lee las filas, y cómo migrar sin detener las ventas. `closing.md` admite que no hay un comando para una contraseña olvidada, y que un 503 puede estar equivocado cuando la conexión se cae en el momento del commit.
+- Se abrieron las 76 páginas oficiales de la referencia.
+
+No verificado: los workflows del estudiante en GitHub, que se comprobaron con actionlint y ejecutando sus pasos aquí; la publicación de una imagen o de una release; las lecciones en Windows y con un PostgreSQL instalado. CI en Windows ejecuta los hitos y el verificador con un PostgreSQL nativo, pero ningún contenedor. Las páginas para la próxima persona no las probó alguien que nunca vio el proyecto. El caso del 503 en el momento del commit se encontró leyendo, no se reprodujo. En la referencia, dos anclas de páginas oficiales y el texto de los códigos de estado en la RFC 9110 no se confirmaron. Los tiempos y los tamaños son de una sola máquina.
