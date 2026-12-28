@@ -100,3 +100,19 @@ Verificado localmente el 28/12/2026 en Linux:
 Un límite queda a propósito: la suite de 1.0 no mira el segundo almacén después de una reserva, y un proyecto enseña con ese hueco.
 
 No verificado: los enlaces externos de documentación se leyeron en los sprints anteriores y no se abrieron de nuevo. Ningún sitio usa el contenido todavía, así que nadie lo vio allí. Ninguna persona siguió la guía de principio a fin, y pueden quedar errores en las páginas en español e inglés que no se releyeron.
+
+## Sprint 8
+
+El Sprint 7 se cerró el 28/12/2026: el PR 8 entró por squash como `34f4e65`, con los cuatro checks obligatorios en verde en `main`.
+
+Verificado localmente el 28/12/2026 en Linux:
+
+- El mantenedor eligió el símbolo A, un arco de piedras con la piedra superior en su lugar, y el verde oliva `#5C940D` en una lámina con cuatro símbolos y tres colores.
+- El verde oliva tiene un contraste de 5,14:1 con el fondo azul marino y de 3,36:1 con el claro, así que sirve para formas, no para texto pequeño. A 24 píxeles, las piedras del arco, el libro y el símbolo de código pierden detalle.
+- El nombre de la guía es largo, así que el título del banner es un poco más pequeño que en las otras guías, y los badges de estudio dicen "Capstone".
+- Los 27 badges compartidos son iguales, byte a byte, a los de Learning Hub en el commit registrado en la procedencia.
+- El README se vio en una simulación de GitHub, en anchos de computadora y móvil, claro y oscuro. Los badges técnicos eran aproximaciones, porque su sitio no estaba accesible desde allí.
+- Los números de los badges técnicos vienen de los logs de la ejecución en `main` que indica el README: 72 pruebas del repositorio, 204 pruebas de Stockhouse 1.0, 142 comprobaciones de los ejercicios y 15 quizzes comprobados.
+- El README no enlaza las guías de Docker y CI/CD, porque sus versiones 1.0.0 todavía no se han publicado.
+
+Este registro no verifica: el README en el propio GitHub, cómo muestra cada sitio la imagen de vista previa, que el mantenedor sube en la configuración de GitHub, ni Windows y Codex Review, que pertenecen al PR.

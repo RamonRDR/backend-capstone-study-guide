@@ -86,6 +86,19 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-07.04 · The reference consumer refuses floating versions, links, submodules, unsafe paths, changed, missing or extra files, and invalid content
 - [x] AC-07.05 · The consumer executes nothing from the snapshot, and the return to the previous snapshot is tested
 - [x] AC-07.06 · The release workflow of milestones 0.6 and 1.0 starts and checks the exact image that it publishes
-- [ ] AC-07.07 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-07.08 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-07.09 · Authorized squash and check of main after the merge
+- [x] AC-07.07 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-07.08 · Codex Review and separate audit on the exact HEAD
+- [x] AC-07.09 · Authorized squash and check of main after the merge
+
+## Sprint 8
+
+- [x] AC-08.01 · Symbol and color chosen by the maintainer from an options sheet, before the final art
+- [x] AC-08.02 · Same geometry and layout of the other guides, with 22 files in SVG and PNG
+- [x] AC-08.03 · SVG files without scripts, external addresses or live text, and the origin and SHA-256 of each file recorded
+- [x] AC-08.04 · The numbers of the card compared with the curriculum by CI
+- [x] AC-08.05 · README in three languages with banner, language and guide badges, technical badges, prerequisites and the table of the modules
+- [x] AC-08.06 · The full curriculum page lists each entry once and in order, in three languages, and CI compares it with the manifest
+- [ ] AC-08.07 · Final art and README approved by the maintainer
+- [ ] AC-08.08 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-08.09 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-08.10 · Authorized squash and check of main after the merge

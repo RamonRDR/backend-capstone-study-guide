@@ -86,6 +86,19 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-07.04 · O consumidor de referência recusa versões flutuantes, links, submódulos, caminhos inseguros, arquivos alterados, ausentes ou a mais, e conteúdo inválido
 - [x] AC-07.05 · O consumidor não executa nada do snapshot, e a volta ao snapshot anterior é testada
 - [x] AC-07.06 · O workflow de release dos marcos 0.6 e 1.0 inicia e confere a imagem exata que publica
-- [ ] AC-07.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-07.08 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-07.09 · Squash autorizado e conferência da main depois do merge
+- [x] AC-07.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-07.08 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-07.09 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 8
+
+- [x] AC-08.01 · Símbolo e cor escolhidos pelo mantenedor em uma prancha de opções, antes da arte final
+- [x] AC-08.02 · Mesma geometria e layout dos outros guias, com 22 arquivos em SVG e PNG
+- [x] AC-08.03 · Arquivos SVG sem scripts, endereços externos ou texto vivo, com a origem e o SHA-256 de cada arquivo registrados
+- [x] AC-08.04 · Os números do card comparados com o currículo pelo CI
+- [x] AC-08.05 · README nos três idiomas com banner, badges de idioma e dos guias, badges técnicos, pré-requisitos e a tabela dos módulos
+- [x] AC-08.06 · A página do currículo completo lista cada entrada uma vez e em ordem, em três idiomas, e o CI a compara com o manifesto
+- [ ] AC-08.07 · Arte final e README aprovados pelo mantenedor
+- [ ] AC-08.08 · CI passa no Ubuntu e no Windows, com logs lidos
+- [ ] AC-08.09 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-08.10 · Squash autorizado e conferência da main depois do merge
