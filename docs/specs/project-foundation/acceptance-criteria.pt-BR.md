@@ -35,7 +35,20 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-03.03 · O Stockhouse 0.2 migra um banco vazio, carrega os dados de exemplo duas vezes sem duplicar e passa nos próprios testes
 - [x] AC-03.04 · O verificador recusa os defeitos plantados do 0.1 e do 0.2, cada um pelo motivo esperado, em cada estado do banco
 - [x] AC-03.05 · O experimento do M01 mostra a venda sem estoque no CI e não deixa tabela para trás
-- [ ] AC-03.06 · A mesma prova passa no Ubuntu e no Windows
-- [ ] AC-03.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-03.08 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-03.09 · Squash autorizado e conferência da main depois do merge
+- [x] AC-03.06 · A mesma prova passa no Ubuntu e no Windows
+- [x] AC-03.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-03.08 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-03.09 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 4
+
+- [x] AC-04.01 · Vinte e duas aulas do M04, M05 e M06 em três idiomas, com o mesmo código, respostas e navegação
+- [x] AC-04.02 · Toda saída mostrada foi observada no Linux, e cada limite da conferência está escrito na aula ou na auditoria
+- [x] AC-04.03 · Requisições simultâneas nunca vendem unidades que não existem, e uma requisição repetida com a mesma chave muda o estoque uma vez
+- [x] AC-04.04 · Toda operação fora da lista pública recusa uma requisição sem token, e só gerentes corrigem o estoque
+- [x] AC-04.05 · O verificador recusa os defeitos plantados do 0.3, do 0.4 e do 0.5, cada um pelo motivo esperado
+- [x] AC-04.06 · A suíte do Stockhouse 0.5 percebe os doze defeitos plantados dela
+- [ ] AC-04.07 · A mesma prova passa no Ubuntu e no Windows
+- [ ] AC-04.08 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-04.09 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-04.10 · Squash autorizado e conferência da main depois do merge

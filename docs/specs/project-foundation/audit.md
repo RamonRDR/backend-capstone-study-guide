@@ -38,3 +38,17 @@ Checked locally on 2026-12-28 on Linux, with Python 3.13 and PostgreSQL 17 in Do
 - `alembic check` does not see a missing `CHECK` constraint with this configuration. The lesson says so, and a test tries to break each rule.
 
 Not verified: the lessons on Windows, the paths of M01 to M03 without Docker, and the screens of GitHub. The PowerShell commands of these modules were read or parsed, and only some were run, with PowerShell 7 on Linux. The measurements of the index lesson belong to one machine. The definitions of HTTP status codes were not compared with RFC 9110.
+
+## Sprint 4
+
+Sprint 3 closed on 2026-12-28: PR 4 squashed as `cd07dcd`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-28 on Linux, with Python 3.13 and PostgreSQL 17 in Docker:
+
+- The commands of M04, M05 and M06 were run in separate folders, as a learner does, each path starting from the previous milestone, and the outputs shown come from them. The paths end in Stockhouse 0.3, 0.4 and 0.5, with no problem in the checker.
+- The suites of the milestones pass with 108, 150 and 172 tests. The checker rejects 12, 12 and 3 planted defects.
+- The suite of 0.5 notices its 12 planted defects. The suite of 0.4 does not see four of them, and one more makes it run without end. M06 teaches with these holes, so 0.3 and 0.4 keep them.
+- The experiment of M01 sells units that do not exist, and the fixed one of M04 does not. CI repeats both.
+- The writing of the lessons found defects in our own service. Now the error of the database hides the values of the statement, which included the hash of a password, and a failed migration closes its connection from 0.5 on. The name with a capital letter, which can be added and never log in, is written as an open item.
+
+Not verified: the lessons on Windows and without Docker, and their commands in Windows PowerShell 5.1. CI runs the milestones and the checker on Windows, but not the steps of the lessons. The times and the memory measured belong to one machine. The loss of a key saved in its own transaction was reasoned, not run. The definitions of HTTP status codes were not compared with RFC 9110. The planted defects prove only that these defects are noticed.

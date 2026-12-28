@@ -9,7 +9,7 @@ from scripts.validate_curriculum import (
 
 
 # Modules whose lessons are all published; extend once per module sprint.
-PUBLISHED_MODULES = ("M00", "M01", "M02", "M03")
+PUBLISHED_MODULES = ("M00", "M01", "M02", "M03", "M04", "M05", "M06")
 PUBLISHED_ENTRIES = ()
 
 class CurriculumTests(unittest.TestCase):

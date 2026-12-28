@@ -6,7 +6,7 @@
 
 A free, independent guide in which you build one backend service from start to finish, in English, Portuguese and Spanish. You will turn the request of a client into a plan, design the API and the database, protect the stock from simultaneous requests, test, package, document and demonstrate version 1.0.0. The project is Stockhouse, the stock API of a fictional company, with Python, FastAPI and PostgreSQL.
 
-**Status:** in development. Two milestones of Stockhouse and the first four modules are ready. Begin with [Getting Started](modules/m00/what-is-a-capstone/README.md).
+**Status:** in development. Five milestones of Stockhouse and the first seven modules are ready. Begin with [Getting Started](modules/m00/what-is-a-capstone/README.md).
 
 - [Roadmap](docs/roadmap.md)
 - [Specification](docs/specs/project-foundation/specification.md)

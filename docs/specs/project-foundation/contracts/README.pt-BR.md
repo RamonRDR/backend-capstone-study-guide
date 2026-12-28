@@ -23,6 +23,12 @@ O [Stockhouse](../../../../stockhouse/0.1/app/main.py) 0.1 lê `STOCKHOUSE_DATAB
 
 O [Stockhouse 0.2](../../../../stockhouse/0.2/app/main.py) mantém as mesmas operações. O `GET /ready` agora também pede cada tabela e coluna que a versão usa: responde 503 com `database not migrated` quando falta alguma e com `database unavailable` quando o PostgreSQL não responde. As migrações rodam em um passo separado, `python -m alembic upgrade head`, e `python -m app.seed` carrega os dados de exemplo e pode rodar de novo. Estar pronto não prova que a versão consegue gravar.
 
+O [Stockhouse 0.3](../../../../stockhouse/0.3/docs/api.md) acrescenta as operações do estoque. Toda mudança de saldo trava a linha, pergunta às regras e grava o movimento na mesma transação. Toda recusa é `application/problem+json`. O cabeçalho opcional `Idempotency-Key` torna seguro repetir um movimento, uma transferência ou uma reserva.
+
+O [Stockhouse 0.4](../../../../stockhouse/0.4/docs/roles.md) pede um token em toda operação, menos em `GET /health`, `GET /ready` e `POST /login`. Só um gerente corrige o estoque e cadastra produtos ou depósitos. As pessoas de exemplo têm uma senha pública e existem só para a prática. Os [riscos abertos](../../../../stockhouse/0.4/docs/security.md) fazem parte do contrato: esta versão não está pronta para uma rede.
+
+O [Stockhouse 0.5](../../../../stockhouse/0.5/docs/testing.md) tem o mesmo comportamento. O `contract.json` é a promessa da API, e `tools/contract.py` encontra o que quebraria um cliente. O `tools/judge.py` planta os defeitos de `tools/defects.json` em cópias, e a suíte precisa perceber cada um.
+
 ## Prática
 
 [`practice/check.py`](../../../../practice/check.py) confere um serviço em execução pelo lado de fora, como um cliente faz. Ele recebe o marco, o endereço e o estado do banco, envia requisições só para a própria máquina do aluno, mostra cada problema e termina com 1 quando existe algum. Nunca lê nem executa o código do aluno. [`practice/defects/`](../../../../practice/defects/0.1.json) tem um arquivo por marco, com defeitos plantados e os problemas exatos que cada um deve causar. `scripts/project_smoke.py` prova os dois no CI. Um marco novo traz a sua conferência e os seus defeitos.

@@ -35,7 +35,20 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-03.03 · Stockhouse 0.2 migrates an empty database, loads the sample data twice without duplicates and passes its tests
 - [x] AC-03.04 · The checker rejects the planted defects of 0.1 and 0.2, each for the expected reason, in every state of the database
 - [x] AC-03.05 · The experiment of M01 shows the oversell in CI and leaves no table behind
-- [ ] AC-03.06 · The same proof passes on Ubuntu and Windows
-- [ ] AC-03.07 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-03.08 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-03.09 · Authorized squash and check of main after the merge
+- [x] AC-03.06 · The same proof passes on Ubuntu and Windows
+- [x] AC-03.07 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-03.08 · Codex Review and separate audit on the exact HEAD
+- [x] AC-03.09 · Authorized squash and check of main after the merge
+
+## Sprint 4
+
+- [x] AC-04.01 · Twenty-two lessons of M04, M05 and M06 in three languages, with the same code, answers and navigation
+- [x] AC-04.02 · Every output shown observed on Linux, and each limit of the verification written in the lesson or in the audit
+- [x] AC-04.03 · Simultaneous requests never sell units that do not exist, and a repeated request with the same key changes the stock once
+- [x] AC-04.04 · Every operation outside the public list refuses a request without a token, and only managers correct the stock
+- [x] AC-04.05 · The checker rejects the planted defects of 0.3, 0.4 and 0.5, each for the expected reason
+- [x] AC-04.06 · The suite of Stockhouse 0.5 notices its twelve planted defects
+- [ ] AC-04.07 · The same proof passes on Ubuntu and Windows
+- [ ] AC-04.08 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-04.09 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-04.10 · Authorized squash and check of main after the merge

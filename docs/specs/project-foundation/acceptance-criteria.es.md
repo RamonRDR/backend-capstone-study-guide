@@ -35,7 +35,20 @@ Un elemento marcado tiene evidencia en el repositorio; los demás dependen de Gi
 - [x] AC-03.03 · Stockhouse 0.2 migra una base de datos vacía, carga los datos de ejemplo dos veces sin duplicados y pasa sus pruebas
 - [x] AC-03.04 · El verificador rechaza los defectos plantados de 0.1 y 0.2, cada uno por el motivo esperado, en cada estado de la base de datos
 - [x] AC-03.05 · El experimento de M01 muestra la venta sin existencias en CI y no deja ninguna tabla
-- [ ] AC-03.06 · La misma demostración pasa en Ubuntu y Windows
-- [ ] AC-03.07 · CI aprobado en Ubuntu y Windows, con logs leídos
-- [ ] AC-03.08 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-03.09 · Squash autorizado y verificación de main después del merge
+- [x] AC-03.06 · La misma demostración pasa en Ubuntu y Windows
+- [x] AC-03.07 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [x] AC-03.08 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-03.09 · Squash autorizado y verificación de main después del merge
+
+## Sprint 4
+
+- [x] AC-04.01 · Veintidós lecciones de M04, M05 y M06 en tres idiomas, con el mismo código, respuestas y navegación
+- [x] AC-04.02 · Toda salida mostrada se observó en Linux, y cada límite de la verificación está escrito en la lección o en la auditoría
+- [x] AC-04.03 · Las peticiones simultáneas nunca venden unidades que no existen, y una petición repetida con la misma clave cambia las existencias una vez
+- [x] AC-04.04 · Toda operación fuera de la lista pública rechaza una petición sin token, y solo los gerentes corrigen las existencias
+- [x] AC-04.05 · El verificador rechaza los defectos plantados de 0.3, 0.4 y 0.5, cada uno por el motivo esperado
+- [x] AC-04.06 · La suite de Stockhouse 0.5 detecta sus doce defectos plantados
+- [ ] AC-04.07 · La misma demostración pasa en Ubuntu y Windows
+- [ ] AC-04.08 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [ ] AC-04.09 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-04.10 · Squash autorizado y verificación de main después del merge
