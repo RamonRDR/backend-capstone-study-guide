@@ -42,6 +42,19 @@ def test_the_command_writes_each_one_once(shop, engine, expired):
     assert units(shop)[0] == (25, 20) and shop.get(f"/reservations/{kept}").json()["state"] == "open"
 
 
+def test_a_sale_that_waited_until_the_time_passed_receives_the_units(shop, engine):
+    number = set_aside(shop, 20).json()["id"]
+    with ThreadPoolExecutor(1) as pool, engine.connect() as first:
+        first.execute(text("SELECT quantity FROM balances FOR UPDATE"))
+        sale = pool.submit(sell, shop, 25)
+        try:
+            wait_for_someone_blocked(first)
+            first.execute(text("UPDATE reservations SET expires_at = clock_timestamp() WHERE id = :id"), {"id": number})
+        finally:
+            first.commit()
+        assert sale.result(timeout=10).status_code == 201
+
+
 def test_a_delivery_that_waited_too_long_is_refused(shop, engine):
     number = set_aside(shop, 20).json()["id"]
     with ThreadPoolExecutor(1) as pool, engine.connect() as first:

@@ -74,7 +74,7 @@ Sprint 5 closed on 2026-12-28: PR 6 squashed as `3cb3eff`, with the four require
 
 Checked locally on 2026-12-28 on Linux, with Python 3.13 and PostgreSQL 17 in Docker:
 
-- The fixed tests accept the 20 answers of the projects and challenges, and reject the 20 starts and the 101 planted defects, each with the exact tests expected. CI repeats all of it on Ubuntu, and the answers and starts on Windows.
+- The fixed tests accept the 20 answers of the projects and challenges, and reject the 20 starts and the 102 planted defects, each with the exact tests expected. CI repeats all of it on Ubuntu, and the answers and starts on Windows.
 - The tests of simultaneous requests decide the order themselves. Each was run at least 20 times with the same result.
 - The outputs in the solutions come from real runs. The service of the project of your own was really built to write its example, and its demonstration was never presented to anyone, as the page says.
 - The answers of 15 quizzes are proved by running them, and CI repeats this on both systems. The others were reviewed by reading, with the documentation or with a separate run.

@@ -20,7 +20,7 @@ A primeira versão deixou uma coisa de fora de propósito: "Liberação automát
 
 3. A partir desse momento, `GET /reservations/{id}` diz `expired` em `state`. `deliver` e `release` respondem 409, `/problems/reservation-closed`, com o mesmo `state`, e não mudam nada.
 
-4. Quando uma entrega espera pela linha da reserva e o prazo passa nesse meio-tempo, a entrega é recusada. O que conta é o momento em que ela obtém a linha, e não o momento em que começou a esperar.
+4. Quando uma entrega espera pela linha da reserva e o prazo passa nesse meio-tempo, a entrega é recusada. O que conta é o momento em que ela obtém a linha, e não o momento em que começou a esperar. Do mesmo modo, uma venda que espera pelo saldo recebe as unidades cujo prazo passou nesse meio-tempo.
 
 5. Para os relatórios, `python -m app.expire` escreve `expired` na coluna `state` das reservas abertas cujo prazo passou e mostra, por exemplo, `3 reservations expired.` Ele chama `stock.expire_reservations(engine)`, que devolve o número. Cada reserva é contada uma vez, e uma que está sendo entregue ao mesmo tempo nunca é sobrescrita.
 
@@ -64,7 +64,7 @@ python tools/sql.py "UPDATE reservations SET expires_at = now() WHERE id = 1"
 
 ## O que o verificador vê
 
-Ele muda `expires_at` nas linhas e olha todos os lugares onde unidades aparecem ou saem. Para as requisições que se encontram, ele mesmo segura a linha, pergunta ao PostgreSQL se a sua requisição está esperando e só então deixa o prazo passar, então a ordem nunca depende de sorte. Também migra dados antigos, grava uma reserva como a versão 1.0 e volta atrás. No fim executa `tests/test_expiry.py` e `tests/test_stock.py`.
+Ele muda `expires_at` nas linhas e olha todos os lugares onde unidades aparecem ou saem. Para as requisições que se encontram, ele mesmo segura a linha da reserva ou a do saldo, pergunta ao PostgreSQL se a sua requisição está esperando e só então deixa o prazo passar, então a ordem nunca depende de sorte. Também migra dados antigos, grava uma reserva como a versão 1.0 e volta atrás. No fim executa `tests/test_expiry.py` e `tests/test_stock.py`.
 
 Ele não julga o seu registro de decisão, nem se a definição de "separado" existe em um lugar ou em quatro. Não sabe dizer se 48 horas está certo para a Marina. Use a rubrica antes da [solução](solution/README.pt-BR.md).
 

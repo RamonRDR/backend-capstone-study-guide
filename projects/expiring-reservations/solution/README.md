@@ -9,23 +9,24 @@ The core is small: `SET_ASIDE` in `app/catalog.py`, the clock in `read_reservati
 [`app/catalog.py`](../../../practice/m09/expiring-reservations/answer/app/catalog.py)
 
 ```diff
-@@ -7,4 +7,8 @@
+@@ -7,4 +7,9 @@
  from app.models import Balance, Movement, Product, Reservation, User, Warehouse
  from app.rules import MANAGER, OPEN, AlreadyExists, NotFound
 +
 +
 +# The only definition of "set aside". Time alone gives the units back: nobody has to write anything for that.
-+SET_ASIDE = (Reservation.state == OPEN) & (Reservation.expires_at > func.now())
++# The clock is read now, and not at the start of the transaction, which may have waited for a lock.
++SET_ASIDE = (Reservation.state == OPEN) & (Reservation.expires_at > func.clock_timestamp())
  
  
-@@ -50,5 +54,5 @@
+@@ -50,5 +55,5 @@
      quantity = select(func.sum(Balance.quantity)).where(Balance.product_id == Product.id).scalar_subquery()
      reserved = select(func.sum(Reservation.quantity)).where(
 -        Reservation.product_id == Product.id, Reservation.state == OPEN).scalar_subquery()
 +        Reservation.product_id == Product.id, SET_ASIDE).scalar_subquery()
      query = select(Product.sku, Product.name, func.coalesce(quantity, 0).label("quantity"),
                     (func.coalesce(quantity, 0) - func.coalesce(reserved, 0)).label("available"))
-@@ -64,6 +68,5 @@
+@@ -64,6 +69,5 @@
          product = product_id(session, sku)
          reserved = select(func.sum(Reservation.quantity)).where(
 -            Reservation.product_id == product, Reservation.warehouse_id == Warehouse.id,
@@ -322,6 +323,19 @@ def test_the_command_writes_each_one_once(shop, engine, expired):
     assert units(shop)[0] == (25, 20) and shop.get(f"/reservations/{kept}").json()["state"] == "open"
 
 
+def test_a_sale_that_waited_until_the_time_passed_receives_the_units(shop, engine):
+    number = set_aside(shop, 20).json()["id"]
+    with ThreadPoolExecutor(1) as pool, engine.connect() as first:
+        first.execute(text("SELECT quantity FROM balances FOR UPDATE"))
+        sale = pool.submit(sell, shop, 25)
+        try:
+            wait_for_someone_blocked(first)
+            first.execute(text("UPDATE reservations SET expires_at = clock_timestamp() WHERE id = :id"), {"id": number})
+        finally:
+            first.commit()
+        assert sale.result(timeout=10).status_code == 201
+
+
 def test_a_delivery_that_waited_too_long_is_refused(shop, engine):
     number = set_aside(shop, 20).json()["id"]
     with ThreadPoolExecutor(1) as pool, engine.connect() as first:
@@ -384,11 +398,11 @@ The units were free before the command ran, and the command changed only the wor
 
 ```text
 m09/expiring-reservations: 0 problem(s).
-210 passed in 16.33s
+211 passed in 14.79s
 16 of 16 defects caught.
 ```
 
-The three tests of requests that meet were run 25 times in a row, with the same result each time.
+The tests of requests that meet were run 25 times in a row, with the same result each time.
 
 ## Decisions
 
@@ -401,7 +415,7 @@ When does the expiry happen? The options that were compared:
 | The time decides at each reading | Right at every second, with nothing running | Every query must have the condition, and the column `state` can be behind |
 
 - **The third one, with a command for the reports.** The money depends on what is available, so that part must not depend on a job. If the command does not run for a week, only a report is late.
-- **`clock_timestamp()` after the lock.** In PostgreSQL, `now()` is [the start of the transaction](https://www.postgresql.org/docs/17/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT), so a delivery that waited would decide with an old clock. In the sums, `now()` is right: a sale that waited sees the reservation as still valid, and refuses. That is the safe side.
+- **`clock_timestamp()` after the lock.** In PostgreSQL, `now()` is [the start of the transaction](https://www.postgresql.org/docs/17/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT), so a request that waited would decide with an old clock. The delivery would accept a time that already passed, and the sale would refuse units that are free again. One case stays: a sale can take the units while a delivery accepted at the last instant waits for the balance. Then the delivery is refused, and nobody receives units that do not exist.
 - **The clock of the database, never the one of the service.** Two copies of the service may disagree by seconds. The database is one.
 - **One statement in the command.** `UPDATE ... WHERE state = 'open'` waits for a delivery and then checks the row again, so it finds `delivered` and leaves it alone. Reading the numbers first and writing later would overwrite a sale that happened.
 - **48 new hours for the old reservations.** Using `created_at` would be more consistent, and on the first morning it would take away units that a seller had promised without a limit.

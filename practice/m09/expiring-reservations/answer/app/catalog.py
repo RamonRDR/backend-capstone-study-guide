@@ -9,7 +9,8 @@ from app.rules import MANAGER, OPEN, AlreadyExists, NotFound
 
 
 # The only definition of "set aside". Time alone gives the units back: nobody has to write anything for that.
-SET_ASIDE = (Reservation.state == OPEN) & (Reservation.expires_at > func.now())
+# The clock is read now, and not at the start of the transaction, which may have waited for a lock.
+SET_ASIDE = (Reservation.state == OPEN) & (Reservation.expires_at > func.clock_timestamp())
 
 
 def product_id(session: Session, sku: str) -> int:

@@ -74,7 +74,7 @@ El Sprint 5 se cerró el 28/12/2026: el PR 6 entró por squash como `3cb3eff`, c
 
 Verificado localmente el 28/12/2026 en Linux, con Python 3.13 y PostgreSQL 17 en Docker:
 
-- Las pruebas fijas aceptan las 20 respuestas de los proyectos y desafíos, y rechazan los 20 inicios y los 101 defectos plantados, cada uno con exactamente las pruebas esperadas. CI lo repite todo en Ubuntu, y las respuestas y los inicios en Windows.
+- Las pruebas fijas aceptan las 20 respuestas de los proyectos y desafíos, y rechazan los 20 inicios y los 102 defectos plantados, cada uno con exactamente las pruebas esperadas. CI lo repite todo en Ubuntu, y las respuestas y los inicios en Windows.
 - Las pruebas de peticiones simultáneas deciden el orden ellas mismas. Cada una se ejecutó al menos 20 veces, con el mismo resultado.
 - Las salidas de las soluciones vienen de ejecuciones reales. El servicio del proyecto de elección propia se construyó de verdad para escribir su ejemplo, y su demostración nunca se presentó a nadie, como dice la página.
 - Las respuestas de 15 quizzes se demuestran ejecutándolos, y CI lo repite en los dos sistemas. Las demás se revisaron con lectura, con la documentación o con una ejecución aparte.

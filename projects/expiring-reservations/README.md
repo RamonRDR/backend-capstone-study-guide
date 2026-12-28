@@ -20,7 +20,7 @@ The first version left one thing out on purpose: "Automatic release of products 
 
 3. From that moment, `GET /reservations/{id}` says `expired` in `state`. `deliver` and `release` answer 409, `/problems/reservation-closed`, with the same `state`, and change nothing.
 
-4. When a delivery waits for the row of the reservation and the time passes meanwhile, the delivery is refused. What counts is the moment in which it gets the row, not the one in which it began to wait.
+4. When a delivery waits for the row of the reservation and the time passes meanwhile, the delivery is refused. What counts is the moment in which it gets the row, not the one in which it began to wait. In the same way, a sale that waits for the balance receives the units whose time passed meanwhile.
 
 5. For the reports, `python -m app.expire` writes `expired` in the column `state` of the open reservations whose time has passed, and prints, for example, `3 reservations expired.` It calls `stock.expire_reservations(engine)`, which returns the number. Each reservation is counted once, and one that is being delivered at the same time is never overwritten.
 
@@ -64,7 +64,7 @@ python tools/sql.py "UPDATE reservations SET expires_at = now() WHERE id = 1"
 
 ## What the checker sees
 
-It changes `expires_at` in the rows and looks at every place where units appear or leave. For the requests that meet, it holds the row itself, asks PostgreSQL whether your request is waiting, and only then lets the time pass, so the order never depends on luck. It also migrates old data, writes a reservation as version 1.0 does, and goes back. At the end it runs `tests/test_expiry.py` and `tests/test_stock.py`.
+It changes `expires_at` in the rows and looks at every place where units appear or leave. For the requests that meet, it holds the row of the reservation or of the balance, asks PostgreSQL whether your request is waiting, and only then lets the time pass, so the order never depends on luck. It also migrates old data, writes a reservation as version 1.0 does, and goes back. At the end it runs `tests/test_expiry.py` and `tests/test_stock.py`.
 
 It does not judge your decision record, nor whether the definition of "set aside" exists in one place or in four. It cannot tell you whether 48 hours is right for Marina. Use the rubric before the [solution](solution/README.md).
 

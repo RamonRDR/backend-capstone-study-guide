@@ -9,7 +9,8 @@
     "test_the_function_does_not_touch_what_a_delivery_is_closing",
     "test_the_function_writes_each_expired_reservation_once",
     "test_when_the_time_passes_the_units_are_available_everywhere",
-    "test_when_the_time_passes_the_units_can_leave"
+    "test_when_the_time_passes_the_units_can_leave",
+    "test_who_waited_past_the_time_receives_the_units"
   ],
   "suite": [
     "tests/test_expiry.py",
@@ -19,13 +20,14 @@
     {
       "name": "the units wait for the command",
       "file": "app/catalog.py",
-      "old": "(Reservation.state == OPEN) & (Reservation.expires_at > func.now())",
+      "old": "(Reservation.state == OPEN) & (Reservation.expires_at > func.clock_timestamp())",
       "new": "Reservation.state == OPEN",
       "fails": [
         "test_a_request_that_waited_past_the_time_is_refused",
         "test_an_expired_reservation_cannot_be_closed",
         "test_when_the_time_passes_the_units_are_available_everywhere",
-        "test_when_the_time_passes_the_units_can_leave"
+        "test_when_the_time_passes_the_units_can_leave",
+        "test_who_waited_past_the_time_receives_the_units"
       ]
     },
     {
@@ -34,16 +36,26 @@
       "old": "Reservation.warehouse_id == warehouse, SET_ASIDE",
       "new": "Reservation.warehouse_id == warehouse, Reservation.state == rules.OPEN",
       "fails": [
-        "test_when_the_time_passes_the_units_can_leave"
+        "test_when_the_time_passes_the_units_can_leave",
+        "test_who_waited_past_the_time_receives_the_units"
       ]
     },
     {
-      "name": "the time is the one of the start of the transaction",
+      "name": "a delivery uses the time of the start of the transaction",
       "file": "app/stock.py",
       "old": "func.clock_timestamp()",
       "new": "func.now()",
       "fails": [
         "test_a_request_that_waited_past_the_time_is_refused"
+      ]
+    },
+    {
+      "name": "a sale uses the time of the start of the transaction",
+      "file": "app/catalog.py",
+      "old": "func.clock_timestamp()",
+      "new": "func.now()",
+      "fails": [
+        "test_who_waited_past_the_time_receives_the_units"
       ]
     },
     {

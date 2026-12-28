@@ -9,23 +9,24 @@ O núcleo é pequeno: `SET_ASIDE` em `app/catalog.py`, o relógio em `read_reser
 [`app/catalog.py`](../../../practice/m09/expiring-reservations/answer/app/catalog.py)
 
 ```diff
-@@ -7,4 +7,8 @@
+@@ -7,4 +7,9 @@
  from app.models import Balance, Movement, Product, Reservation, User, Warehouse
  from app.rules import MANAGER, OPEN, AlreadyExists, NotFound
 +
 +
 +# The only definition of "set aside". Time alone gives the units back: nobody has to write anything for that.
-+SET_ASIDE = (Reservation.state == OPEN) & (Reservation.expires_at > func.now())
++# The clock is read now, and not at the start of the transaction, which may have waited for a lock.
++SET_ASIDE = (Reservation.state == OPEN) & (Reservation.expires_at > func.clock_timestamp())
  
  
-@@ -50,5 +54,5 @@
+@@ -50,5 +55,5 @@
      quantity = select(func.sum(Balance.quantity)).where(Balance.product_id == Product.id).scalar_subquery()
      reserved = select(func.sum(Reservation.quantity)).where(
 -        Reservation.product_id == Product.id, Reservation.state == OPEN).scalar_subquery()
 +        Reservation.product_id == Product.id, SET_ASIDE).scalar_subquery()
      query = select(Product.sku, Product.name, func.coalesce(quantity, 0).label("quantity"),
                     (func.coalesce(quantity, 0) - func.coalesce(reserved, 0)).label("available"))
-@@ -64,6 +68,5 @@
+@@ -64,6 +69,5 @@
          product = product_id(session, sku)
          reserved = select(func.sum(Reservation.quantity)).where(
 -            Reservation.product_id == product, Reservation.warehouse_id == Warehouse.id,
@@ -322,6 +323,19 @@ def test_the_command_writes_each_one_once(shop, engine, expired):
     assert units(shop)[0] == (25, 20) and shop.get(f"/reservations/{kept}").json()["state"] == "open"
 
 
+def test_a_sale_that_waited_until_the_time_passed_receives_the_units(shop, engine):
+    number = set_aside(shop, 20).json()["id"]
+    with ThreadPoolExecutor(1) as pool, engine.connect() as first:
+        first.execute(text("SELECT quantity FROM balances FOR UPDATE"))
+        sale = pool.submit(sell, shop, 25)
+        try:
+            wait_for_someone_blocked(first)
+            first.execute(text("UPDATE reservations SET expires_at = clock_timestamp() WHERE id = :id"), {"id": number})
+        finally:
+            first.commit()
+        assert sale.result(timeout=10).status_code == 201
+
+
 def test_a_delivery_that_waited_too_long_is_refused(shop, engine):
     number = set_aside(shop, 20).json()["id"]
     with ThreadPoolExecutor(1) as pool, engine.connect() as first:
@@ -384,11 +398,11 @@ As unidades estavam livres antes de o comando ser executado, e o comando mudou s
 
 ```text
 m09/expiring-reservations: 0 problem(s).
-210 passed in 16.33s
+211 passed in 14.79s
 16 of 16 defects caught.
 ```
 
-Os três testes de requisições que se encontram foram executados 25 vezes seguidas, com o mesmo resultado em todas.
+Os testes de requisições que se encontram foram executados 25 vezes seguidas, com o mesmo resultado em todas.
 
 ## Decisões
 
@@ -401,7 +415,7 @@ Quando a expiração acontece? As opções comparadas:
 | O tempo decide em cada leitura | Certo a cada segundo, sem nada em execução | Toda consulta precisa ter a condição, e a coluna `state` pode ficar atrasada |
 
 - **A terceira, com um comando para os relatórios.** O dinheiro depende do que está disponível, então essa parte não pode depender de uma tarefa. Se o comando ficar uma semana sem ser executado, só um relatório atrasa.
-- **`clock_timestamp()` depois do bloqueio.** No PostgreSQL, `now()` é [o início da transação](https://www.postgresql.org/docs/17/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT), então uma entrega que esperou decidiria com um relógio velho. Nas somas, `now()` está certo: uma venda que esperou vê a reserva como ainda válida e recusa. Esse é o lado seguro.
+- **`clock_timestamp()` depois do bloqueio.** No PostgreSQL, `now()` é [o início da transação](https://www.postgresql.org/docs/17/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT), então uma requisição que esperou decidiria com um relógio velho. A entrega aceitaria um prazo que já passou, e a venda recusaria unidades que estão livres de novo. Resta um caso: uma venda pode levar as unidades enquanto uma entrega aceita no último instante espera pelo saldo. Então a entrega é recusada, e ninguém recebe unidades que não existem.
 - **O relógio do banco, nunca o do serviço.** Duas cópias do serviço podem discordar por segundos. O banco é um só.
 - **Uma instrução só no comando.** `UPDATE ... WHERE state = 'open'` espera uma entrega e então confere a linha de novo, encontra `delivered` e não mexe nela. Ler os números antes e escrever depois sobrescreveria uma venda que aconteceu.
 - **48 horas novas para as reservas antigas.** Usar `created_at` seria mais coerente, e na primeira manhã tiraria unidades que um vendedor tinha prometido sem prazo.

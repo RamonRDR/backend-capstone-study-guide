@@ -20,7 +20,7 @@ La primera versión dejó una cosa fuera a propósito: "Liberación automática 
 
 3. Desde ese momento, `GET /reservations/{id}` dice `expired` en `state`. `deliver` y `release` responden 409, `/problems/reservation-closed`, con el mismo `state`, y no cambian nada.
 
-4. Cuando una entrega espera por la fila de la reserva y el plazo pasa mientras tanto, la entrega se rechaza. Lo que cuenta es el momento en que obtiene la fila, no el momento en que empezó a esperar.
+4. Cuando una entrega espera por la fila de la reserva y el plazo pasa mientras tanto, la entrega se rechaza. Lo que cuenta es el momento en que obtiene la fila, no el momento en que empezó a esperar. Del mismo modo, una venta que espera por el saldo recibe las unidades cuyo plazo pasó mientras tanto.
 
 5. Para los informes, `python -m app.expire` escribe `expired` en la columna `state` de las reservas abiertas cuyo plazo pasó y muestra, por ejemplo, `3 reservations expired.` Llama a `stock.expire_reservations(engine)`, que devuelve el número. Cada reserva se cuenta una vez, y una que se está entregando al mismo tiempo nunca se sobrescribe.
 
@@ -64,7 +64,7 @@ python tools/sql.py "UPDATE reservations SET expires_at = now() WHERE id = 1"
 
 ## Qué ve el verificador
 
-Cambia `expires_at` en las filas y mira todos los lugares donde aparecen o salen unidades. Para las peticiones que se encuentran, él mismo retiene la fila, pregunta a PostgreSQL si tu petición está esperando y solo entonces deja pasar el plazo, así que el orden nunca depende de la suerte. También migra datos antiguos, escribe una reserva como la versión 1.0 y vuelve atrás. Al final ejecuta `tests/test_expiry.py` y `tests/test_stock.py`.
+Cambia `expires_at` en las filas y mira todos los lugares donde aparecen o salen unidades. Para las peticiones que se encuentran, él mismo retiene la fila de la reserva o la del saldo, pregunta a PostgreSQL si tu petición está esperando y solo entonces deja pasar el plazo, así que el orden nunca depende de la suerte. También migra datos antiguos, escribe una reserva como la versión 1.0 y vuelve atrás. Al final ejecuta `tests/test_expiry.py` y `tests/test_stock.py`.
 
 No juzga tu registro de decisión, ni si la definición de "apartado" existe en un lugar o en cuatro. No puede decirte si 48 horas es lo correcto para Marina. Usa la rúbrica antes de la [solución](solution/README.es.md).
 

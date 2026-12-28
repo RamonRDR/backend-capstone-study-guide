@@ -136,6 +136,24 @@ def test_a_request_that_waited_past_the_time_is_refused(shop, engine, action):
     assert (lamps(shop), movements(shop)) == ((25, 25), before)
 
 
+@pytest.mark.parametrize(("path", "body"), [
+    ("/movements", LAMP | {"reason": "sale", "quantity": 25}),
+    ("/transfers", {"sku": "LAMP-E27", "origin": "NORTH", "destination": "SOUTH", "quantity": 25}),
+    ("/reservations", LAMP | {"quantity": 25, "reference": "ORDER-8"})])
+def test_who_waited_past_the_time_receives_the_units(shop, engine, path, body):
+    """The request began before the time. While it waited for the balance, the time passed."""
+    number = set_aside(shop)["id"]
+    with ThreadPoolExecutor(1) as pool, engine.connect() as first:
+        first.execute(text("SELECT quantity FROM balances FOR UPDATE"))
+        second = pool.submit(shop.post, path, json=body)
+        try:
+            wait_for_someone_blocked(first)
+            first.execute(text("UPDATE reservations SET expires_at = clock_timestamp() WHERE id = :id"), {"id": number})
+        finally:
+            first.commit()
+        assert second.result(timeout=10).status_code == 201
+
+
 def test_the_function_does_not_touch_what_a_delivery_is_closing(shop, session, engine, expired):
     """The test plays a delivery that got the row first. The function waits for it, or skips the row, and both are right."""
     with ThreadPoolExecutor(1) as pool, engine.connect() as first:
