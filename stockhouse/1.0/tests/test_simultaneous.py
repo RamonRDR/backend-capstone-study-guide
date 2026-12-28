@@ -64,17 +64,36 @@ def test_the_same_key_twenty_times_at_once(shop):
     assert len(set(answers)) == 1 and lamps(shop) == (24, 24)
 
 
-def test_opposite_transfers_do_not_block_each_other(shop):
+def test_opposite_transfers_do_not_block_each_other(shop, engine):
     def move(number, quantity=1):
         origin, destination = ("NORTH", "SOUTH") if number % 2 else ("SOUTH", "NORTH")
         return shop.post("/transfers", json={"sku": "LAMP-E27", "origin": origin, "destination": destination, "quantity": quantity})
 
     assert move(1, 12).status_code == 201
-    assert [one.status_code for one in together(20, move)] == [201] * 20 and lamps(shop) == (13, 13)
+    lock = "SELECT quantity FROM balances WHERE quantity = :quantity FOR UPDATE NOWAIT"
+    with ThreadPoolExecutor(1) as pool, engine.connect() as first:
+        first.execute(text(lock), {"quantity": 13})  # North
+        second = pool.submit(move, 2)
+        try:
+            wait_for_someone_blocked(first)
+            # The one from South waits for North too. If it already held South, two opposite transfers could wait for ever.
+            first.execute(text(lock), {"quantity": 12})
+        finally:
+            first.rollback()
+        assert second.result(timeout=10).status_code == 201
+    assert [one.status_code for one in together(20, move)] == [201] * 20 and lamps(shop) == (14, 14)
 
 
-def test_a_reservation_is_delivered_once_by_twenty_requests(shop):
-    """Only 5 of the 25 lamps: with 20, a second delivery would be refused by the stock, and hide a missing lock."""
+def test_a_reservation_is_delivered_once_by_twenty_requests(shop, engine):
+    """The test plays the first of the twenty, so the others always meet it, and do not depend on luck."""
+    # Only 5 of the 25 lamps: with 20, a second delivery would be refused by the stock, and hide a missing lock.
     number = shop.post("/reservations", json=LAMP | {"quantity": 5, "reference": "ORDER-7"}).json()["id"]
-    codes = together(20, lambda _: shop.post(f"/reservations/{number}/deliver").status_code)
-    assert (codes.count(200), codes.count(409)) == (1, 19) and lamps(shop) == (20, 20)
+    with ThreadPoolExecutor(19) as pool, engine.connect() as first:
+        first.execute(text("UPDATE reservations SET state = 'delivered' WHERE id = :number"), {"number": number})
+        others = [pool.submit(shop.post, f"/reservations/{number}/deliver") for _ in range(19)]
+        try:
+            wait_for_someone_blocked(first)
+        finally:
+            first.commit()
+        codes = [other.result(timeout=20).status_code for other in others]
+    assert codes == [409] * 19 and lamps(shop) == (25, 25)

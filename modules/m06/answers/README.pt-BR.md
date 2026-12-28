@@ -142,6 +142,8 @@ def test_a_reservation_is_delivered_once_by_twenty_requests(shop):
     assert (codes.count(200), codes.count(409)) == (1, 19) and units(shop)[0] == (20, 20)
 ```
 
+Este teste ainda depende da sorte: as requisições precisam se encontrar. Quando plantamos o defeito vinte vezes, ele escapou quatro. O arquivo que você copia no item 3 tira a sorte: o teste faz a primeira das vinte entregas, segura a linha e só a libera quando outra espera.
+
 2. O teste do marco. Depois de cada ação, a quantidade disponível precisa ser igual ao saldo:
 
 ```python

@@ -142,6 +142,8 @@ def test_a_reservation_is_delivered_once_by_twenty_requests(shop):
     assert (codes.count(200), codes.count(409)) == (1, 19) and units(shop)[0] == (20, 20)
 ```
 
+Esta prueba todavía depende de la suerte: las peticiones tienen que encontrarse. Cuando plantamos el defecto veinte veces, se escapó cuatro. El archivo que copias en el punto 3 quita la suerte: la prueba hace la primera de las veinte entregas, retiene la fila y solo la libera cuando otra espera.
+
 2. La prueba del hito. Después de cada acción, la cantidad disponible debe ser igual al saldo:
 
 ```python
