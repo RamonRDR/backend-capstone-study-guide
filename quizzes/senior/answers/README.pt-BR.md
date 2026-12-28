@@ -46,7 +46,7 @@ Cinco linhas provam o que a migração faz com os dados, e não dizem nada sobre
 
 **Resposta:** C. Que a imagem publicada inicia, porque ninguém nunca rodou exatamente aquela.
 
-Os hashes provam os pacotes, e o commit prova o código. Mas a segunda construção é outro objeto: os arquivos recebem outros horários, então o digest normalmente é diferente, e um disco cheio ou uma etapa mudada naquele job só apareceria na loja. A chance é pequena, e fechar esse buraco é barato: publique a imagem que foi testada, identificada pelo digest, ou inicie a publicada antes de anunciá-la. O próprio workflow do guia constrói duas vezes, então este é um ponto real para uma revisão.
+Os hashes provam os pacotes, e o commit prova o código. Mas a segunda construção é outro objeto: os arquivos recebem outros horários, então o digest normalmente é diferente, e um disco cheio ou uma etapa mudada naquele job só apareceria na loja. A chance é pequena, e fechar esse buraco é barato: publique a imagem que foi testada, identificada pelo digest, ou inicie exatamente a imagem que será publicada. O `release.yml` do Stockhouse faz a segunda coisa: inicia a imagem que vai publicar, antes do push.
 
 **Aulas:** [Do commit à versão](../../../modules/m07/from-commit-to-version/README.pt-BR.md), [Uma imagem para o Stockhouse](../../../modules/m07/an-image-for-stockhouse/README.pt-BR.md)
 

@@ -11,7 +11,7 @@ One number, in `app/__init__.py`. `python tools/version.py` checks that `contrac
 3. The pull request passed the pipeline: tests, migrations and the image from a clean copy.
 4. The section "Going back" below is still true for this version.
 
-Then `git tag v0.6.0` on `main`, and `git push origin v0.6.0`. The workflow `release.yml` publishes the image and the page of the release.
+Then `git tag v0.6.0` on `main`, and `git push origin v0.6.0`. The workflow `release.yml` builds the image, starts that same image to see it answer, and only then publishes it, with the page of the release.
 
 ## Two environments
 
