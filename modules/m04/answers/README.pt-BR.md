@@ -110,9 +110,9 @@ product_id  warehouse_id  quantity
 (4 rows)
 ```
 
-A última venda já tinha inserido um saldo 0 para o interruptor em North, dentro da transação dela. A recusa desfez isso também, então não há linha para ele.
+A última venda já tinha inserido um saldo 0 para o interruptor no Norte, dentro da transação dela. A recusa desfez isso também, então não há linha para ele.
 
-3. O cliente recebe `500 Internal Server Error`. North continua com 15 lâmpadas, `disagreements.sql` não devolve nenhuma linha, e o histórico não cresceu. A atualização do saldo aconteceu, e a transação a jogou fora. A resposta é texto simples, e não o formato do M02, porque ninguém planejou esse erro. O M05 acrescenta um tratamento para esses casos.
+3. O cliente recebe `500 Internal Server Error`. O Norte continua com 15 lâmpadas, `disagreements.sql` não devolve nenhuma linha, e o histórico não cresceu. A atualização do saldo aconteceu, e a transação a jogou fora. A resposta é texto simples, e não o formato do M02, porque ninguém planejou esse erro. O M05 acrescenta um tratamento para esses casos.
 
 4. O serviço calcula o novo saldo e responde 0, que é o que o teste lê. A tabela ainda diz 25. A fixture acha a diferença entre a tabela e o histórico dela:
 
@@ -144,7 +144,7 @@ product_id  missing
 (1 rows)
 ```
 
-Depois do conserto e de uma transferência para South, ela devolve `(0 rows)`. A consulta tem um limite: uma metade que perde 10 e outra que ganha 10 se anulariam. É um bom alarme, e não uma prova. O que evita o problema é a transação.
+Depois do conserto e de uma transferência para o Sul, ela devolve `(0 rows)`. A consulta tem um limite: uma metade que perde 10 e outra que ganha 10 se anulariam. É um bom alarme, e não uma prova. O que evita o problema é a transação.
 
 2. Quem recusa é o schema, com 422 e a mensagem `Input should be 'purchase', 'sale' or 'correction'`. A tabela precisa aceitar `transfer`, porque o serviço grava esse valor. Só a borda da API sabe que ele veio de um cliente.
 
@@ -200,7 +200,7 @@ A execução com 5 vendedores era a mais perigosa no M01, porque aceitava o núm
 
 Sem a transação, 20 vendas são aceitas de novo. Com autocommit, cada comando é uma transação própria, então o bloqueio termina junto com o `SELECT`, antes de o vendedor decidir. Um bloqueio vale tanto quanto a transação que o segura.
 
-2. Uma transferência bloqueia North e quer South, enquanto a outra bloqueia South e quer North. Cada uma espera pela outra para sempre: um deadlock. O PostgreSQL percebe depois de cerca de um segundo, que é o padrão dele, e interrompe uma das duas. O log do servidor diz `deadlock detected`, e `transaction` transforma o erro em 503, "nada mudou, tente mais tarde". As quatro execuções aqui levaram de 6 a 8 segundos.
+2. Uma transferência bloqueia o Norte e quer o Sul, enquanto a outra bloqueia o Sul e quer o Norte. Cada uma espera pela outra para sempre: um deadlock. O PostgreSQL percebe depois de cerca de um segundo, que é o padrão dele, e interrompe uma das duas. O log do servidor diz `deadlock detected`, e `transaction` transforma o erro em 503, "nada mudou, tente mais tarde". As quatro execuções aqui levaram de 6 a 8 segundos.
 
 O estoque continuou certo, mas requisições honestas foram recusadas. A palavra é `sorted`: agora toda transferência bloqueia as linhas na ordem dos códigos, então ninguém segura a segunda linha enquanto espera pela primeira:
 
@@ -221,7 +221,7 @@ Uma boa página também diz o que ninguém vai perceber: uma função nova que e
 
 ## Repetição segura
 
-1. O cliente não sabe de nada, e a venda aconteceu: North tem 60 cabos. A repetição não muda nada e traz a resposta perdida. O `id` pode ser outro para você:
+1. O cliente não sabe de nada, e a venda aconteceu: o Norte tem 60 cabos. A repetição não muda nada e traz a resposta perdida. O `id` pode ser outro para você:
 
 ```text
 no answer: did it work or not?

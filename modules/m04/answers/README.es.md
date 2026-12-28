@@ -110,9 +110,9 @@ product_id  warehouse_id  quantity
 (4 rows)
 ```
 
-La última venta ya había insertado un saldo de 0 para el interruptor en North, dentro de su transacción. El rechazo también lo deshizo, así que no hay ninguna línea para él.
+La última venta ya había insertado un saldo de 0 para el interruptor en el Norte, dentro de su transacción. El rechazo también lo deshizo, así que no hay ninguna línea para él.
 
-3. El cliente recibe `500 Internal Server Error`. North sigue con 15 lámparas, `disagreements.sql` no devuelve ninguna línea, y el historial no creció. La actualización del saldo ocurrió, y la transacción la descartó. La respuesta es texto simple y no el formato de M02, porque nadie planeó ese error. M05 añade un tratamiento para esos casos.
+3. El cliente recibe `500 Internal Server Error`. El Norte sigue con 15 lámparas, `disagreements.sql` no devuelve ninguna línea, y el historial no creció. La actualización del saldo ocurrió, y la transacción la descartó. La respuesta es texto simple y no el formato de M02, porque nadie planeó ese error. M05 añade un tratamiento para esos casos.
 
 4. El servicio calcula el nuevo saldo y responde 0, que es lo que lee la prueba. La tabla todavía dice 25. La fixture encuentra la diferencia entre la tabla y su historial:
 
@@ -144,7 +144,7 @@ product_id  missing
 (1 rows)
 ```
 
-Después de la reparación y de una transferencia a South, devuelve `(0 rows)`. La consulta tiene un límite: una mitad que pierde 10 y otra que gana 10 se anularían. Es una buena alarma y no una demostración. Lo que evita el problema es la transacción.
+Después de la reparación y de una transferencia al Sur, devuelve `(0 rows)`. La consulta tiene un límite: una mitad que pierde 10 y otra que gana 10 se anularían. Es una buena alarma y no una demostración. Lo que evita el problema es la transacción.
 
 2. Lo rechaza el esquema, con 422 y el mensaje `Input should be 'purchase', 'sale' or 'correction'`. La tabla debe aceptar `transfer`, porque el servicio lo escribe. Solo el borde de la API sabe que vino de un cliente.
 
@@ -200,7 +200,7 @@ La ejecución con 5 vendedores era la más peligrosa en M01, porque aceptaba el 
 
 Sin la transacción, se aceptan otra vez 20 ventas. Con autocommit, cada sentencia es su propia transacción, así que el bloqueo termina junto con el `SELECT`, antes de que el vendedor decida. Un bloqueo vale tanto como la transacción que lo sostiene.
 
-2. Una transferencia bloquea North y quiere South, mientras la otra bloquea South y quiere North. Cada una espera a la otra para siempre: un deadlock. PostgreSQL lo nota después de cerca de un segundo, que es su valor por defecto, y detiene una de las dos. El log del servidor dice `deadlock detected`, y `transaction` convierte el error en 503, "nada cambió, inténtalo más tarde". Las cuatro ejecuciones aquí tardaron de 6 a 8 segundos.
+2. Una transferencia bloquea el Norte y quiere el Sur, mientras la otra bloquea el Sur y quiere el Norte. Cada una espera a la otra para siempre: un deadlock. PostgreSQL lo nota después de cerca de un segundo, que es su valor por defecto, y detiene una de las dos. El log del servidor dice `deadlock detected`, y `transaction` convierte el error en 503, "nada cambió, inténtalo más tarde". Las cuatro ejecuciones aquí tardaron de 6 a 8 segundos.
 
 Las existencias siguieron bien, pero se rechazaron peticiones honestas. La palabra es `sorted`: ahora cada transferencia bloquea sus filas en el orden de los códigos, así que nadie retiene la segunda fila mientras espera la primera:
 
@@ -221,7 +221,7 @@ Una buena página también dice lo que nadie va a notar: una función nueva que 
 
 ## Reintentos seguros
 
-1. El cliente no sabe nada, y la venta ocurrió: North tiene 60 cables. La repetición no cambia nada y trae la respuesta perdida. El `id` puede ser otro en tu caso:
+1. El cliente no sabe nada, y la venta ocurrió: el Norte tiene 60 cables. La repetición no cambia nada y trae la respuesta perdida. El `id` puede ser otro en tu caso:
 
 ```text
 no answer: did it work or not?

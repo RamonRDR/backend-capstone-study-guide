@@ -93,7 +93,7 @@ with shared_engine.begin() as connection:
     connection.execute(text(f"TRUNCATE {names} RESTART IDENTITY"))
 ```
 
-**Cuidado:** Ele apaga tudo nessas tabelas. A suíte o executa só em um schema próprio, nunca nos dados que você carregou.
+**Cuidado:** Ele apaga tudo nessas tabelas. A suíte o executa só em um esquema próprio, nunca nos dados que você carregou.
 
 **Aprenda:** [Testar com o PostgreSQL](../../modules/m06/testing-with-postgresql/README.pt-BR.md) · [Documentação](https://www.postgresql.org/docs/17/sql-truncate.html)
 

@@ -119,7 +119,7 @@ Sacar las unidades del saldo al apartarlas: el estante y el sistema no coinciden
 | `delivered` | | |
 
 2. En `close_reservation`, mueve debajo del `if` la línea que actualiza el estado. Predice qué responde una entrega de 20 con 25 en el estante y después ejecuta las pruebas. Deshazlo.
-3. North tiene 25 lámparas, 20 de ellas apartadas. Alguien cuenta el estante y encuentra solo 19. ¿Qué responde el servicio a una corrección de -6? ¿Está bien? Di qué debe hacer la persona y registra la elección.
+3. El Norte tiene 25 lámparas, 20 de ellas apartadas. Alguien cuenta el estante y encuentra solo 19. ¿Qué responde el servicio a una corrección de -6? ¿Está bien? Di qué debe hacer la persona y registra la elección.
 4. Tu `docs/api.md` le dice al cliente que recibe `reservation-closed` que lea la reserva otra vez. ¿Qué dos cosas de hoy mejoran ese consejo? Corrige la página.
 
 Compara con la [respuesta](../answers/README.es.md#reservas).

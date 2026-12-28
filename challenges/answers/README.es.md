@@ -216,7 +216,7 @@ La reparación compara con números contados a mano: 25 y 0 pasan a ser 15 y 10.
          ],
 ```
 
-El filtro se ejecutaba en Python, después de que la base de datos ya había cortado la página. Los dos movimientos más nuevos de la lámpara son de South, así que la primera página de North con límite 2 no tenía nada, y `next` todavía apuntaba a más. Ninguna línea se perdía para un cliente que sigue todas las páginas, y por eso parecía correcto en una máquina con pocas filas. La condición pertenece a la consulta, antes del `LIMIT`, para que la página y la fila extra se cuenten entre las líneas correctas.
+El filtro se ejecutaba en Python, después de que la base de datos ya había cortado la página. Los dos movimientos más nuevos de la lámpara son del Sur, así que la primera página del Norte con límite 2 no tenía nada, y `next` todavía apuntaba a más. Ninguna línea se perdía para un cliente que sigue todas las páginas, y por eso parecía correcto en una máquina con pocas filas. La condición pertenece a la consulta, antes del `LIMIT`, para que la página y la fila extra se cuenten entre las líneas correctas.
 
 La función `warehouse_id` además da el 404 gratis, mientras que una comparación con el texto del código convertiría un error de escritura en una lista vacía. El tipo `schemas.Code` da el 422. El verificador no mide nada: en una tabla grande, un almacén con pocos movimientos hace que PostgreSQL lea muchas filas de los otros. Mide antes de crear un índice con `warehouse_id`.
 
