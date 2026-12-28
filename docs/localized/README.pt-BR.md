@@ -6,7 +6,7 @@
 
 Um guia gratuito e independente em que você constrói um serviço de backend do começo ao fim, em inglês, português e espanhol. Você vai transformar o pedido de um cliente em um plano, desenhar a API e o banco, proteger o estoque contra pedidos simultâneos, testar, empacotar, documentar e demonstrar a versão 1.0.0. O projeto é o Stockhouse, a API de estoque de uma empresa fictícia, com Python, FastAPI e PostgreSQL.
 
-**Estado:** em desenvolvimento. O primeiro marco do Stockhouse está pronto, e nenhuma aula foi publicada ainda.
+**Estado:** em desenvolvimento. O primeiro marco do Stockhouse está pronto, e o primeiro módulo, [Primeiros passos](../../modules/m00/what-is-a-capstone/README.pt-BR.md), está publicado.
 
 - [Roadmap](../roadmap.pt-BR.md)
 - [Especificação](../specs/project-foundation/specification.pt-BR.md)

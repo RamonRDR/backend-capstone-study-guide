@@ -55,7 +55,7 @@ Cada hito funciona por sí solo. Consulta la [ADR-0005](../../adr/0005-stockhous
 | M10 | Referencia del capstone | 12 |
 | M11 | Práctica y entrevistas técnicas | 8 |
 
-Total: 96 entradas planificadas (68 lecciones, 8 proyectos, 12 categorías de referencia, 8 capítulos de evaluación). Ninguna se ha publicado todavía.
+Total: 96 entradas planificadas (68 lecciones, 8 proyectos, 12 categorías de referencia, 8 capítulos de evaluación). El [manifiesto](../../../curriculum/manifest.json) indica cuáles están publicadas.
 
 ## Proyectos
 

@@ -55,7 +55,7 @@ Each milestone works on its own. See [ADR-0005](../../adr/0005-stockhouse-projec
 | M10 | Capstone Reference | 12 |
 | M11 | Practice & Technical Interviews | 8 |
 
-Total: 96 planned entries (68 lessons, 8 projects, 12 reference categories, 8 assessment chapters). None is published yet.
+Total: 96 planned entries (68 lessons, 8 projects, 12 reference categories, 8 assessment chapters). The [manifest](../../../curriculum/manifest.json) says which ones are published.
 
 ## Projects
 

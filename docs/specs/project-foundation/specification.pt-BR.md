@@ -55,7 +55,7 @@ Cada marco funciona sozinho. Veja a [ADR-0005](../../adr/0005-stockhouse-project
 | M10 | Referência do capstone | 12 |
 | M11 | Prática e entrevistas técnicas | 8 |
 
-Total: 96 entradas planejadas (68 aulas, 8 projetos, 12 categorias de referência, 8 capítulos de avaliação). Nenhuma foi publicada ainda.
+Total: 96 entradas planejadas (68 aulas, 8 projetos, 12 categorias de referência, 8 capítulos de avaliação). O [manifesto](../../../curriculum/manifest.json) diz quais estão publicadas.
 
 ## Projetos
 
