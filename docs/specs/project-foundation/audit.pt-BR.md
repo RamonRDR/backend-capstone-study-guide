@@ -116,3 +116,17 @@ Conferido localmente em 28/12/2026 no Linux:
 - O README não tem link para os guias de Docker e CI/CD, porque as versões 1.0.0 deles ainda não foram publicadas.
 
 Este registro não verifica: o README no próprio GitHub, como cada site mostra a imagem de prévia, que o mantenedor envia nas configurações do GitHub, e o Windows e o Codex Review, que pertencem ao PR.
+
+## Sprint 9
+
+O Sprint 8 foi encerrado em 28/12/2026: o mantenedor aprovou a arte e o README, e o PR 9 entrou por squash como `e059ba4`, com os quatro checks obrigatórios verdes na `main`.
+
+Conferido em 28/12/2026:
+
+- O README agora usa os números dessa execução na `main`: 83 testes do repositório, 204 testes do Stockhouse 1.0, 142 provas dos exercícios e 15 quizzes provados.
+- Os números das notas da versão são comparados com o currículo e as avaliações, e um teste prova que um número errado é encontrado.
+- A descrição, o site, a licença MIT e os 20 tópicos do repositório correspondem ao conteúdo e não precisam mudar.
+- A primeira execução deste sprint falhou uma vez no Windows: o banco recusou ou não respondeu à etapa que prepara um quiz, e o log não dizia o motivo. A causa não é conhecida. Agora, uma etapa que falha mostra a mensagem dela e o fim do log do servidor.
+- Este sprint muda só a apresentação, as notas, os registros e as verificações. Os caminhos congelados são iguais aos de `e059ba4`.
+
+Este registro faz parte da versão, então foi escrito antes da tag. A tag, a release e a imagem de prévia são conferidas depois da publicação, fora deste arquivo.

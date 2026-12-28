@@ -326,17 +326,23 @@ def check_errors(record, url=None, number=0):
             return subprocess.run([sys.executable, *arguments], cwd=copy, env=environment, stdout=subprocess.PIPE,
                                   stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", timeout=60)
 
+        def prepare(*arguments):
+            """A step around the quiz. When it fails, the log must say why."""
+            done = run(*arguments)
+            if done.returncode:
+                raise RuntimeError("%s: %s failed with code %d:\n%s" % (record["id"], " ".join(arguments), done.returncode, done.stdout))
+
         database = check["run"] == "sql" or check.get("database")
         if database:
             environment["STOCKHOUSE_DATABASE_URL"] = url
-            run("tools/sql.py", "DROP SCHEMA IF EXISTS %s CASCADE; CREATE SCHEMA %s" % (schema, schema)).check_returncode()
+            prepare("tools/sql.py", "DROP SCHEMA IF EXISTS %s CASCADE; CREATE SCHEMA %s" % (schema, schema))
             environment["STOCKHOUSE_DATABASE_URL"] = url + "?options=-csearch_path%3D" + schema
-            run("-m", "alembic", "upgrade", "head").check_returncode()
-            run("-m", "app.seed").check_returncode()
+            prepare("-m", "alembic", "upgrade", "head")
+            prepare("-m", "app.seed")
         result = run("tools/sql.py", code) if check["run"] == "sql" else run("-c", code)
         if database:
             environment["STOCKHOUSE_DATABASE_URL"] = url
-            run("tools/sql.py", "DROP SCHEMA %s CASCADE" % schema).check_returncode()
+            prepare("tools/sql.py", "DROP SCHEMA %s CASCADE" % schema)
     found = (result.stdout.splitlines(), result.returncode)
     wanted = (check["output"], check.get("exitCode", 0))
     return [] if found == wanted else ["%s: expected %r, got %r" % (record["id"], wanted, found)]

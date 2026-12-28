@@ -98,6 +98,11 @@ class Native:
         subprocess.run([program("pg_ctl"), "stop", "--pgdata", str(self.data), "--mode", "fast", "--wait"],
                        check=True, stdout=subprocess.DEVNULL)
 
+    def report(self):
+        """The end of the log of the server, to explain a failure."""
+        if self.log.exists():
+            print("".join(self.log.read_text(encoding="utf-8", errors="replace").splitlines(True)[-40:]), flush=True)
+
     def remove(self):
         if (self.data / "postmaster.pid").exists():
             self.stop()
@@ -119,6 +124,9 @@ class Compose:
 
     def stop(self):
         self.run("stop")
+
+    def report(self):
+        self.run("logs", "--tail", "40")
 
     def remove(self):
         self.run("down", "--volumes")
@@ -150,6 +158,9 @@ def disposable(kind):
         try:
             database.start()
             yield database
+        except Exception:
+            database.report()
+            raise
         finally:
             database.remove()
 

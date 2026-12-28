@@ -2,7 +2,13 @@
 
 [English](CHANGELOG.md) · [Português](docs/localized/CHANGELOG.pt-BR.md) · [Español](docs/localized/CHANGELOG.es.md)
 
-## Unreleased
+## 1.0.0
+
+[Release notes](docs/releases/v1.0.0.md)
+
+The first version has the complete curriculum in three languages, the seven milestones of Stockhouse, the practice folders, the projects, the reference, the assessments, the integration contract and the V1 visual identity.
+
+### Development history
 
 - Basic documents, a small sample project and CI on Ubuntu and Windows.
 - Sprint 1: foundation documents, ten ADRs, the planned curriculum (12 modules, 96 entries) with its schema and validator, the overlap map and Stockhouse 0.1 with PostgreSQL, which replaces the sample project.
@@ -13,3 +19,4 @@
 - Sprint 6: eight projects (M09) with commented solutions, and 36 quizzes, 12 challenges, 24 technical questions and three mock interviews (M11), all with answers. `practice/exercise.py` starts and checks the projects and challenges. CI proves that each answer passes, that each start does not, and that 102 planted defects are rejected.
 - Sprint 7: a final review of the whole guide, the integration contract, the handoff page and a reference consumer that refuses changed or unsafe content. The release workflow of Stockhouse 0.6 and 1.0 now starts the exact image before it publishes it.
 - Sprint 8: the visual identity, with a stone arch in olive green, the final README in three languages, the full curriculum page, and checks that compare them with their data.
+- Sprint 9: release notes in three languages, with their numbers compared with the curriculum, and the version in the README. The content did not change.

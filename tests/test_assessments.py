@@ -55,6 +55,12 @@ class AssessmentTests(unittest.TestCase):
         self.assertTrue(check_errors(dict(program, code="print(2)")))
         self.assertTrue(check_errors(dict(program, code="print(1); raise SystemExit(3)")))
 
+    def test_a_step_that_fails_before_the_quiz_says_why(self):
+        # Nothing listens on port 1. Without the packages of Stockhouse, the step fails too, for another reason.
+        quiz = {"id": "sample", "check": {"run": "sql", "output": []}, "code": "SELECT 1"}
+        with self.assertRaisesRegex(RuntimeError, r"(?s)sample: tools/sql\.py DROP SCHEMA .* failed with code 1:\n.*rror"):
+            check_errors(quiz, "postgresql+psycopg://nobody:nothing@127.0.0.1:1/none")
+
 
 if __name__ == "__main__":
     unittest.main()

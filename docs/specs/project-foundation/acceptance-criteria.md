@@ -98,7 +98,19 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-08.04 · The numbers of the card compared with the curriculum by CI
 - [x] AC-08.05 · README in three languages with banner, language and guide badges, technical badges, prerequisites and the table of the modules
 - [x] AC-08.06 · The full curriculum page lists each entry once and in order, in three languages, and CI compares it with the manifest
-- [ ] AC-08.07 · Final art and README approved by the maintainer
-- [ ] AC-08.08 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-08.09 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-08.10 · Authorized squash and check of main after the merge
+- [x] AC-08.07 · Final art and README approved by the maintainer
+- [x] AC-08.08 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-08.09 · Codex Review and separate audit on the exact HEAD
+- [x] AC-08.10 · Authorized squash and check of main after the merge
+
+## Sprint 9
+
+- [x] AC-09.01 · Release notes in three languages, with their numbers compared with the curriculum by CI
+- [x] AC-09.02 · Version and link to the notes in the README, and the changelog closed for 1.0.0
+- [x] AC-09.03 · Description, website, license and topics of the repository reviewed
+- [x] AC-09.04 · No change in the lessons, projects, reference and assessments
+- [ ] AC-09.05 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-09.06 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-09.07 · Authorized squash and check of main after the merge
+- [ ] AC-09.08 · Preview image uploaded in the settings by the maintainer
+- [ ] AC-09.09 · Tag and release authorized, and checked after the publication

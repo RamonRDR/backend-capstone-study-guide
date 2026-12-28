@@ -98,7 +98,19 @@ Un elemento marcado tiene evidencia en el repositorio; los demás dependen de Gi
 - [x] AC-08.04 · Los números de la tarjeta comparados con el currículo por la CI
 - [x] AC-08.05 · README en tres idiomas con banner, badges de idioma y de las guías, badges técnicos, prerrequisitos y la tabla de los módulos
 - [x] AC-08.06 · La página del currículo completo lista cada entrada una vez y en orden, en tres idiomas, y la CI la compara con el manifiesto
-- [ ] AC-08.07 · Arte final y README aprobados por el mantenedor
-- [ ] AC-08.08 · CI pasa en Ubuntu y Windows, con logs leídos
-- [ ] AC-08.09 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-08.10 · Squash autorizado y verificación de main después del merge
+- [x] AC-08.07 · Arte final y README aprobados por el mantenedor
+- [x] AC-08.08 · CI pasa en Ubuntu y Windows, con logs leídos
+- [x] AC-08.09 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-08.10 · Squash autorizado y verificación de main después del merge
+
+## Sprint 9
+
+- [x] AC-09.01 · Notas de la versión en tres idiomas, con los números comparados con el currículo por la CI
+- [x] AC-09.02 · Versión y enlace a las notas en el README, y changelog cerrado para la 1.0.0
+- [x] AC-09.03 · Descripción, sitio, licencia y temas del repositorio revisados
+- [x] AC-09.04 · Ningún cambio en las lecciones, los proyectos, la referencia y las evaluaciones
+- [ ] AC-09.05 · CI pasa en Ubuntu y Windows, con logs leídos
+- [ ] AC-09.06 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-09.07 · Squash autorizado y verificación de main después del merge
+- [ ] AC-09.08 · Imagen de vista previa subida en la configuración por el mantenedor
+- [ ] AC-09.09 · Tag y release autorizados, y verificados después de la publicación

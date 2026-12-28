@@ -66,10 +66,10 @@
 
 <p align="center"><strong>Testing &amp; Execution</strong></p>
 <p align="center">
-  <a href="https://github.com/RamonRDR/backend-capstone-study-guide/actions/runs/52286584711"><img alt="Repository tests 72 PASS" src="https://img.shields.io/badge/Repository%20tests-72%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/backend-capstone-study-guide/actions/runs/52286584711"><img alt="Stockhouse 1.0 tests 204 PASS" src="https://img.shields.io/badge/Stockhouse%201.0%20tests-204%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/backend-capstone-study-guide/actions/runs/52286584711"><img alt="Exercise proofs 142 PASS" src="https://img.shields.io/badge/Exercise%20proofs-142%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/backend-capstone-study-guide/actions/runs/52286584711"><img alt="Proved quizzes 15 PASS" src="https://img.shields.io/badge/Proved%20quizzes-15%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/backend-capstone-study-guide/actions/runs/52290191047"><img alt="Repository tests 83 PASS" src="https://img.shields.io/badge/Repository%20tests-83%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/backend-capstone-study-guide/actions/runs/52290191047"><img alt="Stockhouse 1.0 tests 204 PASS" src="https://img.shields.io/badge/Stockhouse%201.0%20tests-204%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/backend-capstone-study-guide/actions/runs/52290191047"><img alt="Exercise proofs 142 PASS" src="https://img.shields.io/badge/Exercise%20proofs-142%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/backend-capstone-study-guide/actions/runs/52290191047"><img alt="Proved quizzes 15 PASS" src="https://img.shields.io/badge/Proved%20quizzes-15%20PASS-2E7D32" /></a>
 </p>
 
 <hr />
@@ -77,7 +77,7 @@
 <p align="center"><strong>Documentation &amp; Repository Integrity</strong></p>
 <p align="center">
   <a href="docs/curriculum.md"><img alt="Documentation EN · PT-BR · ES" src="https://img.shields.io/badge/Documentation-EN%20%C2%B7%20PT--BR%20%C2%B7%20ES-176B87" /></a>
-  <a href="https://github.com/RamonRDR/backend-capstone-study-guide/actions/runs/52286584711"><img alt="Curriculum PASS" src="https://img.shields.io/badge/Curriculum-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/backend-capstone-study-guide/actions/runs/52290191047"><img alt="Curriculum PASS" src="https://img.shields.io/badge/Curriculum-PASS-2E7D32" /></a>
   <a href="docs/learning-hub/handoff.md"><img alt="Integration contract schema 1" src="https://img.shields.io/badge/Integration%20contract-schema%201-176B87" /></a>
 </p>
 
@@ -90,14 +90,14 @@
   <a href="docs/specs/project-foundation/specification.md"><img alt="SDD Specifications" src="https://img.shields.io/badge/SDD-Specifications-3F6B0A" /></a>
 </p>
 
-<sub>Verified snapshot: <a href="https://github.com/RamonRDR/backend-capstone-study-guide/actions/runs/52286584711">GitHub Actions run 52286584711</a>, main 34f4e65, tree c6eea915, 2026-12-28 UTC. The numbers are from that run on Ubuntu, not live. On Windows, the planted defects of the exercises do not run. The groups are different: do not add them.</sub>
+<sub>Verified snapshot: <a href="https://github.com/RamonRDR/backend-capstone-study-guide/actions/runs/52290191047">GitHub Actions run 52290191047</a>, main e059ba4, tree bcbf983b, 2026-12-28 UTC. The numbers are from that run on Ubuntu, not live. On Windows, the planted defects of the exercises do not run. The groups are different: do not add them.</sub>
 <!-- technical-badges:end -->
 
 </div>
 
 A free, independent guide in which you build one backend service from start to finish, in English, Portuguese and Spanish. You turn the request of a client into a plan, design the API and the database, protect the stock from simultaneous requests, test, package, document and demonstrate version 1.0.0. The project is Stockhouse, the stock API of a fictional company, with Python, FastAPI and PostgreSQL.
 
-**Status:** in development. The 12 modules are published, and version 1.0.0 is not released yet.
+Version 1.0.0 · [Release notes](docs/releases/v1.0.0.md)
 
 ## How to study
 

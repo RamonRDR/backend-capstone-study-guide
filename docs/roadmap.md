@@ -13,7 +13,7 @@ Each sprint is one PR with its own review and squash authorization.
 | 5 | M07, M08 and M10, and Stockhouse 0.6 and 1.0 | Done |
 | 6 | M09 projects and M11 assessments | Done |
 | 7 | Final curriculum QA and integration contract | Done |
-| 8 | Visual identity and README | In progress |
-| 9 | Release v1.0.0 | Planned |
+| 8 | Visual identity and README | Done |
+| 9 | Release v1.0.0 | Done |
 
 Integration with the Learning Hub comes after the release and needs separate approval.
