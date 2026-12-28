@@ -23,6 +23,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from practice.check import MILESTONES, problems
+from scripts import assessments, practice_contract
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "stockhouse"
@@ -353,6 +354,21 @@ def check_oversell(url):
     expect("the experiments leave no table behind", "True" in table, True)
 
 
+def check_exercises(url, everything):
+    """The answers of M09 and M11 pass and their starts do not. One system is enough for the planted defects."""
+    os.environ[VARIABLE] = url
+    try:
+        for label, found, expected, printed in practice_contract.prove(defects=everything):
+            if found != expected:
+                print(printed)
+            expect(label, found, expected)
+        quizzes = [record for record in assessments.read_all()["quizzes"] if "check" in record]
+        for number, record in enumerate(quizzes):
+            expect(record["id"] + " has the right answer", assessments.check_errors(record, url, number), [])
+    finally:
+        del os.environ[VARIABLE]
+
+
 def main(arguments):
     kinds = {"compose": Compose, "native": Native}
     if len(arguments) != 1 or arguments[0] not in kinds:
@@ -373,6 +389,7 @@ def main(arguments):
                 judge(milestone, url)
             if arguments[0] == "compose" and (milestone / "Dockerfile").exists():
                 check_delivery(milestone)
+        check_exercises(url, arguments[0] == "compose")
     print("Project smoke: %d milestone(s) passed with %s PostgreSQL." % (len(found), arguments[0]))
 
 
