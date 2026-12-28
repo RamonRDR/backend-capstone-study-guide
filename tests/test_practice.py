@@ -48,17 +48,27 @@ def serving(answers):
 
 
 class CheckerTests(unittest.TestCase):
-    def found(self, answers, database=True):
+    def found(self, answers, database="running"):
         with serving(answers) as url:
             return problems("0.1", url, database)
 
     def test_a_correct_service_is_accepted(self):
         self.assertEqual(self.found(good()), [])
-        self.assertEqual(self.found(good(database=False), database=False), [])
+        self.assertEqual(self.found(good(database=False), "stopped"), [])
 
     def test_the_state_of_the_database_matters(self):
-        self.assertEqual(self.found(good(), database=False), ["GET /ready: expected 503, got 200"])
+        self.assertEqual(self.found(good(), "stopped"), ["GET /ready: expected 503, got 200"])
         self.assertEqual(self.found(good(database=False)), ["GET /ready: expected 200, got 503"])
+
+    def test_an_empty_database_is_a_state_of_its_own_from_0_2_on(self):
+        answers = good()
+        answers["/health"][1]["version"] = answers["/openapi.json"][1]["info"]["version"] = "0.2.0"
+        answers["/ready"] = (503, {"status": "database not migrated"})
+        with serving(answers) as url:
+            self.assertEqual(problems("0.2", url, "empty"), [])
+            self.assertEqual(problems("0.2", url, "stopped"), ['GET /ready: expected "status": "database unavailable"'])
+            with self.assertRaises(ValueError):
+                problems("0.1", url, "empty")
 
     def test_wrong_bodies_are_reported(self):
         for path, body, expected in (
@@ -108,7 +118,7 @@ class DefectTests(unittest.TestCase):
             for defect in defects:
                 with self.subTest(milestone=milestone.name, defect=defect["name"]), \
                         tempfile.TemporaryDirectory() as folder:
-                    self.assertTrue(defect["running"] or defect["stopped"])
+                    self.assertTrue(any(defect[state] for state in MILESTONES[milestone.name][1]))
                     copy = Path(folder) / "copy"
                     plant(milestone, defect, copy)
                     compile((copy / defect["file"]).read_text(encoding="utf-8"), defect["file"], "exec")

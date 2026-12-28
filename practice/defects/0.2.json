@@ -1,0 +1,77 @@
+{
+  "about": "Planted defects. Each one is a wrong copy of stockhouse/0.2 that practice/check.py must reject. Do not copy them.",
+  "defects": [
+    {
+      "name": "ready with an empty database",
+      "file": "app/database.py",
+      "old": "for table in Base.metadata.sorted_tables:\n                connection.execute(select(table).limit(0))",
+      "new": "connection.execute(select(1))",
+      "running": [],
+      "empty": [
+        "GET /ready: expected 503, got 200"
+      ],
+      "stopped": []
+    },
+    {
+      "name": "every refusal blames the server",
+      "file": "app/database.py",
+      "old": "\"database not migrated\"",
+      "new": "\"database unavailable\"",
+      "running": [],
+      "empty": [
+        "GET /ready: expected \"status\": \"database not migrated\""
+      ],
+      "stopped": []
+    },
+    {
+      "name": "the error of the missing table reaches the client",
+      "file": "app/database.py",
+      "old": "    except ProgrammingError:\n        return \"database not migrated\"\n    except SQLAlchemyError:",
+      "new": "    except __import__(\"sqlalchemy\").exc.OperationalError:",
+      "running": [],
+      "empty": [
+        "GET /ready: expected 503, got 500"
+      ],
+      "stopped": []
+    },
+    {
+      "name": "a column that no migration creates",
+      "file": "app/models.py",
+      "old": "    quantity: Mapped[int]\n",
+      "new": "    quantity: Mapped[int]\n    minimum: Mapped[int]\n",
+      "running": [
+        "GET /ready: expected 200, got 503"
+      ],
+      "empty": [],
+      "stopped": []
+    },
+    {
+      "name": "the code says ready and the body does not",
+      "file": "app/main.py",
+      "old": "            response.status_code = 503\n",
+      "new": "            pass\n",
+      "running": [],
+      "empty": [
+        "GET /ready: expected 503, got 200"
+      ],
+      "stopped": [
+        "GET /ready: expected 503, got 200"
+      ]
+    },
+    {
+      "name": "the version of the previous milestone",
+      "file": "app/__init__.py",
+      "old": "0.2.0",
+      "new": "0.1.0",
+      "running": [
+        "GET /health: expected a version that starts with 0.2."
+      ],
+      "empty": [
+        "GET /health: expected a version that starts with 0.2."
+      ],
+      "stopped": [
+        "GET /health: expected a version that starts with 0.2."
+      ]
+    }
+  ]
+}

@@ -30,7 +30,7 @@ Cada hito funciona por sí solo. Consulta la [ADR-0005](../../adr/0005-stockhous
 
 | Hito | Después de | Qué funciona ya |
 |---|---|---|
-| 0.1 | M02 | Plan, decisiones y contrato escritos; la API dice si está activa y lista |
+| 0.1 | M02 | La API dice si está activa y lista. El estudiante escribe el plan, las decisiones y el contrato; hay un ejemplo en `docs` de 0.2 |
 | 0.2 | M03 | Base de datos creada por una migración, con datos iniciales |
 | 0.3 | M04 | Entradas, salidas, transferencias y reservas |
 | 0.4 | M05 | Inicio de sesión, roles y registro de quién hizo qué |

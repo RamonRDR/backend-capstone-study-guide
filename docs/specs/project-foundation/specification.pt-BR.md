@@ -30,7 +30,7 @@ Cada marco funciona sozinho. Veja a [ADR-0005](../../adr/0005-stockhouse-project
 
 | Marco | Depois do | O que já funciona |
 |---|---|---|
-| 0.1 | M02 | Plano, decisões e contrato escritos; a API diz se está no ar e pronta |
+| 0.1 | M02 | A API diz se está no ar e pronta. O aluno escreve o plano, as decisões e o contrato; há um exemplo em `docs` do 0.2 |
 | 0.2 | M03 | Banco criado por migração, com dados iniciais |
 | 0.3 | M04 | Entradas, saídas, transferências e reservas |
 | 0.4 | M05 | Login, papéis e registro de quem fez o quê |
