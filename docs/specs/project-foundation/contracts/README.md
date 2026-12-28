@@ -23,6 +23,12 @@ Twelve categories with 100 entries in total. The fields of each entry are define
 
 [Stockhouse 0.2](../../../../stockhouse/0.2/app/main.py) keeps the same operations. `GET /ready` now also asks for every table and column that the version uses: it answers 503 with `database not migrated` when one is missing, and with `database unavailable` when PostgreSQL does not answer. Migrations run as a separate step, `python -m alembic upgrade head`, and `python -m app.seed` loads the sample data and can run again. Readiness does not prove that the version can write.
 
+[Stockhouse 0.3](../../../../stockhouse/0.3/docs/api.md) adds the operations of the stock. Every change of a balance locks its row, asks the rules and writes its movement in the same transaction. Every refusal is `application/problem+json`. The optional header `Idempotency-Key` makes a movement, a transfer or a reservation safe to repeat.
+
+[Stockhouse 0.4](../../../../stockhouse/0.4/docs/roles.md) asks for a token in every operation, except `GET /health`, `GET /ready` and `POST /login`. Only a manager corrects the stock and adds products or warehouses. The sample people have a public password and exist only for practice. The [open risks](../../../../stockhouse/0.4/docs/security.md) are part of the contract: this version is not ready for a network.
+
+[Stockhouse 0.5](../../../../stockhouse/0.5/docs/testing.md) has the same behavior. `contract.json` is the promise of the API, and `tools/contract.py` finds what would break a client. `tools/judge.py` plants the defects of `tools/defects.json` in copies, and the suite must notice each one.
+
 ## Practice
 
 [`practice/check.py`](../../../../practice/check.py) checks a running service from the outside, as a client does. It takes the milestone, the address and the state of the database, sends requests only to the learner's own machine, prints each problem and ends with 1 when there is any. It never reads or runs the learner's code. [`practice/defects/`](../../../../practice/defects/0.1.json) has one file per milestone with planted defects and the exact problems that each one must cause. `scripts/project_smoke.py` proves both in CI. A new milestone brings its check and its defects.

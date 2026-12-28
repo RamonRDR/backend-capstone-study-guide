@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "stockhouse"
 DEFECTS = ROOT / "practice/defects"
 OVERSELL = ROOT / "practice/m01/risks-and-unknowns/oversell.py"
+FIXED = ROOT / "practice/m04/simultaneous-requests/oversell_fixed.py"
 MILESTONE = re.compile(r"[0-9]+\.[0-9]+")
 VARIABLE = "STOCKHOUSE_DATABASE_URL"
 # Port 1 is reserved, and nothing listens on it: for the service, this is a database that is stopped.
@@ -248,9 +249,17 @@ def plant(milestone, defect, folder):
     path.write_text(text.replace(defect["old"], defect["new"]), encoding="utf-8")
 
 
+def judge(milestone, url):
+    """The suite of the milestone must notice every defect of its tools/defects.json. The first run has no defect."""
+    environment = dict(os.environ, **{VARIABLE: url})
+    done = subprocess.run([sys.executable, "tools/judge.py"], cwd=milestone, env=environment, stdout=subprocess.PIPE, text=True)
+    print(done.stdout, end="", flush=True)
+    expect(milestone.name + " has a suite that notices every planted defect", done.returncode, 0)
+
+
 def check_defects(milestone, states):
     """The checker must reject each planted defect, for the expected reason and no other."""
-    cases = [(defect, state) for defect in read_defects(milestone) for state in states]
+    cases = [(defect, state) for defect in read_defects(milestone) for state in states if state in defect]
 
     def found(case, port):
         defect, state = case
@@ -265,15 +274,21 @@ def check_defects(milestone, states):
 
 
 def check_oversell(url):
-    """The experiment of M01 must really sell units that do not exist, and leave no table behind."""
+    """The experiment of M01 must sell units that do not exist, the one of M04 must not, and no table stays behind."""
     environment = dict(os.environ, **{VARIABLE: url})
-    printed = subprocess.run([sys.executable, str(OVERSELL)], env=environment, check=True,
-                             stdout=subprocess.PIPE, text=True).stdout
-    expect("M01 experiment sells units that do not exist",
-           int(re.search(r"^sold without stock: +(\d+)$", printed, re.M)[1]) > 0, True)
+
+    def numbers(script):
+        printed = subprocess.run([sys.executable, str(script)], env=environment, check=True,
+                                 stdout=subprocess.PIPE, text=True).stdout
+        return dict(re.findall(r"^([a-z ]+): +(-?\d+)$", printed, re.M))
+
+    expect("M01 experiment sells units that do not exist", int(numbers(OVERSELL)["sold without stock"]) > 0, True)
+    fixed = numbers(FIXED)
+    expect("M04 experiment sells only what exists",
+           (fixed["sales accepted"], fixed["sold without stock"], fixed["balance in the table"]), ("5", "0", "0"))
     table = subprocess.run([sys.executable, "tools/sql.py", "SELECT to_regclass('oversell_experiment') IS NULL AS gone"],
                            cwd=SOURCE / "0.2", env=environment, check=True, stdout=subprocess.PIPE, text=True).stdout
-    expect("M01 experiment leaves no table behind", "True" in table, True)
+    expect("the experiments leave no table behind", "True" in table, True)
 
 
 def main(arguments):
@@ -291,6 +306,9 @@ def main(arguments):
                 with running(milestone, states["empty"], *free_ports(1)) as base:
                     expect(milestone.name + " waits for its migrations", problems(milestone.name, base, "empty"), [])
             check_defects(milestone, states)
+            # One system is enough to judge the tests. Both systems run them.
+            if arguments[0] == "compose" and (milestone / "tools/judge.py").exists():
+                judge(milestone, url)
     print("Project smoke: %d milestone(s) passed with %s PostgreSQL." % (len(found), arguments[0]))
 
 

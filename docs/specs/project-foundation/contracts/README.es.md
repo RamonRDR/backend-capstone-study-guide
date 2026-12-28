@@ -23,6 +23,12 @@ Doce categorías, con 100 registros en total. Los campos de cada registro se def
 
 [Stockhouse 0.2](../../../../stockhouse/0.2/app/main.py) mantiene las mismas operaciones. `GET /ready` ahora también pide cada tabla y columna que la versión usa: responde 503 con `database not migrated` cuando falta alguna y con `database unavailable` cuando PostgreSQL no responde. Las migraciones se ejecutan en un paso separado, `python -m alembic upgrade head`, y `python -m app.seed` carga los datos de ejemplo y puede ejecutarse de nuevo. Estar listo no demuestra que la versión pueda escribir.
 
+[Stockhouse 0.3](../../../../stockhouse/0.3/docs/api.md) añade las operaciones de las existencias. Todo cambio de un saldo bloquea su fila, pregunta a las reglas y escribe su movimiento en la misma transacción. Todo rechazo es `application/problem+json`. La cabecera opcional `Idempotency-Key` hace seguro repetir un movimiento, una transferencia o una reserva.
+
+[Stockhouse 0.4](../../../../stockhouse/0.4/docs/roles.md) pide un token en toda operación, salvo en `GET /health`, `GET /ready` y `POST /login`. Solo un gerente corrige las existencias y registra productos o almacenes. Las personas de ejemplo tienen una contraseña pública y existen solo para la práctica. Los [riesgos abiertos](../../../../stockhouse/0.4/docs/security.md) forman parte del contrato: esta versión no está lista para una red.
+
+[Stockhouse 0.5](../../../../stockhouse/0.5/docs/testing.md) tiene el mismo comportamiento. `contract.json` es la promesa de la API, y `tools/contract.py` encuentra lo que rompería a un cliente. `tools/judge.py` planta los defectos de `tools/defects.json` en copias, y la suite debe detectar cada uno.
+
 ## Práctica
 
 [`practice/check.py`](../../../../practice/check.py) comprueba un servicio en ejecución desde fuera, como hace un cliente. Recibe el hito, la dirección y el estado de la base de datos, envía peticiones solo al propio equipo del estudiante, muestra cada problema y termina con 1 cuando hay alguno. Nunca lee ni ejecuta el código del estudiante. [`practice/defects/`](../../../../practice/defects/0.1.json) tiene un archivo por hito, con defectos plantados y los problemas exactos que cada uno debe causar. `scripts/project_smoke.py` demuestra ambos en CI. Un hito nuevo trae su comprobación y sus defectos.

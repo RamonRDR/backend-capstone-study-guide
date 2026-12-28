@@ -38,3 +38,17 @@ Verificado localmente el 28/12/2026 en Linux, con Python 3.13 y PostgreSQL 17 en
 - Con esta configuración, `alembic check` no ve que falta una restricción `CHECK`. La lección lo dice, y una prueba intenta romper cada regla.
 
 No verificado: las lecciones en Windows, los caminos de M01 a M03 sin Docker y las pantallas de GitHub. Los comandos PowerShell de estos módulos se leyeron o analizaron, y solo algunos se ejecutaron, con PowerShell 7 en Linux. Las medidas de la lección de índices son de una sola máquina. Las definiciones de los códigos de estado HTTP no se compararon con la RFC 9110.
+
+## Sprint 4
+
+El Sprint 3 se cerró el 28/12/2026: el PR 4 entró por squash como `cd07dcd`, con los cuatro checks obligatorios en verde en `main`.
+
+Verificado localmente el 28/12/2026 en Linux, con Python 3.13 y PostgreSQL 17 en Docker:
+
+- Los comandos de M04, M05 y M06 se ejecutaron en carpetas separadas, como hace un estudiante, cada camino desde el hito anterior, y las salidas mostradas vienen de ellos. Los caminos terminan en Stockhouse 0.3, 0.4 y 0.5, sin ningún problema en el verificador.
+- Las suites de los hitos pasan con 108, 150 y 175 pruebas. El verificador rechaza 12, 12 y 3 defectos plantados.
+- La suite de 0.5 detecta sus 12 defectos plantados. La suite de 0.4 no ve cuatro de ellos, y uno más hace que se ejecute sin fin. M06 enseña con estos huecos, por eso 0.3 y 0.4 los conservan.
+- El experimento de M01 vende unidades que no existen, y el corregido de M04 no. CI repite los dos.
+- La escritura de las lecciones encontró defectos en nuestro propio servicio. Ahora el error de la base de datos oculta los valores de la sentencia, que incluían el hash de una contraseña, y una migración que falla cierra su conexión a partir de 0.5. El nombre con mayúscula, que se puede registrar y nunca puede entrar, está escrito como punto abierto.
+
+No verificado: las lecciones en Windows y sin Docker, y sus comandos en Windows PowerShell 5.1. CI ejecuta los hitos y el verificador en Windows, pero no los pasos de las lecciones. Los tiempos y la memoria medidos son de una sola máquina. La pérdida de una clave guardada en su propia transacción se dedujo, no se ejecutó. Las definiciones de los códigos de estado HTTP no se compararon con la RFC 9110. Los defectos plantados demuestran solo que esos defectos se detectan.
