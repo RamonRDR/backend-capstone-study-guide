@@ -7,8 +7,8 @@ Cada sprint é um PR, com revisão e autorização de squash próprias.
 | Sprint | Entrega | Estado |
 |---:|---|---|
 | 1 | Fundação, CI, currículo planejado, Stockhouse 0.1 e mapa de sobreposição | Concluído |
-| 2 | M00 e o verificador dos marcos | Em andamento |
-| 3 | M01, M02 e M03 | Planejado |
+| 2 | M00 e o verificador dos marcos | Concluído |
+| 3 | M01, M02 e M03, e Stockhouse 0.2 | Em andamento |
 | 4 | M04, M05 e M06 | Planejado |
 | 5 | M07, M08 e M10 | Planejado |
 | 6 | Projetos do M09 e avaliações do M11 | Planejado |

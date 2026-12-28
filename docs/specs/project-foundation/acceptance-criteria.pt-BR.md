@@ -23,7 +23,19 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-02.01 · Sete aulas do M00 em três idiomas, com o mesmo código, respostas e navegação
 - [x] AC-02.02 · Toda saída mostrada foi observada no Linux, e cada limite da conferência está escrito na aula ou na auditoria
 - [x] AC-02.03 · O verificador aceita o Stockhouse 0.1 e recusa os oito defeitos plantados, cada um pelo motivo esperado, com o banco rodando e parado
-- [ ] AC-02.04 · A mesma prova passa no Ubuntu e no Windows
-- [ ] AC-02.05 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-02.06 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-02.07 · Squash autorizado e conferência da main depois do merge
+- [x] AC-02.04 · A mesma prova passa no Ubuntu e no Windows
+- [x] AC-02.05 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-02.06 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-02.07 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 3
+
+- [x] AC-03.01 · Vinte e quatro aulas do M01, M02 e M03 em três idiomas, com o mesmo código, respostas e navegação
+- [x] AC-03.02 · Toda saída mostrada foi observada no Linux, e cada limite da conferência está escrito na aula ou na auditoria
+- [x] AC-03.03 · O Stockhouse 0.2 migra um banco vazio, carrega os dados de exemplo duas vezes sem duplicar e passa nos próprios testes
+- [x] AC-03.04 · O verificador recusa os defeitos plantados do 0.1 e do 0.2, cada um pelo motivo esperado, em cada estado do banco
+- [x] AC-03.05 · O experimento do M01 mostra a venda sem estoque no CI e não deixa tabela para trás
+- [ ] AC-03.06 · A mesma prova passa no Ubuntu e no Windows
+- [ ] AC-03.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-03.08 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-03.09 · Squash autorizado e conferência da main depois do merge

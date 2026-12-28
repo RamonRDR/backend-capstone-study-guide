@@ -30,7 +30,7 @@ Each milestone works on its own. See [ADR-0005](../../adr/0005-stockhouse-projec
 
 | Milestone | After | What already works |
 |---|---|---|
-| 0.1 | M02 | Plan, decisions and contract written; the API says whether it is alive and ready |
+| 0.1 | M02 | The API says whether it is alive and ready. The learner writes the plan, the decisions and the contract; an example is in `docs` of 0.2 |
 | 0.2 | M03 | Database created by a migration, with seed data |
 | 0.3 | M04 | Entries, withdrawals, transfers and reservations |
 | 0.4 | M05 | Login, roles and a record of who did what |

@@ -22,15 +22,18 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
 
-from practice.check import problems
+from practice.check import MILESTONES, problems
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "stockhouse"
 DEFECTS = ROOT / "practice/defects"
+OVERSELL = ROOT / "practice/m01/risks-and-unknowns/oversell.py"
 MILESTONE = re.compile(r"[0-9]+\.[0-9]+")
 VARIABLE = "STOCKHOUSE_DATABASE_URL"
 # Port 1 is reserved, and nothing listens on it: for the service, this is a database that is stopped.
 NO_DATABASE = "postgresql+psycopg://nobody:nothing@127.0.0.1:1/none"
+# Each milestone works in a schema of its own, so that no milestone sees the tables of another one.
+IN_SCHEMA = "?options=-csearch_path%3D"
 PASSWORD = "practice-only"
 SERVER = "import uvicorn; from app.main import create_app; uvicorn.run(create_app(), host='127.0.0.1', port=%d, log_level='warning')"
 
@@ -189,10 +192,35 @@ def running(folder, environment, port):
         process.wait(timeout=15)
 
 
-def check(milestone, database, environment):
+def migrate(milestone, url, schema):
+    """Create the tables and load the sample data twice, as a learner may do."""
+    def run(address, *arguments):
+        return subprocess.run([sys.executable, *arguments], cwd=milestone, env=dict(os.environ, **{VARIABLE: address}),
+                              check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
+
+    run(url, "tools/sql.py", "CREATE SCHEMA " + schema)
+    address = url + IN_SCHEMA + schema
+    run(address, "-m", "alembic", "upgrade", "head")
+    run(address, "-m", "alembic", "check")
+    expect(milestone.name + " loads the sample data once",
+           [run(address, "-m", "app.seed").startswith("0 ") for _ in range(2)], [False, True])
+
+
+def states_of(milestone, url):
+    """The environment of the service for each state of the database that the checker knows."""
+    schema = "m" + milestone.name.replace(".", "_")
+    migrated = (milestone / "alembic.ini").exists()
+    addresses = {"running": url + IN_SCHEMA + schema if migrated else url,
+                 "empty": url + IN_SCHEMA + "nothing", "stopped": NO_DATABASE}
+    if migrated:
+        migrate(milestone, url, schema)
+    return {state: dict(os.environ, **{VARIABLE: addresses[state]}) for state in MILESTONES[milestone.name][1]}
+
+
+def check(milestone, database, url, states):
     subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"],
-                   cwd=milestone, env=environment, check=True)
-    name = milestone.name
+                   cwd=milestone, env=dict(os.environ, **{VARIABLE: url}), check=True)
+    name, environment = milestone.name, states["running"]
     with running(milestone, environment, *free_ports(1)) as base:
         status, body = call(base + "/health")
         expect(name + " starts and reports its version",
@@ -200,7 +228,7 @@ def check(milestone, database, environment):
         expect(name + " is accepted by the checker", problems(name, base), [])
         database.stop()
         try:
-            expect(name + " is alive and not ready without the database", problems(name, base, database=False), [])
+            expect(name + " is alive and not ready without the database", problems(name, base, "stopped"), [])
         finally:
             database.start()
         expect(name + " is ready again without a restart", call(base + "/ready")[0], 200)
@@ -220,21 +248,32 @@ def plant(milestone, defect, folder):
     path.write_text(text.replace(defect["old"], defect["new"]), encoding="utf-8")
 
 
-def check_defects(milestone, environment):
+def check_defects(milestone, states):
     """The checker must reject each planted defect, for the expected reason and no other."""
-    without_database = dict(environment, **{VARIABLE: NO_DATABASE})
-    cases = [(defect, state) for defect in read_defects(milestone) for state in ("running", "stopped")]
+    cases = [(defect, state) for defect in read_defects(milestone) for state in states]
 
     def found(case, port):
         defect, state = case
         with workspace() as folder:
             plant(milestone, defect, folder / "copy")
-            with running(folder / "copy", environment if state == "running" else without_database, port) as base:
-                return problems(milestone.name, base, database=state == "running")
+            with running(folder / "copy", states[state], port) as base:
+                return problems(milestone.name, base, state)
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         for (defect, state), result in zip(cases, pool.map(found, cases, free_ports(len(cases)))):
             expect("%s defect, database %s: %s" % (milestone.name, state, defect["name"]), result, defect[state])
+
+
+def check_oversell(url):
+    """The experiment of M01 must really sell units that do not exist, and leave no table behind."""
+    environment = dict(os.environ, **{VARIABLE: url})
+    printed = subprocess.run([sys.executable, str(OVERSELL)], env=environment, check=True,
+                             stdout=subprocess.PIPE, text=True).stdout
+    expect("M01 experiment sells units that do not exist",
+           int(re.search(r"^sold without stock: +(\d+)$", printed, re.M)[1]) > 0, True)
+    table = subprocess.run([sys.executable, "tools/sql.py", "SELECT to_regclass('oversell_experiment') IS NULL AS gone"],
+                           cwd=SOURCE / "0.2", env=environment, check=True, stdout=subprocess.PIPE, text=True).stdout
+    expect("M01 experiment leaves no table behind", "True" in table, True)
 
 
 def main(arguments):
@@ -243,11 +282,15 @@ def main(arguments):
         raise SystemExit(__doc__)
     found = milestones()
     with disposable(kinds[arguments[0]]) as database:
+        url = "postgresql+psycopg://stockhouse:%s@127.0.0.1:%d/%s" % (PASSWORD, database.port, database.name)
+        check_oversell(url)
         for milestone in found:
-            url = "postgresql+psycopg://stockhouse:%s@127.0.0.1:%d/%s" % (PASSWORD, database.port, database.name)
-            environment = dict(os.environ, **{VARIABLE: url})
-            check(milestone, database, environment)
-            check_defects(milestone, environment)
+            states = states_of(milestone, url)
+            check(milestone, database, url, states)
+            if "empty" in states:
+                with running(milestone, states["empty"], *free_ports(1)) as base:
+                    expect(milestone.name + " waits for its migrations", problems(milestone.name, base, "empty"), [])
+            check_defects(milestone, states)
     print("Project smoke: %d milestone(s) passed with %s PostgreSQL." % (len(found), arguments[0]))
 
 

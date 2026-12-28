@@ -5,6 +5,7 @@ Usage, with your service running:
     python practice/check.py 0.1
     python practice/check.py 0.1 --url http://127.0.0.1:9000
     python practice/check.py 0.1 --database-stopped
+    python practice/check.py 0.2 --database-empty
 
 It needs Python only. It sends requests to your own machine and never reads or runs your code.
 """
@@ -74,30 +75,55 @@ def operations(client, wanted):
                 yield "GET /openapi.json: %s %s does not name the status %d" % (method, path, code)
 
 
-def milestone_0_1(client, database):
+def alive(client, version):
     status, body = client.get("/health")
     if status != 200:
         yield "GET /health: expected 200, got %d" % status
     elif field(body, "status") != "ok":
         yield 'GET /health: expected "status": "ok"'
-    elif not str(field(body, "version")).startswith("0.1."):
-        yield "GET /health: expected a version that starts with 0.1."
-    expected = 200 if database else 503
+    elif not str(field(body, "version")).startswith(version):
+        yield "GET /health: expected a version that starts with " + version
+
+
+def milestone_0_1(client, database):
+    yield from alive(client, "0.1.")
+    expected = 200 if database == "running" else 503
     status, body = client.get("/ready")
     if status != expected:
         yield "GET /ready: expected %d, got %d" % (expected, status)
-    elif not isinstance(field(body, "status"), str) or (field(body, "status") == "ready") != database:
+    elif not isinstance(field(body, "status"), str) or (field(body, "status") == "ready") != (expected == 200):
         yield 'GET /ready: the "status" of the body does not match the code %d' % expected
     yield from operations(client, {("GET", "/health"): [200], ("GET", "/ready"): [200, 503]})
 
 
-MILESTONES = {"0.1": milestone_0_1}
+READINESS = {"running": (200, "ready"), "empty": (503, "database not migrated"), "stopped": (503, "database unavailable")}
 
 
-def problems(milestone, url, database=True):
+def milestone_0_2(client, database):
+    yield from alive(client, "0.2.")
+    expected, text = READINESS[database]
+    status, body = client.get("/ready")
+    if status != expected:
+        yield "GET /ready: expected %d, got %d" % (expected, status)
+    elif field(body, "status") != text:
+        yield 'GET /ready: expected "status": "%s"' % text
+    yield from operations(client, {("GET", "/health"): [200], ("GET", "/ready"): [200, 503]})
+
+
+# The check of each milestone, and the states of the database that it knows.
+MILESTONES = {
+    "0.1": (milestone_0_1, ("running", "stopped")),
+    "0.2": (milestone_0_2, ("running", "empty", "stopped")),
+}
+
+
+def problems(milestone, url, database="running"):
+    check, states = MILESTONES[milestone]
+    if database not in states:
+        raise ValueError("milestone %s has no check for this state of the database: %s" % (milestone, database))
     client = Client(url)
     try:
-        return list(MILESTONES[milestone](client, database))
+        return list(check(client, database))
     except Unreachable as error:
         return [str(error)]
 
@@ -106,17 +132,21 @@ def main(arguments=None):
     parser = argparse.ArgumentParser(description="Check your Stockhouse from the outside.")
     parser.add_argument("milestone", choices=MILESTONES)
     parser.add_argument("--url", default="http://127.0.0.1:8000")
-    parser.add_argument("--database-stopped", action="store_true",
-                        help="expect a service that is alive and not ready")
+    state = parser.add_mutually_exclusive_group()
+    state.add_argument("--database-stopped", dest="database", action="store_const", const="stopped",
+                       help="expect a service that is alive and not ready")
+    state.add_argument("--database-empty", dest="database", action="store_const", const="empty",
+                       help="expect a service that waits for the migrations")
+    parser.set_defaults(database="running")
     options = parser.parse_args(arguments)
     try:
-        found = problems(options.milestone, options.url, not options.database_stopped)
+        found = problems(options.milestone, options.url, options.database)
     except ValueError as error:
         parser.error(str(error))
     for problem in found:
         print("problem: " + problem)
     print("Milestone %s, database %s: %d problem(s)."
-          % (options.milestone, "stopped" if options.database_stopped else "running", len(found)))
+          % (options.milestone, options.database, len(found)))
     return bool(found)
 
 
