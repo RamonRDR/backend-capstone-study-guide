@@ -1,0 +1,64 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_refused_purchase_changes_nothing",
+    "test_a_transfer_to_a_full_warehouse_changes_neither_side",
+    "test_more_than_the_limit_is_refused",
+    "test_the_refusal_says_the_limit"
+  ],
+  "defects": [
+    {
+      "name": "the last place stays empty",
+      "file": "app/rules.py",
+      "old": "if balance + change > MOST_UNITS:",
+      "new": "if balance + change >= MOST_UNITS:",
+      "fails": [
+        "test_a_full_warehouse_can_still_sell",
+        "test_the_last_place_can_be_used"
+      ]
+    },
+    {
+      "name": "only what is already full is refused",
+      "file": "app/rules.py",
+      "old": "if balance + change > MOST_UNITS:",
+      "new": "if balance >= MOST_UNITS:",
+      "fails": [
+        "test_a_full_warehouse_can_still_sell",
+        "test_a_refused_purchase_changes_nothing",
+        "test_a_transfer_to_a_full_warehouse_changes_neither_side",
+        "test_more_than_the_limit_is_refused",
+        "test_the_refusal_says_the_limit"
+      ]
+    },
+    {
+      "name": "the refusal does not say the limit",
+      "file": "app/rules.py",
+      "old": ", limit=MOST_UNITS)",
+      "new": ")",
+      "fails": [
+        "test_the_refusal_says_the_limit"
+      ]
+    },
+    {
+      "name": "the client is told to correct the fields",
+      "file": "app/errors.py",
+      "old": "\"too-many-units\", 409",
+      "new": "\"too-many-units\", 422",
+      "fails": [
+        "test_a_transfer_to_a_full_warehouse_changes_neither_side",
+        "test_more_than_the_limit_is_refused"
+      ]
+    },
+    {
+      "name": "nobody planned the answer",
+      "file": "app/errors.py",
+      "old": "    rules.TooManyUnits: (\"too-many-units\", 409, \"Too many units\"),\n",
+      "new": "",
+      "fails": [
+        "test_a_transfer_to_a_full_warehouse_changes_neither_side",
+        "test_more_than_the_limit_is_refused",
+        "test_the_refusal_says_the_limit"
+      ]
+    }
+  ]
+}

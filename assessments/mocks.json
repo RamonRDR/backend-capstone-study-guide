@@ -1,0 +1,738 @@
+[
+  {
+    "id": "mock-junior",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m00.what-is-a-capstone",
+      "m01.asking-the-right-questions",
+      "m03.queries-for-real-questions",
+      "m04.simultaneous-requests",
+      "m06.a-test-plan-by-risk",
+      "m08.the-demonstration"
+    ],
+    "minutes": 30,
+    "context": {
+      "en": "You apply for a first job as a backend developer, in a small team that maintains the internal systems of shops. The person who interviews you read your resume, saw Stockhouse in it and did not open the code. They want to hear how you think, so say aloud what you are looking at and what you do not know.",
+      "pt-BR": "Você se candidata a uma primeira vaga de desenvolvimento backend, em uma equipe pequena que mantém os sistemas internos de lojas. A pessoa que entrevista leu seu currículo, viu o Stockhouse nele e não abriu o código. Ela quer ouvir como você pensa, então diga em voz alta o que está olhando e o que não sabe.",
+      "es": "Te postulas a un primer empleo de desarrollo backend, en un equipo pequeño que mantiene los sistemas internos de tiendas. La persona que entrevista leyó tu currículum, vio Stockhouse en él y no abrió el código. Quiere oír cómo piensas, así que di en voz alta lo que estás mirando y lo que no sabes."
+    },
+    "stages": [
+      {
+        "title": {
+          "en": "Present a service that you built",
+          "pt-BR": "Apresente um serviço que você construiu",
+          "es": "Presenta un servicio que construiste"
+        },
+        "minutes": 6,
+        "prompt": {
+          "en": "\"Tell me about this Stockhouse, in about three minutes. Then I will ask you two questions: which part was the hardest, and what does the project not prove?\"",
+          "pt-BR": "\"Me fale desse Stockhouse, em uns três minutos. Depois vou fazer duas perguntas: qual parte foi a mais difícil, e o que o projeto não prova?\"",
+          "es": "\"Háblame de este Stockhouse, en unos tres minutos. Después te haré dos preguntas: ¿qué parte fue la más difícil, y qué no demuestra el proyecto?\""
+        },
+        "answer": {
+          "en": "\"Stockhouse is the stock of a fictional company with two warehouses. Its manager had sold 12 lamps that did not exist, because two sellers looked at the same spreadsheet. So the service has one main promise: what leaves was really available. It is an API in FastAPI with PostgreSQL. It records purchases, sales, transfers and units set aside, and every number can be explained by its history.\n\nThe hardest part was the sale by two people at once. My first version passed all the tests, because the tests sent one request at a time. I wrote one that makes two requests meet, saw it fail, and only then corrected it with a lock in the row of the balance.\n\nIt does not prove that the service supports many users, because I never measured that, or how I work in a team, because I wrote it alone with a guide. What you can check is the README, the tests, and a page that says what is still missing, such as HTTPS.\"",
+          "pt-BR": "\"O Stockhouse é o estoque de uma empresa fictícia com dois depósitos. A gerente tinha vendido 12 lâmpadas que não existiam, porque duas pessoas olharam a mesma planilha. Então o serviço tem uma promessa principal: o que sai estava mesmo disponível. É uma API em FastAPI com PostgreSQL. Ela registra compras, vendas, transferências e unidades separadas, e todo número pode ser explicado pelo histórico.\n\nA parte mais difícil foi a venda por duas pessoas ao mesmo tempo. Minha primeira versão passava em todos os testes, porque os testes enviavam uma requisição por vez. Escrevi um que faz duas requisições se encontrarem, vi falhar, e só então corrigi com uma trava na linha do saldo.\n\nEle não prova que o serviço aguenta muitos usuários, porque nunca medi isso, nem como eu trabalho em equipe, porque fiz por conta própria, com um guia. O que dá para conferir é o README, os testes e uma página que diz o que ainda falta, como HTTPS.\"",
+          "es": "\"Stockhouse es el stock de una empresa ficticia con dos almacenes. Su gerente había vendido 12 lámparas que no existían, porque dos personas miraron la misma hoja de cálculo. Así que el servicio tiene una promesa principal: lo que sale estaba realmente disponible. Es una API en FastAPI con PostgreSQL. Registra compras, ventas, transferencias y unidades apartadas, y cada número se puede explicar con su historial.\n\nLa parte más difícil fue la venta de dos personas a la vez. Mi primera versión pasaba todas las pruebas, porque las pruebas enviaban una petición a la vez. Escribí una que hace que dos peticiones se encuentren, la vi fallar, y solo entonces lo corregí con un bloqueo en la fila del saldo.\n\nNo demuestra que el servicio soporte muchos usuarios, porque nunca medí eso, ni cómo trabajo en equipo, porque lo hice por mi cuenta con una guía. Lo que puedes comprobar es el README, las pruebas y una página que dice lo que todavía falta, como HTTPS.\""
+        },
+        "rubric": [
+          {
+            "en": "Begins with the problem of the client, before any technology",
+            "pt-BR": "Começa pelo problema do cliente, antes de qualquer tecnologia",
+            "es": "Empieza por el problema del cliente, antes de cualquier tecnología"
+          },
+          {
+            "en": "Tells one difficulty as a story: what failed, how it was seen, what changed",
+            "pt-BR": "Conta uma dificuldade como história: o que falhou, como foi visto, o que mudou",
+            "es": "Cuenta una dificultad como historia: qué falló, cómo se vio, qué cambió"
+          },
+          {
+            "en": "Says at least one thing that the project does not prove",
+            "pt-BR": "Diz pelo menos uma coisa que o projeto não prova",
+            "es": "Dice al menos una cosa que el proyecto no demuestra"
+          },
+          {
+            "en": "Is honest about the help received and names something that can be checked",
+            "pt-BR": "É honesto sobre a ajuda recebida e cita algo que pode ser conferido",
+            "es": "Es honesto sobre la ayuda recibida y nombra algo que se puede comprobar"
+          },
+          {
+            "en": "Ends within three minutes, without visiting every route",
+            "pt-BR": "Termina em três minutos, sem passar por todas as rotas",
+            "es": "Termina en tres minutos, sin recorrer todas las rutas"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Read a function",
+          "pt-BR": "Leia uma função",
+          "es": "Lee una función"
+        },
+        "minutes": 8,
+        "prompt": {
+          "en": "\"This function should say how many units, of all the products, are in one warehouse. North has 25 lamps and 65 cables. East was recorded yesterday and has never received anything. There is no warehouse with the code WEST. What does the function answer for `NORTH`, for `EAST` and for `WEST`? What would you change, and which tests would you write?\"",
+          "pt-BR": "\"Esta função deveria dizer quantas unidades, de todos os produtos, há em um depósito. O Norte tem 25 lâmpadas e 65 cabos. O Leste foi cadastrado ontem e nunca recebeu nada. Não existe depósito com o código WEST. O que a função responde para `NORTH`, para `EAST` e para `WEST`? O que você mudaria, e quais testes escreveria?\"",
+          "es": "\"Esta función debería decir cuántas unidades, de todos los productos, hay en un almacén. Norte tiene 25 lámparas y 65 cables. Este se registró ayer y nunca recibió nada. No hay ningún almacén con el código WEST. ¿Qué responde la función para `NORTH`, para `EAST` y para `WEST`? ¿Qué cambiarías, y qué pruebas escribirías?\""
+        },
+        "code": "def warehouse_total(engine: Engine, code: str) -> dict:\n    with transaction(engine) as session:\n        units = session.scalar(\n            select(func.sum(Balance.quantity))\n            .join(Warehouse, Warehouse.id == Balance.warehouse_id)\n            .where(Warehouse.code == code))\n    return {\"warehouse\": code, \"units\": units}",
+        "language": "python",
+        "answer": {
+          "en": "\"For `NORTH` it answers 90, and that is right. For `EAST` there is no row in the balances, and the sum of no rows in SQL is `NULL` and not 0, so `units` is `None` and the client receives `null`. For `WEST` the result is exactly the same, and this worries me more: an empty warehouse and a typing mistake look equal.\n\nI would do two things. First, look for the warehouse and refuse with `NotFound` when it does not exist, so that the route answers 404. The project already has `warehouse_id` for this. Then I would put `func.coalesce` around the sum, so that an empty warehouse gives 0.\n\nI would write three tests, one for each case, and see the last two fail before the change. I would also ask whether adding lamps and metres of cable makes sense for whoever asked for this number. Perhaps they need one line for each product.\"",
+          "pt-BR": "\"Para `NORTH` ela responde 90, e está certo. Para `EAST` não há linha nos saldos, e a soma de nenhuma linha em SQL é `NULL` e não 0, então `units` é `None` e o cliente recebe `null`. Para `WEST` o resultado é exatamente o mesmo, e isso me preocupa mais: um depósito vazio e um erro de digitação ficam iguais.\n\nEu faria duas coisas. Primeiro, procurar o depósito e recusar com `NotFound` quando ele não existe, para a rota responder 404. O projeto já tem `warehouse_id` para isso. Depois colocaria `func.coalesce` em volta da soma, para um depósito vazio dar 0.\n\nEu escreveria três testes, um para cada caso, e veria os dois últimos falharem antes da mudança. Também perguntaria se somar lâmpadas e metros de cabo faz sentido para quem pediu esse número. Talvez a pessoa precise de uma linha para cada produto.\"",
+          "es": "\"Para `NORTH` responde 90, y está bien. Para `EAST` no hay ninguna fila en los saldos, y la suma de ninguna fila en SQL es `NULL` y no 0, así que `units` es `None` y el cliente recibe `null`. Para `WEST` el resultado es exactamente el mismo, y esto me preocupa más: un almacén vacío y un error de tecleo se ven iguales.\n\nYo haría dos cosas. Primero, buscar el almacén y rechazar con `NotFound` cuando no existe, para que la ruta responda 404. El proyecto ya tiene `warehouse_id` para eso. Después pondría `func.coalesce` alrededor de la suma, para que un almacén vacío dé 0.\n\nEscribiría tres pruebas, una para cada caso, y vería fallar las dos últimas antes del cambio. También preguntaría si sumar lámparas y metros de cable tiene sentido para quien pidió este número. Quizá necesita una línea para cada producto.\""
+        },
+        "rubric": [
+          {
+            "en": "Answers 90 for the first case and explains that the sum of no rows is `NULL`",
+            "pt-BR": "Responde 90 para o primeiro caso e explica que a soma de nenhuma linha é `NULL`",
+            "es": "Responde 90 para el primer caso y explica que la suma de ninguna fila es `NULL`"
+          },
+          {
+            "en": "Notices that an empty warehouse and an unknown code give the same answer",
+            "pt-BR": "Percebe que um depósito vazio e um código desconhecido dão a mesma resposta",
+            "es": "Nota que un almacén vacío y un código desconocido dan la misma respuesta"
+          },
+          {
+            "en": "Refuses the unknown code with 404 and gives 0 for the empty one",
+            "pt-BR": "Recusa o código desconhecido com 404 e dá 0 para o vazio",
+            "es": "Rechaza el código desconocido con 404 y da 0 para el vacío"
+          },
+          {
+            "en": "Names one test for each of the three cases",
+            "pt-BR": "Cita um teste para cada um dos três casos",
+            "es": "Nombra una prueba para cada uno de los tres casos"
+          },
+          {
+            "en": "Reads the code aloud before proposing a change",
+            "pt-BR": "Lê o código em voz alta antes de propor uma mudança",
+            "es": "Lee el código en voz alta antes de proponer un cambio"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Two people sold the last unit",
+          "pt-BR": "Duas pessoas venderam a última unidade",
+          "es": "Dos personas vendieron la última unidad"
+        },
+        "minutes": 7,
+        "prompt": {
+          "en": "\"One lamp is left. Two sellers press the button in the same second, and both read 'sold'. The code reads the balance, checks that it is at least 1 and writes the new number, all in one transaction. How did this happen? How would you stop it, and what does the second seller see then?\"",
+          "pt-BR": "\"Resta uma lâmpada. Duas pessoas apertam o botão no mesmo segundo, e as duas leem 'vendido'. O código lê o saldo, confere se é pelo menos 1 e escreve o novo número, tudo em uma transação. Como isso aconteceu? Como você evitaria, e o que a segunda pessoa vê então?\"",
+          "es": "\"Queda una lámpara. Dos personas presionan el botón en el mismo segundo, y las dos leen 'vendido'. El código lee el saldo, comprueba que sea al menos 1 y escribe el número nuevo, todo en una transacción. ¿Cómo ocurrió esto? ¿Cómo lo evitarías, y qué ve entonces la segunda persona?\""
+        },
+        "answer": {
+          "en": "\"Both requests read 1 before either of them wrote. Each one was right with what it had read, and both wrote 0. The balance does not even look strange, so the shop discovers it at the shelf. The transaction does not help here: it makes the writes of one request go together, but it does not make another request wait.\n\nI would read the row with `SELECT ... FOR UPDATE`, inside the same transaction. The first request keeps the row until its commit. The second one waits a moment, reads 0 and is refused. The seller sees 'not enough units, 0 available', with the status 409, and can tell the customer something true.\n\nI would not use a lock in Python, because a second copy of the service would not see it. The cost is that sales of the same lamp form a line, so the transaction must be short. And I would write a test that holds the row, sends the second sale and waits until the database says that it is blocked. Sending two requests together and hoping that they meet proves little.\"",
+          "pt-BR": "\"As duas requisições leram 1 antes que qualquer uma escrevesse. Cada uma estava certa com o que tinha lido, e as duas escreveram 0. O saldo nem parece estranho, então a loja descobre na prateleira. A transação não ajuda aqui: ela faz as escritas de uma requisição andarem juntas, mas não faz outra requisição esperar.\n\nEu leria a linha com `SELECT ... FOR UPDATE`, dentro da mesma transação. A primeira requisição segura a linha até a confirmação. A segunda espera um instante, lê 0 e é recusada. A pessoa vê 'unidades insuficientes, 0 disponíveis', com o status 409, e pode dizer algo verdadeiro ao cliente.\n\nEu não usaria uma trava em Python, porque uma segunda cópia do serviço não a veria. O custo é que as vendas da mesma lâmpada formam uma fila, então a transação precisa ser curta. E eu escreveria um teste que segura a linha, envia a segunda venda e espera até o banco dizer que ela está bloqueada. Enviar duas requisições juntas e torcer para se encontrarem prova pouco.\"",
+          "es": "\"Las dos peticiones leyeron 1 antes de que alguna escribiera. Cada una tenía razón con lo que había leído, y las dos escribieron 0. El saldo ni siquiera se ve extraño, así que la tienda lo descubre en el estante. La transacción no ayuda aquí: hace que las escrituras de una petición vayan juntas, pero no hace esperar a otra petición.\n\nYo leería la fila con `SELECT ... FOR UPDATE`, dentro de la misma transacción. La primera petición retiene la fila hasta su confirmación. La segunda espera un momento, lee 0 y es rechazada. La persona ve 'no hay suficientes unidades, 0 disponibles', con el estado 409, y puede decirle algo verdadero al cliente.\n\nNo usaría un bloqueo en Python, porque una segunda copia del servicio no lo vería. El costo es que las ventas de la misma lámpara forman una fila, así que la transacción debe ser corta. Y escribiría una prueba que retiene la fila, envía la segunda venta y espera hasta que la base de datos diga que está bloqueada. Enviar dos peticiones juntas y esperar que se encuentren demuestra poco.\""
+        },
+        "rubric": [
+          {
+            "en": "Explains the order: both read before either one wrote",
+            "pt-BR": "Explica a ordem: as duas leram antes que uma escrevesse",
+            "es": "Explica el orden: las dos leyeron antes de que una escribiera"
+          },
+          {
+            "en": "Says why the transaction alone does not prevent it",
+            "pt-BR": "Diz por que a transação sozinha não evita isso",
+            "es": "Dice por qué la transacción sola no lo evita"
+          },
+          {
+            "en": "Proposes a protection in the database, and not in the memory of one process",
+            "pt-BR": "Propõe uma proteção no banco, e não na memória de um processo",
+            "es": "Propone una protección en la base de datos, y no en la memoria de un proceso"
+          },
+          {
+            "en": "Describes what the second person sees, with a number that helps",
+            "pt-BR": "Descreve o que a segunda pessoa vê, com um número que ajuda",
+            "es": "Describe lo que ve la segunda persona, con un número que ayuda"
+          },
+          {
+            "en": "Names a cost of the choice or a way to prove it",
+            "pt-BR": "Cita um custo da escolha ou um jeito de prová-la",
+            "es": "Nombra un costo de la elección o una manera de probarla"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "A sentence that is not clear",
+          "pt-BR": "Uma frase que não está clara",
+          "es": "Una frase que no está clara"
+        },
+        "minutes": 5,
+        "prompt": {
+          "en": "\"A client writes: 'I want the system to warn us about old products.' You have five minutes with them. What do you ask, and what do you do after the call?\"",
+          "pt-BR": "\"Um cliente escreve: 'Quero que o sistema avise sobre produtos velhos.' Você tem cinco minutos com ele. O que você pergunta, e o que faz depois da conversa?\"",
+          "es": "\"Un cliente escribe: 'Quiero que el sistema nos avise de los productos viejos.' Tienes cinco minutos con él. ¿Qué preguntas, y qué haces después de la llamada?\""
+        },
+        "answer": {
+          "en": "\"The word that I do not understand is 'old'. It may be a product that has been on the shelf for a long time, one that nobody buys, or one that the supplier no longer makes. Each one is a different query, and the last one is not even in the data. So I would begin with: 'tell me about the last time that an old product was a problem'. A real case usually answers three questions at once.\n\nThen I would ask what they would do with the warning: lower the price, send it back, stop buying? And who reads it, and how often? If one person decides once a month, a list is enough, and nobody needs messages every day.\n\nAfter the call, I would write two or three sentences with one example, such as 'no sale in the last 90 days, with units in some warehouse', and send them back to confirm. I would not start the code while the number 90 is only my guess.\"",
+          "pt-BR": "\"A palavra que eu não entendo é 'velhos'. Pode ser um produto que está na prateleira há muito tempo, um que ninguém compra ou um que o fornecedor não fabrica mais. Cada um é uma consulta diferente, e o último nem está nos dados. Então eu começaria com: 'me conte da última vez em que um produto velho foi um problema'. Um caso real costuma responder três perguntas de uma vez.\n\nDepois eu perguntaria o que fariam com o aviso: baixar o preço, devolver, parar de comprar? E quem lê, e com que frequência? Se uma pessoa decide uma vez por mês, uma lista basta, e ninguém precisa de mensagens todo dia.\n\nDepois da conversa, eu escreveria duas ou três frases com um exemplo, como 'nenhuma venda nos últimos 90 dias, com unidades em algum depósito', e mandaria de volta para confirmar. Eu não começaria o código enquanto o número 90 fosse só um palpite meu.\"",
+          "es": "\"La palabra que no entiendo es 'viejos'. Puede ser un producto que lleva mucho tiempo en el estante, uno que nadie compra o uno que el proveedor ya no fabrica. Cada uno es una consulta distinta, y el último ni siquiera está en los datos. Así que empezaría con: 'cuénteme de la última vez que un producto viejo fue un problema'. Un caso real suele responder tres preguntas a la vez.\n\nDespués preguntaría qué harían con el aviso: ¿bajar el precio, devolverlo, dejar de comprarlo? ¿Y quién lo lee, y cada cuánto? Si una persona decide una vez al mes, basta una lista, y nadie necesita mensajes todos los días.\n\nDespués de la llamada, escribiría dos o tres frases con un ejemplo, como 'ninguna venta en los últimos 90 días, con unidades en algún almacén', y se las enviaría para confirmar. No empezaría el código mientras el número 90 fuera solo una suposición mía.\""
+        },
+        "rubric": [
+          {
+            "en": "Finds the word with more than one meaning and gives at least two readings",
+            "pt-BR": "Encontra a palavra com mais de um sentido e dá pelo menos duas leituras",
+            "es": "Encuentra la palabra con más de un sentido y da al menos dos lecturas"
+          },
+          {
+            "en": "Asks about a real case or about the decision behind the warning",
+            "pt-BR": "Pergunta sobre um caso real ou sobre a decisão por trás do aviso",
+            "es": "Pregunta por un caso real o por la decisión que hay detrás del aviso"
+          },
+          {
+            "en": "Uses no technical word in the questions",
+            "pt-BR": "Não usa palavra técnica nas perguntas",
+            "es": "No usa ninguna palabra técnica en las preguntas"
+          },
+          {
+            "en": "Sends back a written example to be confirmed before the code",
+            "pt-BR": "Devolve um exemplo escrito para ser confirmado antes do código",
+            "es": "Devuelve un ejemplo escrito para que lo confirmen antes del código"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Friday, five in the afternoon",
+          "pt-BR": "Sexta-feira, cinco da tarde",
+          "es": "Viernes, cinco de la tarde"
+        },
+        "minutes": 4,
+        "prompt": {
+          "en": "\"You have a small change ready to deliver. One test fails, and it seems to have nothing to do with your change. You run it again, and it passes. A colleague says 'send it'. What do you do?\"",
+          "pt-BR": "\"Você tem uma pequena mudança pronta para entregar. Um teste falha, e parece não ter nada a ver com a sua mudança. Você roda de novo, e ele passa. Um colega diz 'manda'. O que você faz?\"",
+          "es": "\"Tienes un cambio pequeño listo para entregar. Una prueba falla, y parece no tener nada que ver con tu cambio. La ejecutas de nuevo, y pasa. Una persona del equipo dice 'envíalo'. ¿Qué haces?\""
+        },
+        "answer": {
+          "en": "\"First I would read the failure, because the second run did not explain the first one. I would copy the message to an issue before it disappears. Then I would spend a short time, say twenty minutes, on two questions: does it also fail without my change, if I repeat it several times? And does it depend on time, on order or on two requests that meet?\n\nIf it fails on `main` too, my change is not the cause, and I would say so with the evidence, not with 'it passed the second time'. If I cannot tell, I would wait until Monday, since nobody loses anything with this change over a weekend. If someone did need it today, I would explain what I know and what I do not know to the person who decides. I am still learning to judge this, so I would ask for help early and not at seven.\"",
+          "pt-BR": "\"Primeiro eu leria a falha, porque a segunda execução não explicou a primeira. Eu copiaria a mensagem para uma issue antes que ela sumisse. Depois gastaria pouco tempo, digamos vinte minutos, em duas perguntas: também falha sem a minha mudança, se eu repetir várias vezes? E depende do tempo, da ordem ou de duas requisições que se encontram?\n\nSe falha em `main` também, minha mudança não é a causa, e eu diria isso com a evidência, não com 'passou na segunda vez'. Se eu não conseguir saber, esperaria até segunda, já que ninguém perde nada sem essa mudança em um fim de semana. Se alguém precisasse dela hoje, eu explicaria o que sei e o que não sei a quem decide. Ainda estou aprendendo a julgar isso, então pediria ajuda cedo e não às sete.\"",
+          "es": "\"Primero leería el fallo, porque la segunda ejecución no explicó la primera. Copiaría el mensaje a una issue antes de que desaparezca. Después dedicaría poco tiempo, digamos veinte minutos, a dos preguntas: ¿también falla sin mi cambio, si lo repito varias veces? ¿Y depende del tiempo, del orden o de dos peticiones que se encuentran?\n\nSi falla también en `main`, mi cambio no es la causa, y lo diría con la evidencia, no con 'pasó la segunda vez'. Si no lo puedo saber, esperaría hasta el lunes, ya que nadie pierde nada sin este cambio en un fin de semana. Si alguien lo necesitara hoy, le explicaría lo que sé y lo que no sé a quien decide. Todavía estoy aprendiendo a juzgar esto, así que pediría ayuda temprano y no a las siete.\""
+        },
+        "rubric": [
+          {
+            "en": "Reads and keeps the first failure before anything else",
+            "pt-BR": "Lê e guarda a primeira falha antes de qualquer coisa",
+            "es": "Lee y guarda el primer fallo antes de cualquier cosa"
+          },
+          {
+            "en": "Checks whether it also happens without the change",
+            "pt-BR": "Confere se também acontece sem a mudança",
+            "es": "Comprueba si también ocurre sin el cambio"
+          },
+          {
+            "en": "Weighs what is lost by waiting against what is lost by a mistake",
+            "pt-BR": "Compara o que se perde esperando com o que se perde com um erro",
+            "es": "Compara lo que se pierde por esperar con lo que se pierde por un error"
+          },
+          {
+            "en": "Says clearly what is known and what is not, and asks for help",
+            "pt-BR": "Diz com clareza o que sabe e o que não sabe, e pede ajuda",
+            "es": "Dice con claridad lo que sabe y lo que no sabe, y pide ayuda"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mock-mid",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m02.decision-records",
+      "m01.estimating-and-replanning",
+      "m01.scope-and-non-goals",
+      "m03.balance-and-history",
+      "m05.permission-on-each-operation",
+      "m06.testing-simultaneous-requests",
+      "m08.diagnosing-a-failure"
+    ],
+    "minutes": 45,
+    "context": {
+      "en": "The team of four people keeps a stock service like Stockhouse in use by several shops. They look for someone who can take a feature from the conversation with the client to the delivery, almost alone. You may assume that you know the code of Stockhouse 1.0. The interviewer interrupts and asks \"why?\" often.",
+      "pt-BR": "A equipe de quatro pessoas mantém um serviço de estoque como o Stockhouse, em uso por várias lojas. Ela procura alguém que leve uma funcionalidade da conversa com o cliente até a entrega, com pouca ajuda. Você pode assumir que conhece o código do Stockhouse 1.0. Quem entrevista interrompe e pergunta \"por quê?\" com frequência.",
+      "es": "El equipo de cuatro personas mantiene un servicio de stock como Stockhouse, en uso en varias tiendas. Busca a alguien que lleve una funcionalidad de la conversación con el cliente hasta la entrega, con poca ayuda. Puedes asumir que conoces el código de Stockhouse 1.0. Quien entrevista interrumpe y pregunta \"¿por qué?\" con frecuencia."
+    },
+    "stages": [
+      {
+        "title": {
+          "en": "A decision and its price",
+          "pt-BR": "Uma decisão e o seu preço",
+          "es": "Una decisión y su precio"
+        },
+        "minutes": 6,
+        "prompt": {
+          "en": "\"Choose one technical decision of your project that someone could disagree with. Which options did you have, why did you choose this one, and what would make you change it?\"",
+          "pt-BR": "\"Escolha uma decisão técnica do seu projeto de que alguém poderia discordar. Quais opções você tinha, por que escolheu essa, e o que faria você mudar?\"",
+          "es": "\"Elige una decisión técnica de tu proyecto con la que alguien podría estar en desacuerdo. ¿Qué opciones tenías, por qué elegiste esta, y qué te haría cambiarla?\""
+        },
+        "answer": {
+          "en": "\"I keep each balance in a table, beside the history that explains it. It is the same fact in two places, so many people would disagree.\n\nThe options were only the number, only the history, or both. Only the number is simple, but the manager wanted to know why a number is what it is. Only the history cannot contradict itself, but each sale would add up a list that always grows, and there would be no single row to lock when two people sell at once.\n\nI chose both, changed in one transaction and by one function. The price is that they can disagree if someone writes in the tables by hand, so there is a query that looks for disagreements, and it runs after the tests.\n\nI would change it if the lock on the balance became a queue that people notice, for example with one very popular product. Then I would measure first, and look at a shorter update or at splitting the balance. I wrote this in a decision record, so whoever comes later can disagree with the reasons and not only with the code.\"",
+          "pt-BR": "\"Eu guardo cada saldo em uma tabela, ao lado do histórico que o explica. É o mesmo fato em dois lugares, então muita gente discordaria.\n\nAs opções eram só o número, só o histórico, ou os dois. Só o número é simples, mas a gerente queria saber por que um número é o que é. Só o histórico não consegue se contradizer, mas cada venda somaria uma lista que sempre cresce, e não haveria uma única linha para travar quando duas pessoas vendem ao mesmo tempo.\n\nEscolhi os dois, mudados em uma só transação e por uma só função. O preço é que eles podem discordar se alguém escrever nas tabelas à mão, então há uma consulta que procura diferenças, e ela roda depois dos testes.\n\nEu mudaria se a trava no saldo virasse uma fila que as pessoas percebem, por exemplo com um produto muito procurado. Aí eu mediria primeiro, e olharia para uma atualização mais curta ou para dividir o saldo. Escrevi isso em um registro de decisão, então quem vier depois pode discordar das razões e não só do código.\"",
+          "es": "\"Guardo cada saldo en una tabla, junto al historial que lo explica. Es el mismo hecho en dos lugares, así que mucha gente estaría en desacuerdo.\n\nLas opciones eran solo el número, solo el historial, o los dos. Solo el número es simple, pero la gerente quería saber por qué un número es el que es. Solo el historial no se puede contradecir, pero cada venta sumaría una lista que siempre crece, y no habría una única fila que bloquear cuando dos personas venden a la vez.\n\nElegí los dos, cambiados en una sola transacción y por una sola función. El precio es que pueden no coincidir si alguien escribe en las tablas a mano, así que hay una consulta que busca diferencias, y se ejecuta después de las pruebas.\n\nLo cambiaría si el bloqueo del saldo se volviera una fila de espera que la gente nota, por ejemplo con un producto muy popular. Entonces mediría primero, y miraría una actualización más corta o dividir el saldo. Lo escribí en un registro de decisión, así que quien venga después puede estar en desacuerdo con las razones y no solo con el código.\""
+        },
+        "rubric": [
+          {
+            "en": "Chooses a decision that has a real alternative",
+            "pt-BR": "Escolhe uma decisão que tem uma alternativa real",
+            "es": "Elige una decisión que tiene una alternativa real"
+          },
+          {
+            "en": "Gives the refused options their real advantages",
+            "pt-BR": "Dá às opções recusadas as suas vantagens reais",
+            "es": "Reconoce a las opciones rechazadas sus ventajas reales"
+          },
+          {
+            "en": "Connects the reason to a need of the client, not to a taste",
+            "pt-BR": "Liga a razão a uma necessidade do cliente, não a um gosto",
+            "es": "Conecta la razón con una necesidad del cliente, no con un gusto"
+          },
+          {
+            "en": "Names the price that is paid today",
+            "pt-BR": "Cita o preço que se paga hoje",
+            "es": "Nombra el precio que se paga hoy"
+          },
+          {
+            "en": "Says which evidence would reopen the decision",
+            "pt-BR": "Diz qual evidência reabriria a decisão",
+            "es": "Dice qué evidencia reabriría la decisión"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "A feature in the middle of the delivery",
+          "pt-BR": "Uma funcionalidade no meio da entrega",
+          "es": "Una funcionalidad en medio de la entrega"
+        },
+        "minutes": 9,
+        "prompt": {
+          "en": "\"Two weeks are left before a date that was promised. You are in the middle of the transfers between shops. The client calls: 'I also need to see how much each seller sold this month. It is small, right? I need it on the same day.' Play this conversation, and then tell me what you do.\"",
+          "pt-BR": "\"Faltam duas semanas para uma data prometida. Você está no meio das transferências entre lojas. O cliente liga: 'Também preciso ver quanto cada pessoa vendeu no mês. É pequeno, não é? Preciso no mesmo dia.' Faça essa conversa, e depois me diga o que você faz.\"",
+          "es": "\"Faltan dos semanas para una fecha prometida. Estás en medio de las transferencias entre tiendas. El cliente llama: 'También necesito ver cuánto vendió cada persona este mes. Es pequeño, ¿no? Lo necesito el mismo día.' Representa esta conversación, y después dime qué haces.\""
+        },
+        "answer": {
+          "en": "\"I would not answer 'yes, it is small' or 'no, it is late'. I would ask: 'what will you do with this number on that day?' If they pay a commission, a wrong number is serious. If they are curious, it can wait. Then: 'who may see it?', because a seller may not like that the others see their number.\n\nSuppose that it is for the commission, once a month. I would say: 'I understand why you need it. For this first month, I can send you the numbers from the database on the day, checked by hand. The page in the system would come two weeks after the transfers. If you prefer the page on the same day, the transfers go out, and the shops continue to call each other. Which one hurts more?'\n\nAfter the call, I would write the answer and send it, because a decision by telephone changes in the memory of both sides. I would open an issue with an example, put it in the plan and keep the old plan readable. The team must know the same day too.\n\nI would not promise to work at night in silence. If the estimate of the transfers was already at risk, this is the moment to say it, and not two days before the date.\"",
+          "pt-BR": "\"Eu não responderia 'sim, é pequeno' nem 'não, está tarde'. Eu perguntaria: 'o que você vai fazer com esse número nesse dia?' Se for para pagar comissão, um número errado é grave. Se for curiosidade, pode esperar. Depois: 'quem pode ver?', porque alguém pode não gostar que os outros vejam o seu número.\n\nSuponha que seja para a comissão, uma vez por mês. Eu diria: 'Entendo por que você precisa. Neste primeiro mês, posso mandar os números do banco no dia, conferidos à mão. A página no sistema viria duas semanas depois das transferências. Se você preferir a página no mesmo dia, as transferências saem, e as lojas continuam se ligando. O que dói mais?'\n\nDepois da ligação, eu escreveria a resposta e mandaria, porque uma decisão por telefone muda na memória dos dois lados. Eu abriria uma issue com um exemplo, colocaria no plano e manteria o plano antigo legível. A equipe também precisa saber no mesmo dia.\n\nEu não prometeria trabalhar à noite em silêncio. Se a estimativa das transferências já estava em risco, esta é a hora de dizer, e não dois dias antes da data.\"",
+          "es": "\"No respondería 'sí, es pequeño' ni 'no, es tarde'. Preguntaría: '¿qué va a hacer con ese número ese día?' Si paga una comisión, un número incorrecto es grave. Si es curiosidad, puede esperar. Después: '¿quién lo puede ver?', porque a alguien puede no gustarle que los demás vean su número.\n\nSupongamos que es para la comisión, una vez al mes. Yo diría: 'Entiendo por qué lo necesita. Este primer mes, puedo enviarle los números de la base de datos ese día, comprobados a mano. La página en el sistema llegaría dos semanas después de las transferencias. Si prefiere la página el mismo día, las transferencias salen, y las tiendas siguen llamándose. ¿Qué le duele más?'\n\nDespués de la llamada, escribiría la respuesta y la enviaría, porque una decisión por teléfono cambia en la memoria de los dos lados. Abriría una issue con un ejemplo, la pondría en el plan y mantendría legible el plan viejo. El equipo también debe saberlo el mismo día.\n\nNo prometería trabajar de noche en silencio. Si la estimación de las transferencias ya estaba en riesgo, este es el momento de decirlo, y no dos días antes de la fecha.\""
+        },
+        "rubric": [
+          {
+            "en": "Asks what the number is for before talking about size",
+            "pt-BR": "Pergunta para que serve o número antes de falar de tamanho",
+            "es": "Pregunta para qué sirve el número antes de hablar de tamaño"
+          },
+          {
+            "en": "Offers a small way to serve the date without the whole feature",
+            "pt-BR": "Oferece um jeito pequeno de atender à data sem a funcionalidade inteira",
+            "es": "Ofrece una manera pequeña de cumplir la fecha sin la funcionalidad completa"
+          },
+          {
+            "en": "Shows what leaves if this enters, and lets the client choose",
+            "pt-BR": "Mostra o que sai se isso entrar, e deixa o cliente escolher",
+            "es": "Muestra qué sale si esto entra, y deja que el cliente elija"
+          },
+          {
+            "en": "Keeps the tests and the quality out of the negotiation",
+            "pt-BR": "Deixa os testes e a qualidade fora da negociação",
+            "es": "Deja las pruebas y la calidad fuera de la negociación"
+          },
+          {
+            "en": "Writes the decision down and tells the team",
+            "pt-BR": "Registra a decisão por escrito e avisa a equipe",
+            "es": "Deja la decisión por escrito y avisa al equipo"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Review a change",
+          "pt-BR": "Revise uma mudança",
+          "es": "Revisa un cambio"
+        },
+        "minutes": 12,
+        "prompt": {
+          "en": "\"Marina said: 'Ana typed a sale of 10 in place of 1, and we had to call you. Let the person undo it.' A colleague sends this route for Stockhouse 1.0, with one test that sells 10 lamps, undoes the sale and finds 25 again. Take three minutes to read it. Then give me your review, the most serious point first.\"",
+          "pt-BR": "\"Marina disse: 'Ana digitou uma venda de 10 no lugar de 1, e tivemos que ligar para vocês. Deixem a pessoa desfazer.' Um colega envia esta rota para o Stockhouse 1.0, com um teste que vende 10 lâmpadas, desfaz a venda e encontra 25 de novo. Leia por três minutos. Depois me dê a sua revisão, com o ponto mais grave primeiro.\"",
+          "es": "\"Marina dijo: 'Ana tecleó una venta de 10 en lugar de 1, y tuvimos que llamarlos. Dejen que la persona la deshaga.' Una persona del equipo envía esta ruta para Stockhouse 1.0, con una prueba que vende 10 lámparas, deshace la venta y encuentra 25 otra vez. Tómate tres minutos para leerla. Después dame tu revisión, con el punto más grave primero.\""
+        },
+        "code": "+@private.post(\"/movements/{id}/undo\")\n+def undo(number: Number, database: Database) -> dict:\n+    with transaction(database) as session:\n+        found = session.get(Movement, number)\n+        session.execute(update(Balance)\n+                        .filter_by(product_id=found.product_id, warehouse_id=found.warehouse_id)\n+                        .values(quantity=Balance.quantity - found.change))\n+        session.execute(delete(Movement).where(Movement.id == number))\n+    return {\"undone\": number}",
+        "language": "diff",
+        "answer": {
+          "en": "\"The most serious point is the `delete`. The history is how this service explains a number, and the sale really was recorded. After the undo, nobody knows that it existed or who removed it. I would add a movement with the opposite change, the person who did it and the number of the movement that it undoes.\n\nSecond, two clicks. Both requests read the movement, both change the balance, and the second `delete` finds nothing and does not complain. Ten lamps come back twice, and 35 appear where there were 25. A unique constraint on the column that says what was undone would let only one pass.\n\nThird, who may do it, and what. Any seller can undo a correction of a manager, so the rule about corrections has a back door. Undoing one side of a transfer breaks the other side. And undoing a purchase takes units away without asking whether they were sold or set aside. If they were sold, the `CHECK` refuses and the client sees 500. If they were set aside, it passes in silence.\n\nSmaller things: a number that does not exist gives 500 and not 404, and the logic is in the route, while `change_balance` already has the lock and the rule.\n\nI would begin the review by saying that the need is right and that the balance is changed in one statement, which is good. And I would ask Marina one question: until when may someone undo?\"",
+          "pt-BR": "\"O ponto mais grave é o `delete`. O histórico é como este serviço explica um número, e a venda foi mesmo registrada. Depois de desfazer, ninguém sabe que ela existiu nem quem a removeu. Eu acrescentaria uma movimentação com a mudança oposta, a pessoa que fez e o número da movimentação que ela desfaz.\n\nSegundo, dois cliques. As duas requisições leem a movimentação, as duas mudam o saldo, e o segundo `delete` não encontra nada e não reclama. Dez lâmpadas voltam duas vezes, e aparecem 35 onde havia 25. Uma restrição de unicidade na coluna que diz o que foi desfeito deixaria só uma passar.\n\nTerceiro, quem pode fazer, e o quê. Qualquer pessoa que vende consegue desfazer uma correção da gerência, então a regra das correções ganha uma porta dos fundos. Desfazer um lado de uma transferência quebra o outro lado. E desfazer uma compra retira unidades sem perguntar se foram vendidas ou separadas. Se foram vendidas, o `CHECK` recusa e o cliente vê 500. Se foram separadas, passa em silêncio.\n\nCoisas menores: um número que não existe dá 500 e não 404, e a lógica está na rota, enquanto `change_balance` já tem a trava e a regra.\n\nEu começaria a revisão dizendo que a necessidade está certa e que o saldo muda em um só comando, o que é bom. E faria uma pergunta a Marina: até quando alguém pode desfazer?\"",
+          "es": "\"El punto más grave es el `delete`. El historial es la manera en que este servicio explica un número, y la venta realmente se registró. Después de deshacer, nadie sabe que existió ni quién la quitó. Yo añadiría un movimiento con el cambio opuesto, la persona que lo hizo y el número del movimiento que deshace.\n\nSegundo, dos clics. Las dos peticiones leen el movimiento, las dos cambian el saldo, y el segundo `delete` no encuentra nada y no se queja. Diez lámparas vuelven dos veces, y aparecen 35 donde había 25. Una restricción de unicidad en la columna que dice qué se deshizo dejaría pasar solo una.\n\nTercero, quién puede hacerlo, y qué. Cualquier persona que vende puede deshacer una corrección de gerencia, así que la regla de las correcciones tiene una puerta trasera. Deshacer un lado de una transferencia rompe el otro lado. Y deshacer una compra retira unidades sin preguntar si se vendieron o se apartaron. Si se vendieron, el `CHECK` rechaza y el cliente ve 500. Si se apartaron, pasa en silencio.\n\nCosas menores: un número que no existe da 500 y no 404, y la lógica está en la ruta, mientras que `change_balance` ya tiene el bloqueo y la regla.\n\nEmpezaría la revisión diciendo que la necesidad es correcta y que el saldo cambia en una sola sentencia, lo que es bueno. Y le haría una pregunta a Marina: ¿hasta cuándo puede alguien deshacer?\""
+        },
+        "rubric": [
+          {
+            "en": "Puts the lost history first, or gives a good reason for another order",
+            "pt-BR": "Coloca o histórico perdido em primeiro, ou dá uma boa razão para outra ordem",
+            "es": "Pone primero el historial perdido, o da una buena razón para otro orden"
+          },
+          {
+            "en": "Finds that two requests give the units back twice",
+            "pt-BR": "Descobre que duas requisições devolvem as unidades duas vezes",
+            "es": "Descubre que dos peticiones devuelven las unidades dos veces"
+          },
+          {
+            "en": "Finds the open door: corrections, transfers or purchases that cannot be undone like a sale",
+            "pt-BR": "Encontra a porta aberta: correções, transferências ou compras que não se desfazem como uma venda",
+            "es": "Encuentra la puerta abierta: correcciones, transferencias o compras que no se deshacen como una venta"
+          },
+          {
+            "en": "Proposes a design that uses what the project already has",
+            "pt-BR": "Propõe um desenho que usa o que o projeto já tem",
+            "es": "Propone un diseño que usa lo que el proyecto ya tiene"
+          },
+          {
+            "en": "Separates what blocks the change from what is a detail, with respect for the author",
+            "pt-BR": "Separa o que bloqueia a mudança do que é detalhe, com respeito por quem escreveu",
+            "es": "Separa lo que bloquea el cambio de lo que es un detalle, con respeto por quien lo escribió"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Prove it with a test",
+          "pt-BR": "Prove com um teste",
+          "es": "Demuéstralo con una prueba"
+        },
+        "minutes": 8,
+        "prompt": {
+          "en": "\"The colleague corrected everything. Now an undo adds an opposite movement, with a unique column `undoes`. How do you prove that two requests to undo the same sale, arriving together, give the units back once? The test must give the same result a thousand times.\"",
+          "pt-BR": "\"O colega corrigiu tudo. Agora desfazer acrescenta uma movimentação oposta, com uma coluna única `undoes`. Como você prova que duas requisições para desfazer a mesma venda, chegando juntas, devolvem as unidades uma vez só? O teste precisa dar o mesmo resultado mil vezes.\"",
+          "es": "\"La persona del equipo corrigió todo. Ahora deshacer añade un movimiento opuesto, con una columna única `undoes`. ¿Cómo demuestras que dos peticiones para deshacer la misma venta, que llegan juntas, devuelven las unidades una sola vez? La prueba debe dar el mismo resultado mil veces.\""
+        },
+        "answer": {
+          "en": "\"Starting two threads and hoping is not enough, because one may finish before the other begins, and the test would pass without the constraint. So the test plays the first request itself.\n\nI record a sale of 10. Then the test opens its own connection to PostgreSQL, begins a transaction, locks the balance and inserts the opposite movement, without a commit. Now I send the undo through the API in another thread. It must stop, because the first one holds what it needs. I ask PostgreSQL, with `pg_blocking_pids`, until it says that someone waits for my connection, with a limit of some seconds so that the test fails and does not hang. Then I update the balance and commit.\n\nThe API continues, finds that the sale was already undone and answers 409. I check the state, not only the status: the balance is back to 25, there is exactly one opposite movement, and the history still explains the balance.\n\nAt last, I remove the constraint for a moment and run the test. If it still passes, it proves nothing. I would not mock the database, because the lock and the constraint are exactly what I want to see.\"",
+          "pt-BR": "\"Iniciar duas threads e torcer não basta, porque uma pode terminar antes de a outra começar, e o teste passaria sem a restrição. Então o próprio teste faz o papel da primeira requisição.\n\nEu registro uma venda de 10. Depois o teste abre a própria conexão com o PostgreSQL, começa uma transação, trava o saldo e insere a movimentação oposta, sem confirmar. Agora envio o pedido de desfazer pela API em outra thread. Ele precisa parar, porque a primeira segura o que ele precisa. Pergunto ao PostgreSQL, com `pg_blocking_pids`, até ele dizer que alguém espera pela minha conexão, com um limite de alguns segundos para o teste falhar e não ficar preso. Então atualizo o saldo e confirmo.\n\nA API continua, descobre que a venda já foi desfeita e responde 409. Eu confiro o estado, não só o status: o saldo voltou a 25, há exatamente uma movimentação oposta, e o histórico ainda explica o saldo.\n\nPor fim, tiro a restrição por um momento e rodo o teste. Se ele ainda passar, não prova nada. Eu não usaria um mock do banco, porque a trava e a restrição são exatamente o que quero ver.\"",
+          "es": "\"Iniciar dos hilos y esperar suerte no basta, porque uno puede terminar antes de que el otro empiece, y la prueba pasaría sin la restricción. Así que la propia prueba hace el papel de la primera petición.\n\nRegistro una venta de 10. Después la prueba abre su propia conexión con PostgreSQL, empieza una transacción, bloquea el saldo e inserta el movimiento opuesto, sin confirmar. Ahora envío la petición de deshacer por la API en otro hilo. Debe detenerse, porque la primera retiene lo que necesita. Le pregunto a PostgreSQL, con `pg_blocking_pids`, hasta que diga que alguien espera a mi conexión, con un límite de algunos segundos para que la prueba falle y no se quede colgada. Entonces actualizo el saldo y confirmo.\n\nLa API continúa, descubre que la venta ya se deshizo y responde 409. Compruebo el estado, no solo la respuesta: el saldo volvió a 25, hay exactamente un movimiento opuesto, y el historial todavía explica el saldo.\n\nAl final, quito la restricción por un momento y ejecuto la prueba. Si todavía pasa, no demuestra nada. No usaría un mock de la base de datos, porque el bloqueo y la restricción son exactamente lo que quiero ver.\""
+        },
+        "rubric": [
+          {
+            "en": "Explains why two threads alone depend on luck",
+            "pt-BR": "Explica por que duas threads sozinhas dependem da sorte",
+            "es": "Explica por qué dos hilos solos dependen de la suerte"
+          },
+          {
+            "en": "Makes the test hold something and waits for a fact, not for a time",
+            "pt-BR": "Faz o teste segurar algo e espera por um fato, não por um tempo",
+            "es": "Hace que la prueba retenga algo y espera un hecho, no un tiempo"
+          },
+          {
+            "en": "Checks the balance and the history, not only the status",
+            "pt-BR": "Confere o saldo e o histórico, não só o status",
+            "es": "Comprueba el saldo y el historial, no solo la respuesta"
+          },
+          {
+            "en": "Sees the test fail without the protection",
+            "pt-BR": "Vê o teste falhar sem a proteção",
+            "es": "Ve fallar la prueba sin la protección"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "A complaint with a number",
+          "pt-BR": "Uma reclamação com um número",
+          "es": "Una queja con un número"
+        },
+        "minutes": 10,
+        "prompt": {
+          "en": "\"A seller sends a photo of the screen: 'The service failed', request `116fbee15c12c906`. These are the lines of the log with this number. The same person reserves other products without a problem. How do you go from here to a repair? Tell me the steps in order, and what you tell the seller today.\"",
+          "pt-BR": "\"Uma pessoa que vende manda uma foto da tela: 'O serviço falhou', requisição `116fbee15c12c906`. Estas são as linhas do log com esse número. A mesma pessoa reserva outros produtos sem problema. Como você vai daqui até o reparo? Me diga os passos em ordem, e o que você responde a ela hoje.\"",
+          "es": "\"Una persona que vende envía una foto de la pantalla: 'El servicio falló', petición `116fbee15c12c906`. Estas son las líneas del log con ese número. La misma persona reserva otros productos sin problema. ¿Cómo vas de aquí al arreglo? Dime los pasos en orden, y qué le respondes hoy.\""
+        },
+        "code": "{\"level\": \"error\", \"event\": \"defect\", \"request\": \"116fbee15c12c906\", \"error\": \"IntegrityError\", \"where\": \"routes.py:114 > stock.py:100 > stock.py:22 > stock.py:94\"}\n{\"level\": \"error\", \"event\": \"request\", \"request\": \"116fbee15c12c906\", \"method\": \"POST\", \"route\": \"/reservations\", \"status\": 500, \"ms\": 16, \"user\": 2}",
+        "language": "json",
+        "answer": {
+          "en": "\"The log says what and where, and not why. A reservation was sent by the user 2, and the database refused a write with an `IntegrityError`: some constraint said no, and the code did not expect it. Line 94 of `stock.py` tells me which `INSERT` it was. The service and the database work, because other reservations pass, so I do not restart anything.\n\nThe log does not have the values, on purpose. So I ask the seller for the product, the warehouse, the quantity and the reference. Then I list the constraints of the table `reservations` in the real database and compare them with the migrations. If there is one that the code does not know, someone created it by hand or a newer migration did.\n\nWith the values, I repeat the request in my environment, with the same constraints, until I see the same error. Then comes a test that fails, and the decision: either the rule is right and the service must answer 409 with a reason, or the rule is wrong and it leaves the database in a migration. That is a question for the client, not for me.\n\nTo the seller I say today: 'nothing was reserved, and nothing was lost. Please write this one on paper, and send me the product and the number of the order. I will tell you by four o'clock what I found.' And I do that at four, even without the answer.\"",
+          "pt-BR": "\"O log diz o quê e onde, e não por quê. Uma reserva foi enviada pelo usuário 2, e o banco recusou uma escrita com um `IntegrityError`: alguma restrição disse não, e o código não esperava. A linha 94 de `stock.py` me diz qual foi o `INSERT`. O serviço e o banco funcionam, porque outras reservas passam, então não reinicio nada.\n\nO log não tem os valores, de propósito. Então peço à pessoa o produto, o depósito, a quantidade e a referência. Depois listo as restrições da tabela `reservations` no banco real e comparo com as migrações. Se houver uma que o código não conhece, alguém a criou à mão ou uma migração mais nova criou.\n\nCom os valores, repito a requisição no meu ambiente, com as mesmas restrições, até ver o mesmo erro. Então vem um teste que falha, e a decisão: ou a regra está certa e o serviço precisa responder 409 com um motivo, ou a regra está errada e sai do banco em uma migração. Essa é uma pergunta para o cliente, não para mim.\n\nÀ pessoa eu digo hoje: 'nada foi reservado, e nada se perdeu. Por favor, anote esta no papel, e me mande o produto e o número do pedido. Até as quatro eu conto o que descobri.' E faço isso às quatro, mesmo sem a resposta.\"",
+          "es": "\"El log dice qué y dónde, y no por qué. El usuario 2 envió una reserva, y la base de datos rechazó una escritura con un `IntegrityError`: alguna restricción dijo que no, y el código no lo esperaba. La línea 94 de `stock.py` me dice qué `INSERT` fue. El servicio y la base de datos funcionan, porque otras reservas pasan, así que no reinicio nada.\n\nEl log no tiene los valores, a propósito. Así que le pido a la persona el producto, el almacén, la cantidad y la referencia. Después listo las restricciones de la tabla `reservations` en la base de datos real y las comparo con las migraciones. Si hay una que el código no conoce, alguien la creó a mano o lo hizo una migración más nueva.\n\nCon los valores, repito la petición en mi entorno, con las mismas restricciones, hasta ver el mismo error. Entonces viene una prueba que falla, y la decisión: o la regla es correcta y el servicio debe responder 409 con un motivo, o la regla es incorrecta y sale de la base de datos en una migración. Esa es una pregunta para el cliente, no para mí.\n\nA la persona le digo hoy: 'no se reservó nada, y nada se perdió. Por favor, anote esta en papel, y envíeme el producto y el número del pedido. Antes de las cuatro le cuento lo que encontré.' Y lo hago a las cuatro, aunque no tenga la respuesta.\""
+        },
+        "rubric": [
+          {
+            "en": "Reads from the lines what is known: person, route, kind of error, place",
+            "pt-BR": "Lê nas linhas o que se sabe: pessoa, rota, tipo de erro, lugar",
+            "es": "Lee en las líneas lo que se sabe: persona, ruta, tipo de error, lugar"
+          },
+          {
+            "en": "Says what is missing in the log and asks the person for it",
+            "pt-BR": "Diz o que falta no log e pede à pessoa",
+            "es": "Dice lo que falta en el log y se lo pide a la persona"
+          },
+          {
+            "en": "Compares the constraints of the real database with those of the code",
+            "pt-BR": "Compara as restrições do banco real com as do código",
+            "es": "Compara las restricciones de la base de datos real con las del código"
+          },
+          {
+            "en": "Repeats the failure and writes a test before the repair",
+            "pt-BR": "Repete a falha e escreve um teste antes do reparo",
+            "es": "Repite el fallo y escribe una prueba antes del arreglo"
+          },
+          {
+            "en": "Gives the seller a way to work today and a moment for the next news",
+            "pt-BR": "Dá à pessoa um jeito de trabalhar hoje e uma hora para a próxima notícia",
+            "es": "Le da a la persona una manera de trabajar hoy y una hora para la próxima noticia"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mock-senior",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m01.requirements",
+      "m02.choosing-between-options",
+      "m03.rules-in-the-database",
+      "m03.indexes-with-evidence",
+      "m04.simultaneous-requests",
+      "m05.basic-security-review",
+      "m07.going-back",
+      "m07.when-to-migrate",
+      "m08.diagnosing-a-failure",
+      "m08.review-with-a-rubric"
+    ],
+    "minutes": 60,
+    "context": {
+      "en": "The company builds small services for clients that have no technical team. You would lead the backend of two of them, with one junior and one mid-level developer. The interviewer cares about your order: what you look at first, what you leave out, and how you explain it to someone who does not program. Say your assumptions aloud.",
+      "pt-BR": "A empresa constrói pequenos serviços para clientes que não têm equipe técnica. Você lideraria o backend de dois deles, com uma pessoa Junior e uma Mid-level. Quem entrevista se importa com a sua ordem: o que você olha primeiro, o que deixa de fora e como explica a alguém que não programa. Diga suas suposições em voz alta.",
+      "es": "La empresa construye servicios pequeños para clientes que no tienen equipo técnico. Tú liderarías el backend de dos de ellos, con una persona Junior y una Mid-level. A quien entrevista le importa tu orden: qué miras primero, qué dejas fuera y cómo lo explicas a alguien que no programa. Di tus suposiciones en voz alta."
+    },
+    "stages": [
+      {
+        "title": {
+          "en": "Design a small service from a request",
+          "pt-BR": "Desenhe um pequeno serviço a partir de um pedido",
+          "es": "Diseña un servicio pequeño a partir de un pedido"
+        },
+        "minutes": 18,
+        "prompt": {
+          "en": "\"Clave Norte is a fictional music school. Its director writes: 'We have eight rooms and thirty teachers. They book rooms in a shared calendar, and twice this month two teachers arrived at the same room at the same time. Sometimes a teacher does not come and the room stays empty. We want something simple, and perhaps the students could see it one day.' Take me from this message to a design that a team can start. Ask me what you need, and I will answer.\"",
+          "pt-BR": "\"A Clave Norte é uma escola de música fictícia. Quem dirige escreve: 'Temos oito salas e trinta professores. Eles reservam salas em um calendário compartilhado, e duas vezes neste mês dois professores chegaram à mesma sala no mesmo horário. Às vezes alguém não vem e a sala fica vazia. Queremos algo simples, e talvez os alunos pudessem ver um dia.' Me leve dessa mensagem até um desenho que uma equipe possa começar. Pergunte o que precisar, e eu respondo.\"",
+          "es": "\"Clave Norte es una escuela de música ficticia. Quien la dirige escribe: 'Tenemos ocho salas y treinta profesores. Reservan salas en un calendario compartido, y dos veces este mes dos profesores llegaron a la misma sala a la misma hora. A veces alguien no viene y la sala queda vacía. Queremos algo simple, y quizá los alumnos podrían verlo algún día.' Llévame de este mensaje a un diseño que un equipo pueda empezar. Pregunta lo que necesites, y yo respondo.\""
+        },
+        "answer": {
+          "en": "\"The loss is clear: two teachers, one room, one time. The empty room is a second problem, and the students are a 'perhaps', so I leave them out and write down why.\n\nMy questions are those that change the design. Do lessons begin at any minute, or in fixed blocks? Do they repeat every week? Who may cancel the booking of someone else? What does the school do if the system stops for an hour? Suppose the answers: any time, mostly weekly, only the office, and a printed list on the door.\n\nThe names: `room`, `teacher` and `booking`, with a start, an end and a state, `booked` or `cancelled`. The operations: see the bookings of a day, book, cancel. A booking that does not fit gets 409 and says which one is there.\n\nThe rule that matters is that two bookings of one room do not overlap. Asking first and writing later has a gap. PostgreSQL has an exclusion constraint for exactly this: same room, ranges of time that overlap, only for the state `booked`. The other way is to lock the row of the room before the check. I choose the constraint, because it also protects from a script written by hand, and I translate its refusal into the 409. The price is an extension, `btree_gist`, and a rule that fewer people know. The end does not belong to the range, so 10 to 11 and 11 to 12 fit.\n\nWeekly lessons are a decision: I would record one booking for each date, created together, in one transaction. Moving one lesson is then easy, and changing the whole term is more work. The hour is the one on the wall of the school, so I keep the time zone and test a change of the clock.\n\nThe first slice is one room, one day, book and refuse, with the test of two teachers at once. The office can see it in a week. For the empty rooms, I would first count: a button 'the teacher did not come' for a month, before any automatic release. I leave out the students, payments and messages, each one with a sign to look again.\"",
+          "pt-BR": "\"A perda está clara: dois professores, uma sala, um horário. A sala vazia é um segundo problema, e os alunos são um 'talvez', então eu os deixo de fora e escrevo por quê.\n\nMinhas perguntas são as que mudam o desenho. As aulas começam em qualquer minuto, ou em blocos fixos? Elas se repetem toda semana? Quem pode cancelar a reserva de outra pessoa? O que a escola faz se o sistema parar por uma hora? Suponha as respostas: qualquer horário, quase sempre semanais, só a secretaria, e uma lista impressa na porta.\n\nOs nomes: `room`, `teacher` e `booking`, com um início, um fim e um estado, `booked` ou `cancelled`. As operações: ver as reservas de um dia, reservar, cancelar. Uma reserva que não cabe recebe 409 e diz qual já está lá.\n\nA regra que importa é que duas reservas de uma sala não se sobreponham. Perguntar primeiro e escrever depois tem uma brecha. O PostgreSQL tem uma restrição de exclusão exatamente para isso: mesma sala, intervalos de tempo que se sobrepõem, só para o estado `booked`. O outro jeito é travar a linha da sala antes da conferência. Escolho a restrição, porque ela também protege de um script feito à mão, e traduzo a recusa dela no 409. O preço é uma extensão, `btree_gist`, e uma regra que menos gente conhece. O fim não pertence ao intervalo, então das 10 às 11 e das 11 às 12 cabem.\n\nAs aulas semanais são uma decisão: eu registraria uma reserva para cada data, criadas juntas, em uma transação. Mudar uma aula fica fácil, e mudar o semestre inteiro dá mais trabalho. A hora é a do relógio na parede da escola, então guardo o fuso horário e testo uma mudança de horário.\n\nA primeira fatia é uma sala, um dia, reservar e recusar, com o teste de dois professores ao mesmo tempo. A secretaria consegue ver isso em uma semana. Para as salas vazias, eu primeiro contaria: um botão 'o professor não veio' por um mês, antes de qualquer liberação automática. Deixo de fora os alunos, os pagamentos e as mensagens, cada um com um sinal para olhar de novo.\"",
+          "es": "\"La pérdida está clara: dos profesores, una sala, una hora. La sala vacía es un segundo problema, y los alumnos son un 'quizá', así que los dejo fuera y escribo por qué.\n\nMis preguntas son las que cambian el diseño. ¿Las clases empiezan en cualquier minuto, o en bloques fijos? ¿Se repiten cada semana? ¿Quién puede cancelar la reserva de otra persona? ¿Qué hace la escuela si el sistema se detiene una hora? Supongamos las respuestas: cualquier hora, casi siempre semanales, solo la secretaría, y una lista impresa en la puerta.\n\nLos nombres: `room`, `teacher` y `booking`, con un inicio, un fin y un estado, `booked` o `cancelled`. Las operaciones: ver las reservas de un día, reservar, cancelar. Una reserva que no cabe recibe 409 y dice cuál está allí.\n\nLa regla que importa es que dos reservas de una sala no se superpongan. Preguntar primero y escribir después deja un hueco. PostgreSQL tiene una restricción de exclusión exactamente para esto: misma sala, intervalos de tiempo que se superponen, solo para el estado `booked`. La otra manera es bloquear la fila de la sala antes de la comprobación. Elijo la restricción, porque también protege de un script escrito a mano, y traduzco su rechazo en el 409. El precio es una extensión, `btree_gist`, y una regla que menos gente conoce. El fin no pertenece al intervalo, así que de 10 a 11 y de 11 a 12 caben.\n\nLas clases semanales son una decisión: registraría una reserva para cada fecha, creadas juntas, en una transacción. Mover una clase es entonces fácil, y cambiar todo el semestre da más trabajo. La hora es la del reloj en la pared de la escuela, así que guardo la zona horaria y pruebo un cambio de hora.\n\nLa primera porción es una sala, un día, reservar y rechazar, con la prueba de dos profesores a la vez. La secretaría puede verla en una semana. Para las salas vacías, primero contaría: un botón 'el profesor no vino' durante un mes, antes de cualquier liberación automática. Dejo fuera a los alumnos, los pagos y los mensajes, cada uno con una señal para mirarlo de nuevo.\""
+        },
+        "rubric": [
+          {
+            "en": "Begins from the loss and separates it from the wishes",
+            "pt-BR": "Parte da perda e a separa dos desejos",
+            "es": "Parte de la pérdida y la separa de los deseos"
+          },
+          {
+            "en": "Asks a few questions whose answers change the design, and states assumptions",
+            "pt-BR": "Faz poucas perguntas cujas respostas mudam o desenho, e declara suposições",
+            "es": "Hace pocas preguntas cuyas respuestas cambian el diseño, y declara suposiciones"
+          },
+          {
+            "en": "Protects the overlap against two simultaneous requests, and compares two ways",
+            "pt-BR": "Protege a sobreposição contra duas requisições simultâneas, e compara dois jeitos",
+            "es": "Protege la superposición contra dos peticiones simultáneas, y compara dos maneras"
+          },
+          {
+            "en": "Treats time with care: the limit between two lessons, repetition or time zone",
+            "pt-BR": "Trata o tempo com cuidado: o limite entre duas aulas, a repetição ou o fuso horário",
+            "es": "Trata el tiempo con cuidado: el límite entre dos clases, la repetición o la zona horaria"
+          },
+          {
+            "en": "Ends with a first slice that can be shown and a list of what stays out",
+            "pt-BR": "Termina com uma primeira fatia que pode ser mostrada e uma lista do que fica de fora",
+            "es": "Termina con una primera porción que se puede mostrar y una lista de lo que queda fuera"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "A deployment that went wrong after a migration",
+          "pt-BR": "Uma entrega que deu errado depois de uma migração",
+          "es": "Una entrega que salió mal después de una migración"
+        },
+        "minutes": 15,
+        "prompt": {
+          "en": "\"Version 1.1 brings a new rule: an order may have only one open reservation. The migration ran first and worked, and then the copies of the service were replaced one at a time. At 10:05, with one copy of 1.1 and two of 1.0 in use, sellers begin to complain. `GET /ready` answers `ready` in all of them. You have the migration and one failure from a copy of 1.0. A seller tells you: 'the customer wants lamps and cables, and only the lamps enter.' What happened, what do you do in the next ten minutes, and what do you do tomorrow? In version 1.1, the `INSERT` names this index in its `ON CONFLICT`.\"",
+          "pt-BR": "\"A versão 1.1 traz uma nova regra: um pedido só pode ter uma reserva aberta. A migração rodou primeiro e funcionou, e depois as cópias do serviço foram trocadas uma por vez. Às 10:05, com uma cópia da 1.1 e duas da 1.0 em uso, as pessoas que vendem começam a reclamar. `GET /ready` responde `ready` em todas. Você tem a migração e uma falha de uma cópia da 1.0. Uma pessoa conta: 'o cliente quer lâmpadas e cabos, e só as lâmpadas entram.' O que aconteceu, o que você faz nos próximos dez minutos, e o que faz amanhã? Na versão 1.1, o `INSERT` cita esse índice no `ON CONFLICT`.\"",
+          "es": "\"La versión 1.1 trae una regla nueva: un pedido solo puede tener una reserva abierta. La migración se ejecutó primero y funcionó, y después las copias del servicio se reemplazaron una por una. A las 10:05, con una copia de 1.1 y dos de 1.0 en uso, las personas que venden empiezan a quejarse. `GET /ready` responde `ready` en todas. Tienes la migración y un fallo de una copia de 1.0. Una persona te cuenta: 'el cliente quiere lámparas y cables, y solo entran las lámparas.' ¿Qué ocurrió, qué haces en los próximos diez minutos, y qué haces mañana? En la versión 1.1, el `INSERT` nombra este índice en su `ON CONFLICT`.\""
+        },
+        "code": "# migrations/versions/0005_one_reservation_for_each_order.py\nop.create_index(\"reservations_one_open_by_order\", \"reservations\", [\"reference\"],\n                unique=True, postgresql_where=sa.text(\"state = 'open'\"))\n\n# the log of a copy of 1.0\n{\"level\": \"error\", \"event\": \"defect\", \"error\": \"IntegrityError\", \"where\": \"routes.py:114 > stock.py:100 > stock.py:22 > stock.py:94\"}\n{\"level\": \"error\", \"event\": \"request\", \"method\": \"POST\", \"route\": \"/reservations\", \"status\": 500, \"ms\": 16, \"user\": 2}",
+        "language": "text",
+        "answer": {
+          "en": "\"Two things went wrong, and I keep them apart. The first is the order of the delivery: the new index is already in the database, and version 1.0 does not know it. When it breaks the rule, PostgreSQL refuses, and 1.0 has no answer for that, so it gives 500. `/ready` says yes because it looks for tables and columns, and none is missing.\n\nThe second is worse: the rule itself. An order with lamps and cables is ordinary work, and the index accepts only one line for each reference. So finishing the delivery does not solve it. The 500 would become a polite 409, and the customer would still go without cables.\n\nIn the next ten minutes, I stop the replacement and tell the shops: 'write the second product on paper, the first one is recorded'. Then I put 1.0 back in the copy that has 1.1, and only after that I drop the index. The order matters: 1.1 names the index in its `ON CONFLICT`, and without it every reservation there would fail. With 1.0 everywhere, dropping an index loses no row, and the reservations work as yesterday. I check it with a real order of two products, and not with `/ready`.\n\nThe database then says 0005 and the index is not there, so I write that down now. The correction is a new migration, 0006, that accepts both situations. I do not edit 0005, because one database already ran it.\n\nTomorrow, I ask the client what the rule was for. Probably the same product twice in one order, from two clicks. Then the index has the reference, the product and the warehouse. The old rows are searched before the delivery. And the code that understands the refusal goes out one version before the index. In the review, I look for what let this pass: no example of the rule had an order with two products, and no test ran the old version against the new tables. I would not look for who did it.\"",
+          "pt-BR": "\"Duas coisas deram errado, e eu as separo. A primeira é a ordem da entrega: o novo índice já está no banco, e a versão 1.0 não o conhece. Quando ela quebra a regra, o PostgreSQL recusa, e a 1.0 não tem resposta para isso, então dá 500. `/ready` diz sim porque procura tabelas e colunas, e nenhuma falta.\n\nA segunda é pior: a própria regra. Um pedido com lâmpadas e cabos é trabalho comum, e o índice aceita só uma linha para cada referência. Então terminar a entrega não resolve. O 500 viraria um 409 educado, e o cliente continuaria sem os cabos.\n\nNos próximos dez minutos, eu paro a troca e aviso as lojas: 'anotem o segundo produto no papel, o primeiro está registrado'. Depois coloco a 1.0 de volta na cópia que tem a 1.1, e só então removo o índice. A ordem importa: a 1.1 cita o índice no `ON CONFLICT`, e sem ele toda reserva ali falharia. Com a 1.0 em todas, remover um índice não perde nenhuma linha, e as reservas funcionam como ontem. Confiro com um pedido real de dois produtos, e não com `/ready`.\n\nO banco então diz 0005 e o índice não está lá, então anoto isso agora. A correção é uma nova migração, 0006, que aceita as duas situações. Não edito a 0005, porque um banco já a rodou.\n\nAmanhã, pergunto ao cliente para que servia a regra. Provavelmente para o mesmo produto duas vezes em um pedido, por dois cliques. Aí o índice tem a referência, o produto e o depósito. As linhas antigas são procuradas antes da entrega. E o código que entende a recusa sai uma versão antes do índice. Na revisão, procuro o que deixou isso passar: nenhum exemplo da regra tinha um pedido com dois produtos, e nenhum teste rodou a versão antiga com as novas tabelas. Eu não procuraria quem fez.\"",
+          "es": "\"Dos cosas salieron mal, y las mantengo separadas. La primera es el orden de la entrega: el índice nuevo ya está en la base de datos, y la versión 1.0 no lo conoce. Cuando rompe la regla, PostgreSQL rechaza, y 1.0 no tiene respuesta para eso, así que da 500. `/ready` dice que sí porque busca tablas y columnas, y no falta ninguna.\n\nLa segunda es peor: la propia regla. Un pedido con lámparas y cables es trabajo normal, y el índice acepta solo una línea para cada referencia. Así que terminar la entrega no lo resuelve. El 500 se volvería un 409 amable, y el cliente seguiría sin cables.\n\nEn los próximos diez minutos, detengo el reemplazo y aviso a las tiendas: 'anoten el segundo producto en papel, el primero está registrado'. Después pongo 1.0 de vuelta en la copia que tiene 1.1, y solo entonces elimino el índice. El orden importa: 1.1 nombra el índice en su `ON CONFLICT`, y sin él cada reserva allí fallaría. Con 1.0 en todas, eliminar un índice no pierde ninguna fila, y las reservas funcionan como ayer. Lo compruebo con un pedido real de dos productos, y no con `/ready`.\n\nLa base de datos dice entonces 0005 y el índice no está, así que lo anoto ahora. La corrección es una migración nueva, 0006, que acepta las dos situaciones. No edito 0005, porque una base de datos ya la ejecutó.\n\nMañana, le pregunto al cliente para qué era la regla. Probablemente para el mismo producto dos veces en un pedido, por dos clics. Entonces el índice tiene la referencia, el producto y el almacén. Las filas viejas se buscan antes de la entrega. Y el código que entiende el rechazo sale una versión antes que el índice. En la revisión, busco qué dejó pasar esto: ningún ejemplo de la regla tenía un pedido con dos productos, y ninguna prueba ejecutó la versión vieja con las tablas nuevas. No buscaría quién lo hizo.\""
+        },
+        "rubric": [
+          {
+            "en": "Explains the 500: the old version meets a rule that it does not know",
+            "pt-BR": "Explica o 500: a versão antiga encontra uma regra que não conhece",
+            "es": "Explica el 500: la versión vieja se encuentra con una regla que no conoce"
+          },
+          {
+            "en": "Notices that the rule itself is wrong, so going forward does not help",
+            "pt-BR": "Percebe que a própria regra está errada, então seguir em frente não ajuda",
+            "es": "Nota que la propia regla es incorrecta, así que seguir adelante no ayuda"
+          },
+          {
+            "en": "Puts the old code back before the index leaves, and says that no row is lost",
+            "pt-BR": "Coloca o código antigo de volta antes de o índice sair, e diz que nenhuma linha se perde",
+            "es": "Pone de vuelta el código viejo antes de que el índice salga, y dice que no se pierde ninguna fila"
+          },
+          {
+            "en": "Tells the shops what to do meanwhile and checks with a real case",
+            "pt-BR": "Diz às lojas o que fazer enquanto isso e confere com um caso real",
+            "es": "Les dice a las tiendas qué hacer mientras tanto y comprueba con un caso real"
+          },
+          {
+            "en": "Changes the process, with a new migration and a better order, without blaming a person",
+            "pt-BR": "Muda o processo, com uma nova migração e uma ordem melhor, sem culpar uma pessoa",
+            "es": "Cambia el proceso, con una migración nueva y un orden mejor, sin culpar a una persona"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "The slow list",
+          "pt-BR": "A lista lenta",
+          "es": "La lista lenta"
+        },
+        "minutes": 9,
+        "prompt": {
+          "en": "\"A client says that the list of products takes four seconds on Saturdays. On other days it is fast. A developer of the team proposes a cache, and another one proposes a larger server. You have one afternoon. What do you do?\"",
+          "pt-BR": "\"Um cliente diz que a lista de produtos leva quatro segundos aos sábados. Nos outros dias é rápida. Uma pessoa da equipe propõe um cache, e outra propõe um servidor maior. Você tem uma tarde. O que você faz?\"",
+          "es": "\"Un cliente dice que la lista de productos tarda cuatro segundos los sábados. Los demás días es rápida. Una persona del equipo propone una caché, y otra propone un servidor más grande. Tienes una tarde. ¿Qué haces?\""
+        },
+        "answer": {
+          "en": "\"Both proposals may be right, and neither says what is slow. The word that helps me is 'Saturdays'. Something is different on that day: more people, more sales or a job that runs at the same time.\n\nI begin with the log, which has the route and the milliseconds of each request. Is only this list slow, or everything? If everything is slow, the query is not the cause, and I look at the connections, the processor and what else runs on that machine. If only the list is slow, I run `EXPLAIN (ANALYZE, BUFFERS)` on a copy with the real quantity of rows, because a plan on ten products says nothing.\n\nI would look at two suspects. One is requests that wait for a connection, because each copy of the service has a small number of them. The query is then fast, and the request is slow. The other is a sum over reservations that grew, which an index or a smaller page solves.\n\nThe cache is my last step and not the first. It would show old quantities on the busiest day, exactly when they matter, so the client would have to accept that. The larger server is honest when the measurement shows a machine that is really full, and it costs money every month.\n\nBy the end of the afternoon, I want one number before, one change and one number after, or a clear sentence: 'I do not know yet, and on Saturday this measurement will tell us'. I would also ask how fast is enough. One second may be fine.\"",
+          "pt-BR": "\"As duas propostas podem estar certas, e nenhuma diz o que está lento. A palavra que me ajuda é 'sábados'. Algo é diferente nesse dia: mais gente, mais vendas ou uma tarefa que roda na mesma hora.\n\nComeço pelo log, que tem a rota e os milissegundos de cada requisição. Só essa lista está lenta, ou tudo? Se tudo está lento, a consulta não é a causa, e olho para as conexões, o processador e o que mais roda naquela máquina. Se só a lista está lenta, rodo `EXPLAIN (ANALYZE, BUFFERS)` em uma cópia com a quantidade real de linhas, porque um plano com dez produtos não diz nada.\n\nEu olharia para dois suspeitos. Um são requisições que esperam por uma conexão, porque cada cópia do serviço tem um número pequeno delas. Aí a consulta é rápida, e a requisição é lenta. O outro é uma soma sobre reservas que cresceram, o que um índice ou uma página menor resolve.\n\nO cache é o meu último passo e não o primeiro. Ele mostraria quantidades velhas no dia mais movimentado, exatamente quando elas importam, então o cliente teria de aceitar isso. O servidor maior é honesto quando a medição mostra uma máquina realmente cheia, e custa dinheiro todo mês.\n\nNo fim da tarde, quero um número de antes, uma mudança e um número de depois, ou uma frase clara: 'ainda não sei, e no sábado esta medição vai nos dizer'. Eu também perguntaria quão rápido é suficiente. Um segundo pode estar bom.\"",
+          "es": "\"Las dos propuestas pueden ser correctas, y ninguna dice qué está lento. La palabra que me ayuda es 'sábados'. Algo es distinto ese día: más gente, más ventas o una tarea que se ejecuta a la misma hora.\n\nEmpiezo por el log, que tiene la ruta y los milisegundos de cada petición. ¿Solo esta lista está lenta, o todo? Si todo está lento, la consulta no es la causa, y miro las conexiones, el procesador y qué más funciona en esa máquina. Si solo la lista está lenta, ejecuto `EXPLAIN (ANALYZE, BUFFERS)` en una copia con la cantidad real de filas, porque un plan con diez productos no dice nada.\n\nMiraría dos sospechosos. Uno son peticiones que esperan una conexión, porque cada copia del servicio tiene un número pequeño de ellas. Entonces la consulta es rápida, y la petición es lenta. El otro es una suma sobre reservas que crecieron, lo que un índice o una página más pequeña resuelve.\n\nLa caché es mi último paso y no el primero. Mostraría cantidades viejas en el día de más movimiento, exactamente cuando importan, así que el cliente tendría que aceptarlo. El servidor más grande es honesto cuando la medición muestra una máquina realmente llena, y cuesta dinero cada mes.\n\nAl final de la tarde, quiero un número de antes, un cambio y un número de después, o una frase clara: 'todavía no lo sé, y el sábado esta medición nos lo dirá'. También preguntaría qué tan rápido es suficiente. Un segundo puede estar bien.\""
+        },
+        "rubric": [
+          {
+            "en": "Uses the difference between the days as the first clue",
+            "pt-BR": "Usa a diferença entre os dias como primeira pista",
+            "es": "Usa la diferencia entre los días como primera pista"
+          },
+          {
+            "en": "Separates a slow query from a request that waits",
+            "pt-BR": "Separa uma consulta lenta de uma requisição que espera",
+            "es": "Separa una consulta lenta de una petición que espera"
+          },
+          {
+            "en": "Measures with realistic data before choosing",
+            "pt-BR": "Mede com dados realistas antes de escolher",
+            "es": "Mide con datos realistas antes de elegir"
+          },
+          {
+            "en": "Gives the price of the cache and of the larger server",
+            "pt-BR": "Diz o preço do cache e o do servidor maior",
+            "es": "Dice el precio de la caché y el del servidor más grande"
+          },
+          {
+            "en": "Defines what is fast enough, and what is reported at the end of the afternoon",
+            "pt-BR": "Define o que é rápido o bastante, e o que se informa no fim da tarde",
+            "es": "Define qué es lo bastante rápido, y qué se informa al final de la tarde"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "A large change and a near date",
+          "pt-BR": "Uma mudança grande e uma data próxima",
+          "es": "Un cambio grande y una fecha cercana"
+        },
+        "minutes": 8,
+        "prompt": {
+          "en": "\"The junior developer of your team opens a change with 1,400 lines, on Wednesday. It must be delivered on Friday. In ten minutes you find two things: the main rule has no test of two requests together, and half of the lines rename files. The person worked hard on it and is nervous. What do you do and say?\"",
+          "pt-BR": "\"A pessoa Junior da sua equipe abre uma mudança com 1.400 linhas, na quarta-feira. Ela precisa ser entregue na sexta. Em dez minutos você encontra duas coisas: a regra principal não tem teste de duas requisições juntas, e metade das linhas renomeia arquivos. A pessoa se esforçou muito e está nervosa. O que você faz e diz?\"",
+          "es": "\"La persona Junior de tu equipo abre un cambio con 1.400 líneas, el miércoles. Se debe entregar el viernes. En diez minutos encuentras dos cosas: la regla principal no tiene prueba de dos peticiones juntas, y la mitad de las líneas renombra archivos. La persona se esforzó mucho y está nerviosa. ¿Qué haces y dices?\""
+        },
+        "answer": {
+          "en": "\"I would talk before I write. Forty comments on a screen teach less than half an hour together. I would begin with what is good, something concrete, and then say the goal: 'on Friday I want us both to sleep well after this delivery'.\n\nThen we split it. The renames go into a change of their own, which takes ten minutes to review. The rest is about 700 lines, and I ask for the part with the main rule first. That is where a mistake costs the client money, so that is where I read every line.\n\nFor the missing test, I would not write it alone at night. We write it together on Thursday morning: I show how the test holds the row, and they write the case. If it fails, we found the defect two days before the client did.\n\nIf it does not fit by Friday, I tell the client on Thursday and not on Friday, with a smaller part that is ready. The date is my responsibility and not the one of the junior. The test of the rule is not what we cut.\n\nAnd I look at my own part. A change of 1,400 lines means that nobody looked for days. Next time, I ask for a first small change on the second day, and I say it as a rule of the team, not as a punishment for one person.\"",
+          "pt-BR": "\"Eu conversaria antes de escrever. Quarenta comentários em uma tela ensinam menos que meia hora juntos. Eu começaria pelo que está bom, algo concreto, e depois diria o objetivo: 'na sexta quero que nós dois durmamos bem depois desta entrega'.\n\nDepois dividimos. As renomeações vão para uma mudança própria, que se revisa em dez minutos. O resto são umas 700 linhas, e peço primeiro a parte com a regra principal. É ali que um erro custa dinheiro ao cliente, então é ali que leio cada linha.\n\nPara o teste que falta, eu não o escreveria por conta própria à noite. Escrevemos juntos na quinta de manhã: eu mostro como o teste segura a linha, e a pessoa escreve o caso. Se falhar, achamos o defeito dois dias antes do cliente.\n\nSe não couber até sexta, aviso o cliente na quinta e não na sexta, com uma parte menor que está pronta. A data é responsabilidade minha e não da pessoa Junior. O teste da regra não é o que cortamos.\n\nE olho para a minha parte. Uma mudança de 1.400 linhas significa que ninguém olhou durante dias. Da próxima vez, peço uma primeira mudança pequena no segundo dia, e digo isso como regra da equipe, não como castigo para uma pessoa.\"",
+          "es": "\"Hablaría antes de escribir. Cuarenta comentarios en una pantalla enseñan menos que media hora juntos. Empezaría por lo que está bien, algo concreto, y después diría el objetivo: 'el viernes quiero que los dos durmamos bien después de esta entrega'.\n\nDespués lo dividimos. Los cambios de nombre van a un cambio propio, que se revisa en diez minutos. El resto son unas 700 líneas, y pido primero la parte con la regla principal. Ahí es donde un error le cuesta dinero al cliente, así que ahí leo cada línea.\n\nLa prueba que falta no la escribiría por mi cuenta de noche. La escribimos juntos el jueves por la mañana: yo muestro cómo la prueba retiene la fila, y la persona escribe el caso. Si falla, encontramos el defecto dos días antes que el cliente.\n\nSi no alcanza para el viernes, aviso al cliente el jueves y no el viernes, con una parte más pequeña que está lista. La fecha es responsabilidad mía y no de la persona Junior. La prueba de la regla no es lo que recortamos.\n\nY miro mi propia parte. Un cambio de 1.400 líneas significa que nadie miró durante días. La próxima vez, pido un primer cambio pequeño el segundo día, y lo digo como regla del equipo, no como castigo para una persona.\""
+        },
+        "rubric": [
+          {
+            "en": "Talks with the person, and begins with something concrete that is good",
+            "pt-BR": "Conversa com a pessoa, e começa por algo concreto que está bom",
+            "es": "Habla con la persona, y empieza por algo concreto que está bien"
+          },
+          {
+            "en": "Splits the change so that the risky part receives the attention",
+            "pt-BR": "Divide a mudança para a parte arriscada receber a atenção",
+            "es": "Divide el cambio para que la parte riesgosa reciba la atención"
+          },
+          {
+            "en": "Keeps the test of the main rule, and teaches while writing it",
+            "pt-BR": "Mantém o teste da regra principal, e ensina enquanto o escreve",
+            "es": "Mantiene la prueba de la regla principal, y enseña mientras la escribe"
+          },
+          {
+            "en": "Tells the client early, with something smaller to offer",
+            "pt-BR": "Avisa o cliente cedo, com algo menor a oferecer",
+            "es": "Avisa al cliente temprano, con algo más pequeño que ofrecer"
+          },
+          {
+            "en": "Changes the way of working, and takes a part of the responsibility",
+            "pt-BR": "Muda o jeito de trabalhar, e assume uma parte da responsabilidade",
+            "es": "Cambia la manera de trabajar, y asume una parte de la responsabilidad"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Open the service to the outside",
+          "pt-BR": "Abrir o serviço para fora",
+          "es": "Abrir el servicio hacia afuera"
+        },
+        "minutes": 10,
+        "prompt": {
+          "en": "\"Marina calls: 'From Monday, the sellers will use Stockhouse at home, on their own phones.' Today is Thursday, and the service answers only inside the shop, by HTTP. What must be true before Monday, what can wait, and what do you tell her if not everything fits?\"",
+          "pt-BR": "\"Marina liga: 'A partir de segunda, a equipe de vendas vai usar o Stockhouse em casa, nos próprios celulares.' Hoje é quinta, e o serviço responde só dentro da loja, por HTTP. O que precisa ser verdade antes de segunda, o que pode esperar, e o que você diz a ela se nem tudo couber?\"",
+          "es": "\"Marina llama: 'Desde el lunes, las personas que venden usarán Stockhouse en casa, en sus propios teléfonos.' Hoy es jueves, y el servicio responde solo dentro de la tienda, por HTTP. ¿Qué debe ser cierto antes del lunes, qué puede esperar, y qué le dices si no todo alcanza?\""
+        },
+        "answer": {
+          "en": "\"First I ask what they need at home. If it is only to look at the quantities, I can open the reading and leave the sales inside the shop, and that changes the risk a lot.\n\nBefore Monday, four things. HTTPS, with a proxy in front of the service, because today a password crosses the network readable. A limit for wrong logins, because outside anybody can try. The practice accounts and the public password cannot exist there, and the service already refuses to start with that password. And the database and the pages of administration stay closed to the outside: only the port of the proxy opens. I would check it from a phone outside the shop, and not only read the configuration.\n\nThe next ones may wait some weeks, with a date: a second factor for the managers, alerts when many logins fail, and a way for a person to change the password alone.\n\nA lost phone I treat now, because it will happen: the token ends in one hour, and disabling the person stops it at once. Someone at the shop must know how to do that, or whom to call.\n\nIf it does not fit, I say: 'On Monday the sellers can see the quantities at home. Selling from home comes a week later, because today someone could read a password on the way and sell in the name of Ana. If you need the sales on Monday, I can open them for two people, on phones that we prepare.'\n\nShe decides what the shop needs. My part is to say the risk in a sentence that she understands, and not to open it in silence.\"",
+          "pt-BR": "\"Primeiro pergunto o que precisam em casa. Se for só olhar as quantidades, posso abrir a leitura e deixar as vendas dentro da loja, e isso muda muito o risco.\n\nAntes de segunda, quatro coisas. HTTPS, com um proxy na frente do serviço, porque hoje uma senha atravessa a rede legível. Um limite para logins errados, porque lá fora qualquer um pode tentar. As contas de prática e a senha pública não podem existir lá, e o serviço já se recusa a iniciar com essa senha. E o banco e as páginas de administração ficam fechados para fora: só a porta do proxy se abre. Eu conferiria com um celular fora da loja, e não só lendo a configuração.\n\nOs próximos podem esperar algumas semanas, com data: um segundo fator para a gerência, alertas quando muitos logins falham, e um jeito de cada pessoa trocar a senha sem ajuda.\n\nUm celular perdido eu trato agora, porque vai acontecer: o token termina em uma hora, e desativar a pessoa o interrompe na hora. Alguém na loja precisa saber fazer isso, ou para quem ligar.\n\nSe não couber, eu digo: 'Na segunda, a equipe consegue ver as quantidades em casa. Vender de casa vem uma semana depois, porque hoje alguém poderia ler uma senha no caminho e vender em nome de Ana. Se você precisa das vendas na segunda, posso abrir para duas pessoas, em celulares que nós preparamos.'\n\nEla decide do que a loja precisa. A minha parte é dizer o risco em uma frase que ela entenda, e não abrir em silêncio.\"",
+          "es": "\"Primero pregunto qué necesitan en casa. Si es solo mirar las cantidades, puedo abrir la lectura y dejar las ventas dentro de la tienda, y eso cambia mucho el riesgo.\n\nAntes del lunes, cuatro cosas. HTTPS, con un proxy delante del servicio, porque hoy una contraseña cruza la red legible. Un límite para los inicios de sesión fallidos, porque afuera cualquiera puede intentar. Las cuentas de práctica y la contraseña pública no pueden existir allí, y el servicio ya se niega a arrancar con esa contraseña. Y la base de datos y las páginas de administración quedan cerradas hacia afuera: solo se abre el puerto del proxy. Lo comprobaría con un teléfono fuera de la tienda, y no solo leyendo la configuración.\n\nLo siguiente puede esperar algunas semanas, con fecha: un segundo factor para gerencia, alertas cuando fallan muchos inicios de sesión, y una manera de que cada persona cambie su contraseña sin ayuda.\n\nUn teléfono perdido lo trato ahora, porque va a ocurrir: el token termina en una hora, y desactivar a la persona lo detiene de inmediato. Alguien en la tienda debe saber hacerlo, o a quién llamar.\n\nSi no alcanza, digo: 'El lunes podrán ver las cantidades en casa. Vender desde casa llega una semana después, porque hoy alguien podría leer una contraseña en el camino y vender en nombre de Ana. Si necesita las ventas el lunes, puedo abrirlas para dos personas, en teléfonos que nosotros preparamos.'\n\nElla decide qué necesita la tienda. Mi parte es decir el riesgo en una frase que ella entienda, y no abrirlo en silencio.\""
+        },
+        "rubric": [
+          {
+            "en": "Asks what is needed at home and tries to open less",
+            "pt-BR": "Pergunta o que é preciso em casa e tenta abrir menos",
+            "es": "Pregunta qué se necesita en casa e intenta abrir menos"
+          },
+          {
+            "en": "Puts encrypted traffic and the limit of guesses before Monday",
+            "pt-BR": "Coloca o tráfego cifrado e o limite de tentativas antes de segunda",
+            "es": "Pone el tráfico cifrado y el límite de intentos antes del lunes"
+          },
+          {
+            "en": "Closes everything that does not need to answer outside, and checks from outside",
+            "pt-BR": "Fecha tudo o que não precisa responder lá fora, e confere de fora",
+            "es": "Cierra todo lo que no necesita responder afuera, y lo comprueba desde afuera"
+          },
+          {
+            "en": "Separates what can wait, with a date and a reason",
+            "pt-BR": "Separa o que pode esperar, com data e razão",
+            "es": "Separa lo que puede esperar, con fecha y razón"
+          },
+          {
+            "en": "Explains the risk to Marina in her words and offers a smaller step",
+            "pt-BR": "Explica o risco a Marina com as palavras dela e oferece um passo menor",
+            "es": "Le explica el riesgo a Marina con sus palabras y ofrece un paso más pequeño"
+          }
+        ]
+      }
+    ]
+  }
+]

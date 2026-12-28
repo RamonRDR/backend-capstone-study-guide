@@ -1,0 +1,50 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_code_with_a_wrong_format_is_refused",
+    "test_an_unknown_warehouse_is_not_an_empty_one",
+    "test_each_page_is_full_until_the_last_one",
+    "test_the_list_ends_with_the_last_line_of_the_warehouse"
+  ],
+  "suite": [
+    "tests/test_contract.py"
+  ],
+  "defects": [
+    {
+      "name": "the second page forgets the warehouse",
+      "file": "app/catalog.py",
+      "old": "        if warehouse is not None:\n",
+      "new": "        if warehouse is not None and after is None:\n",
+      "fails": [
+        "test_no_line_is_lost_or_of_another_warehouse"
+      ]
+    },
+    {
+      "name": "an unknown warehouse looks empty",
+      "file": "app/catalog.py",
+      "old": "Movement.warehouse_id == warehouse_id(session, warehouse)",
+      "new": "Warehouse.code == warehouse",
+      "fails": [
+        "test_an_unknown_warehouse_is_not_an_empty_one"
+      ]
+    },
+    {
+      "name": "a request without a warehouse sees only one",
+      "file": "app/catalog.py",
+      "old": "        if warehouse is not None:\n            query = query.where(Movement.warehouse_id == warehouse_id(session, warehouse))",
+      "new": "        query = query.where(Movement.warehouse_id == warehouse_id(session, warehouse or \"NORTH\"))",
+      "fails": [
+        "test_without_the_parameter_nothing_changes"
+      ]
+    },
+    {
+      "name": "any text is a code",
+      "file": "app/routes.py",
+      "old": "warehouse: schemas.Code | None = None",
+      "new": "warehouse: str | None = None",
+      "fails": [
+        "test_a_code_with_a_wrong_format_is_refused"
+      ]
+    }
+  ]
+}

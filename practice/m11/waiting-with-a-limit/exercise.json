@@ -1,0 +1,47 @@
+{
+  "milestone": "1.0",
+  "startProblems": [
+    "test_a_wrong_limit_stops_the_service_and_names_the_variable",
+    "test_the_limit_is_still_there_after_a_refused_request",
+    "test_without_a_limit_a_migration_may_wait"
+  ],
+  "defects": [
+    {
+      "name": "zero is a limit",
+      "file": "app/settings.py",
+      "old": "range(1, 61)",
+      "new": "range(0, 61)",
+      "fails": [
+        "test_a_wrong_limit_stops_the_service_and_names_the_variable"
+      ]
+    },
+    {
+      "name": "the other options are lost",
+      "file": "app/database.py",
+      "old": "{address.query.get('options', '')} -c",
+      "new": "-c",
+      "fails": [
+        "test_a_request_gives_up_and_changes_nothing",
+        "test_the_other_options_of_the_address_stay"
+      ]
+    },
+    {
+      "name": "the migrations have a limit too",
+      "file": "app/database.py",
+      "old": "lock_seconds: int | None = None",
+      "new": "lock_seconds: int | None = 5",
+      "fails": [
+        "test_without_a_limit_a_migration_may_wait"
+      ]
+    },
+    {
+      "name": "the setting never reaches the engine",
+      "file": "app/main.py",
+      "old": "settings.database_url, settings.lock_seconds",
+      "new": "settings.database_url",
+      "fails": [
+        "test_a_request_gives_up_and_changes_nothing"
+      ]
+    }
+  ]
+}
