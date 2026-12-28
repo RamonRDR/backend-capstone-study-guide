@@ -126,6 +126,7 @@ Verificado el 28/12/2026:
 - El README ahora usa los números de esa ejecución en `main`: 83 pruebas del repositorio, 204 pruebas de Stockhouse 1.0, 142 comprobaciones de los ejercicios y 15 quizzes comprobados.
 - Los números de las notas de la versión se comparan con el currículo y las evaluaciones, y una prueba demuestra que un número incorrecto se detecta.
 - La descripción, el sitio, la licencia MIT y los 20 temas del repositorio corresponden al contenido y no necesitan cambios.
-- Este sprint cambia solo la presentación, las notas, los registros y sus comprobaciones. Las rutas congeladas son iguales a las de `e059ba4`.
+- La primera ejecución de este sprint falló una vez en Windows: la base de datos rechazó o no respondió al paso que prepara un quiz, y el log no decía el motivo. La causa no se conoce. Ahora, un paso que falla muestra su mensaje y el final del log del servidor.
+- Este sprint cambia solo la presentación, las notas, los registros y las comprobaciones. Las rutas congeladas son iguales a las de `e059ba4`.
 
 Este registro forma parte de la versión, así que se escribió antes de la etiqueta. La etiqueta, la release y la imagen de vista previa se verifican después de la publicación, fuera de este archivo.
