@@ -250,7 +250,7 @@ def plant(milestone, defect, folder):
 
 def check_defects(milestone, states):
     """The checker must reject each planted defect, for the expected reason and no other."""
-    cases = [(defect, state) for defect in read_defects(milestone) for state in states]
+    cases = [(defect, state) for defect in read_defects(milestone) for state in states if state in defect]
 
     def found(case, port):
         defect, state = case

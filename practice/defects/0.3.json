@@ -1,0 +1,142 @@
+{
+  "about": "Planted defects. Each one is a wrong copy of stockhouse/0.3 that practice/check.py must reject. Do not copy them. A defect lists only the states of the database in which it matters.",
+  "defects": [
+    {
+      "name": "the lock is missing",
+      "file": "app/stock.py",
+      "old": "    return session.scalars(select(Balance.quantity).filter_by(**here).with_for_update()).one()",
+      "new": "    found = session.scalars(select(Balance.quantity).filter_by(**here)).one()\n    __import__(\"time\").sleep(0.1)  # two requests always meet here\n    return found",
+      "running": [
+        "30 simultaneous sales with 10 units: expected 10 accepted and 20 refused"
+      ]
+    },
+    {
+      "name": "units set aside can be sold",
+      "file": "app/rules.py",
+      "old": "available = balance - reserved",
+      "new": "available = balance",
+      "running": [
+        "a sale of 6 with 5 available: expected 409, got 201",
+        "a delivery: expected 200, got 409",
+        "the same delivery again: expected \"type\" to be \"/problems/reservation-closed\", got \"/problems/not-enough-units\"",
+        "after the delivery: expected 5 units and 5 available in CHECK-A, got 9 and -1",
+        "after the release: expected 5 units and 5 available in CHECK-A, got 9 and -1",
+        "after the repeated request: expected 10 units and 10 available in CHECK-A, got 14 and 4",
+        "30 simultaneous sales with 10 units: expected 10 accepted and 20 refused"
+      ]
+    },
+    {
+      "name": "the last unit cannot be sold",
+      "file": "app/rules.py",
+      "old": "-change > available",
+      "new": "-change >= available",
+      "running": [
+        "a release: expected 200, got 422",
+        "30 simultaneous sales with 10 units: expected 10 accepted and 20 refused"
+      ]
+    },
+    {
+      "name": "the key is ignored",
+      "file": "app/stock.py",
+      "old": "    if key is None:\n        return work()",
+      "new": "    if True:\n        return work()",
+      "running": [
+        "the same key twice: expected the same answer, with 201",
+        "the same key for another request: expected 422, got 201",
+        "after the repeated request: expected 10 units and 10 available in CHECK-A, got 21 and 21",
+        "30 simultaneous sales with 10 units: expected 10 accepted and 20 refused"
+      ]
+    },
+    {
+      "name": "a key accepts another request",
+      "file": "app/stock.py",
+      "old": "saved.request != request",
+      "new": "False",
+      "running": [
+        "the same key for another request: expected 422, got 201"
+      ]
+    },
+    {
+      "name": "a refusal keeps what was already written",
+      "file": "app/database.py",
+      "old": "with Session(engine) as session, session.begin():\n            yield session",
+      "new": "with Session(engine) as session:\n            try:\n                yield session\n            finally:\n                session.commit()",
+      "running": [
+        "after the transfers: expected 15 units and 15 available in CHECK-A, got 14 and 14",
+        "with 10 units set aside: expected 15 units and 5 available in CHECK-A, got 14 and 4",
+        "a sale of 6 with 5 available: expected \"available\" to be 5, got 4",
+        "after the delivery: expected 5 units and 5 available in CHECK-A, got 4 and 4",
+        "a release: expected 200, got 422",
+        "after the release: expected 5 units and 5 available in CHECK-A, got 4 and 4",
+        "after the repeated request: expected 10 units and 10 available in CHECK-A, got 9 and 9",
+        "30 simultaneous sales with 10 units: expected 10 accepted and 20 refused"
+      ]
+    },
+    {
+      "name": "a delivery leaves the balance as it was",
+      "file": "app/stock.py",
+      "old": "if state == rules.DELIVERED:",
+      "new": "if state == rules.RELEASED and False:",
+      "running": [
+        "after the delivery: expected 5 units and 5 available in CHECK-A, got 15 and 15",
+        "after the release: expected 5 units and 5 available in CHECK-A, got 15 and 15",
+        "after the repeated request: expected 10 units and 10 available in CHECK-A, got 20 and 20",
+        "30 simultaneous sales with 10 units: expected 10 accepted and 20 refused"
+      ]
+    },
+    {
+      "name": "a reservation can be delivered twice",
+      "file": "app/rules.py",
+      "old": "if state != OPEN:",
+      "new": "if state == RELEASED:",
+      "running": [
+        "the same delivery again: expected \"type\" to be \"/problems/reservation-closed\", got \"/problems/not-enough-units\""
+      ]
+    },
+    {
+      "name": "a movement without its line in the history",
+      "file": "app/stock.py",
+      "old": "    session.execute(update(Balance).filter_by(product_id=product, warehouse_id=warehouse).values(quantity=after))\n    movement",
+      "new": "    session.execute(update(Balance).filter_by(product_id=product, warehouse_id=warehouse).values(quantity=after))\n    change = 1 if reason == rules.SALE else change\n    movement",
+      "running": [
+        "the history of CHECK-A adds up to 44, and the balance is 0"
+      ]
+    },
+    {
+      "name": "a page repeats its last movement",
+      "file": "app/catalog.py",
+      "old": "Movement.id < after",
+      "new": "Movement.id <= after",
+      "running": [
+        "GET /products/{sku}/movements: the pages repeat or lose movements"
+      ]
+    },
+    {
+      "name": "the refusal is plain JSON of the framework",
+      "file": "app/main.py",
+      "old": "    add_errors(app)\n",
+      "new": "",
+      "running": [
+        "POST /warehouses: expected 201 or 409, got 500"
+      ],
+      "stopped": [
+        "GET /products without the database: expected 503, got 500"
+      ]
+    },
+    {
+      "name": "the version of the previous milestone",
+      "file": "app/__init__.py",
+      "old": "0.3.0",
+      "new": "0.2.0",
+      "running": [
+        "GET /health: expected a version that starts with 0.3."
+      ],
+      "empty": [
+        "GET /health: expected a version that starts with 0.3."
+      ],
+      "stopped": [
+        "GET /health: expected a version that starts with 0.3."
+      ]
+    }
+  ]
+}

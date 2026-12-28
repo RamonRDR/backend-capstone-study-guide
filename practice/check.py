@@ -8,11 +8,15 @@ Usage, with your service running:
     python practice/check.py 0.2 --database-empty
 
 It needs Python only. It sends requests to your own machine and never reads or runs your code.
+From 0.3 on it also records data: one product with a code such as CHECK-4F2A91C0 each time, in the
+warehouses CHECK-A and CHECK-B. It never changes your other products.
 """
 import argparse
 import http.client
 import json
 import sys
+import uuid
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 
 TIMEOUT = 15
@@ -33,10 +37,20 @@ class Client:
         self.url, self.host, self.port = url.rstrip("/"), parts.hostname, parts.port or 80
 
     def get(self, path):
+        return self.send("GET", path)
+
+    def post(self, path, body=None, **headers):
+        return self.send("POST", path, body, headers)
+
+    def send(self, method, path, body=None, headers=None):
         """Return the status and the decoded JSON body, or None when the body is not JSON."""
+        data = None if body is None else json.dumps(body)
+        headers = {name.replace("_", "-"): value for name, value in (headers or {}).items()}
+        if data is not None:
+            headers["Content-Type"] = "application/json"
         connection = http.client.HTTPConnection(self.host, self.port, timeout=TIMEOUT)
         try:
-            connection.request("GET", path)
+            connection.request(method, path, data, headers)
             response = connection.getresponse()
             status, body = response.status, response.read()
         except (OSError, http.client.HTTPException) as error:
@@ -99,21 +113,162 @@ def milestone_0_1(client, database):
 READINESS = {"running": (200, "ready"), "empty": (503, "database not migrated"), "stopped": (503, "database unavailable")}
 
 
-def milestone_0_2(client, database):
-    yield from alive(client, "0.2.")
+def ready(client, database):
     expected, text = READINESS[database]
     status, body = client.get("/ready")
     if status != expected:
         yield "GET /ready: expected %d, got %d" % (expected, status)
     elif field(body, "status") != text:
         yield 'GET /ready: expected "status": "%s"' % text
+
+
+def milestone_0_2(client, database):
+    yield from alive(client, "0.2.")
+    yield from ready(client, database)
     yield from operations(client, {("GET", "/health"): [200], ("GET", "/ready"): [200, 503]})
+
+
+CONTRACT_0_3 = {
+    ("GET", "/health"): [200], ("GET", "/ready"): [200, 503],
+    ("POST", "/products"): [201, 409, 422], ("POST", "/warehouses"): [201, 409, 422],
+    ("GET", "/products"): [200, 422],
+    ("GET", "/products/{sku}/balances"): [200, 404], ("GET", "/products/{sku}/movements"): [200, 404, 422],
+    ("POST", "/movements"): [201, 404, 409, 422], ("POST", "/transfers"): [201, 404, 409, 422],
+    ("POST", "/reservations"): [201, 404, 409, 422], ("GET", "/reservations/{id}"): [200, 404],
+    ("POST", "/reservations/{id}/release"): [200, 404, 409], ("POST", "/reservations/{id}/deliver"): [200, 404, 409],
+}
+
+
+class Shop:
+    """One new product in two warehouses, and the answers that the acceptance examples expect."""
+
+    def __init__(self, client):
+        self.client, self.sku = client, "CHECK-" + uuid.uuid4().hex[:8].upper()
+
+    def expect(self, label, answer, status, **fields):
+        """Yield one problem at most: the wrong status, or the first wrong field."""
+        found, body = answer
+        if found != status:
+            yield "%s: expected %d, got %d" % (label, status, found)
+            return
+        for name, value in fields.items():
+            if field(body, name) != value:
+                yield "%s: expected %s to be %s, got %s" % (label, json.dumps(name), json.dumps(value), json.dumps(field(body, name)))
+                return
+
+    def move(self, reason, quantity, warehouse="CHECK-A", **headers):
+        body = {"sku": self.sku, "warehouse": warehouse, "reason": reason, "quantity": quantity}
+        return self.client.post("/movements", body, **headers)
+
+    def transfer(self, quantity, destination="CHECK-B"):
+        return self.client.post("/transfers", {"sku": self.sku, "origin": "CHECK-A", "destination": destination, "quantity": quantity})
+
+    def reserve(self, quantity):
+        body = {"sku": self.sku, "warehouse": "CHECK-A", "quantity": quantity, "reference": "CHECK"}
+        return self.client.post("/reservations", body)
+
+    def units(self, label, first, second):
+        """Compare quantity and available in the two warehouses."""
+        lines = field(self.client.get("/products/%s/balances" % self.sku)[1], "balances")
+        found = {field(line, "warehouse"): (field(line, "quantity"), field(line, "available"))
+                 for line in (lines if isinstance(lines, list) else [])}
+        for warehouse, expected in (("CHECK-A", first), ("CHECK-B", second)):
+            if found.get(warehouse) != expected:
+                yield "%s: expected %d units and %d available in %s, got %s" % (
+                    (label,) + expected + (warehouse, "%s and %s" % found.get(warehouse, (None, None))))
+                return
+
+    def history(self, limit=100):
+        """Every movement, page by page. A service that repeats pages forever stops at 20 pages."""
+        lines, after = [], None
+        for _ in range(20):
+            path = "/products/%s/movements?limit=%d" % (self.sku, limit)
+            page = self.client.get(path if after is None else "%s&after=%s" % (path, after))[1]
+            items, after = field(page, "items"), field(page, "next")
+            lines += items if isinstance(items, list) else []
+            if after is None:
+                break
+        return lines
+
+
+def stock_rules(client):
+    """The acceptance examples of docs/acceptance.md, in an order in which each one uses the state of the last."""
+    shop = Shop(client)
+    expect, move = shop.expect, shop.move
+    for code in ("CHECK-A", "CHECK-B"):
+        status, _ = client.post("/warehouses", {"code": code, "name": "Used by practice/check.py"})
+        if status not in (201, 409):
+            yield "POST /warehouses: expected 201 or 409, got %d" % status
+            return
+    first = list(expect("POST /products, a new code", client.post("/products", {"sku": shop.sku, "name": "Checked"}), 201))
+    if first:
+        yield from first  # without a product, everything below would repeat the same problem
+        return
+    yield from expect("POST /products, the same code again", client.post("/products", {"sku": shop.sku, "name": "Again"}),
+                      409, type="/problems/already-exists")
+    yield from expect("a purchase of 40", move("purchase", 40), 201, balance=40)
+    yield from expect("a correction of -3", move("correction", -3), 201, balance=37)
+    yield from expect("a sale of 12", move("sale", 12), 201, balance=25)
+    yield from expect("a sale of 26 with 25 available", move("sale", 26), 409, type="/problems/not-enough-units", available=25)
+    yield from expect("a sale of -5", move("sale", -5), 422, type="/problems/invalid-request")
+    yield from expect("a sale from an unknown warehouse", move("sale", 1, "CHECK-Z"), 404, type="/problems/not-found")
+    yield from shop.units("after the refused sales", (25, 25), (0, 0))
+
+    yield from expect("a transfer of 10", shop.transfer(10), 201, origin_balance=15, destination_balance=10)
+    yield from expect("a transfer of 16 with 15 available", shop.transfer(16), 409, type="/problems/not-enough-units", available=15)
+    yield from expect("a transfer to an unknown warehouse", shop.transfer(1, "CHECK-Z"), 404, type="/problems/not-found")
+    yield from shop.units("after the transfers", (15, 15), (10, 10))
+
+    answer = shop.reserve(10)
+    yield from expect("10 units set aside", answer, 201, state="open")
+    yield from shop.units("with 10 units set aside", (15, 5), (10, 10))
+    yield from expect("a sale of 6 with 5 available", move("sale", 6), 409, type="/problems/not-enough-units", available=5)
+    delivery = "/reservations/%s/deliver" % field(answer[1], "id")
+    yield from expect("a delivery", client.post(delivery), 200, state="delivered")
+    yield from expect("the same delivery again", client.post(delivery), 409, type="/problems/reservation-closed", state="delivered")
+    yield from shop.units("after the delivery", (5, 5), (10, 10))
+    released = "/reservations/%s/release" % field(shop.reserve(5)[1], "id")
+    yield from expect("a release", client.post(released), 200, state="released")
+    yield from shop.units("after the release", (5, 5), (10, 10))
+
+    key = uuid.uuid4().hex
+    answers = [move("purchase", 5, Idempotency_Key=key) for _ in range(2)]
+    if [status for status, _ in answers] != [201, 201] or answers[0][1] != answers[1][1]:
+        yield "the same key twice: expected the same answer, with 201"
+    yield from expect("the same key for another request", move("purchase", 6, Idempotency_Key=key), 422, type="/problems/key-reused")
+    yield from shop.units("after the repeated request", (10, 10), (10, 10))
+
+    with ThreadPoolExecutor(30) as pool:
+        codes = [status for status, _ in pool.map(lambda _: move("sale", 1), range(30))]
+    if (codes.count(201), codes.count(409)) != (10, 20):
+        yield "30 simultaneous sales with 10 units: expected 10 accepted and 20 refused"
+        return  # the numbers below would depend on the luck of this run
+    yield from shop.units("after the simultaneous sales", (0, 0), (10, 10))
+
+    changes = [(field(line, "warehouse"), field(line, "change")) for line in shop.history()]
+    for warehouse, balance in (("CHECK-A", 0), ("CHECK-B", 10)):
+        total = sum(change for place, change in changes if place == warehouse and isinstance(change, int))
+        if total != balance:
+            yield "the history of %s adds up to %d, and the balance is %d" % (warehouse, total, balance)
+    if [(field(line, "warehouse"), field(line, "change")) for line in shop.history(limit=3)] != changes:
+        yield "GET /products/{sku}/movements: the pages repeat or lose movements"
+
+
+def milestone_0_3(client, database):
+    yield from alive(client, "0.3.")
+    yield from ready(client, database)
+    yield from operations(client, CONTRACT_0_3)
+    if database == "running":
+        yield from stock_rules(client)
+    elif database == "stopped":
+        yield from Shop(client).expect("GET /products without the database", client.get("/products"), 503, type="/problems/unavailable")
 
 
 # The check of each milestone, and the states of the database that it knows.
 MILESTONES = {
     "0.1": (milestone_0_1, ("running", "stopped")),
     "0.2": (milestone_0_2, ("running", "empty", "stopped")),
+    "0.3": (milestone_0_3, ("running", "empty", "stopped")),
 }
 
 
