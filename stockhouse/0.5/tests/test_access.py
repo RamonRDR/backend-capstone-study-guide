@@ -5,6 +5,7 @@ import re
 
 import pytest
 from sqlalchemy import func, select, text, update
+from sqlalchemy.exc import DataError
 
 from app import access, users
 from app.models import Reservation, Token, User
@@ -143,6 +144,9 @@ def test_the_command_adds_and_disables(session, shop, engine, monkeypatch, capsy
             users.add(engine, wrong[0], "seller", wrong[1])
     with pytest.raises(SystemExit):
         users.disable(engine, "carla")
+    with pytest.raises(DataError) as error:  # the name is too long for the column
+        users.add(engine, "a" * 41, "seller", "a long enough one")
+    assert "$" not in str(error.value)  # it separates the salt from the hash
 
 
 def test_without_the_database_nobody_enters(client_without_database):

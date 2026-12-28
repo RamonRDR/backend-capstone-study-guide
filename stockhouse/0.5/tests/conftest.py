@@ -55,8 +55,8 @@ def shared_engine(url: str) -> Iterator[Engine]:
 
 @pytest.fixture
 def engine(shared_engine: Engine) -> Engine:
-    """Empty tables, with the numbers starting from 1 again. It cleans before the test, not after, so that a
-    failed test leaves its data to be seen, and an interrupted run does not disturb the next one."""
+    """Empty tables, with the numbers starting from 1 again. It cleans before the test, not after, so that
+    each test prepares its own ground and does not trust that the previous one left it in order."""
     names = ", ".join(table.name for table in Base.metadata.sorted_tables)
     with shared_engine.begin() as connection:
         connection.execute(text(f"TRUNCATE {names} RESTART IDENTITY"))

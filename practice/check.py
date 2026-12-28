@@ -270,6 +270,7 @@ def milestone_0_3(client, database):
 
 PASSWORD = "practice-only"  # public on purpose, and only for the sample people
 LOGIN = {("POST", "/login"): [200, 401, 422], ("POST", "/logout"): [204, 401]}
+NO_ID = "2147483647"  # the largest number of the column, which no row here ever reaches
 OPEN = [("GET", "/health"), ("GET", "/ready"), ("POST", "/login")]
 CONTRACT_0_4 = {operation: statuses if operation in OPEN else statuses + [401]
                 for operation, statuses in (CONTRACT_0_3 | LOGIN).items()}
@@ -284,7 +285,7 @@ def closed_operations(client):
         for method in (methods if isinstance(methods, dict) else {}):
             method = method.upper()
             if method in ("GET", "POST", "PUT", "PATCH", "DELETE") and (method, path) not in OPEN:
-                status = client.send(method, path.replace("{sku}", "CHECK").replace("{id}", "1"))[0]
+                status = client.send(method, path.replace("{sku}", "CHECK").replace("{id}", NO_ID))[0]
                 if status != 401:
                     yield "%s %s without a token: expected 401, got %d" % (method, path, status)
 

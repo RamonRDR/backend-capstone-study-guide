@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "stockhouse"
 DEFECTS = ROOT / "practice/defects"
 OVERSELL = ROOT / "practice/m01/risks-and-unknowns/oversell.py"
+FIXED = ROOT / "practice/m04/simultaneous-requests/oversell_fixed.py"
 MILESTONE = re.compile(r"[0-9]+\.[0-9]+")
 VARIABLE = "STOCKHOUSE_DATABASE_URL"
 # Port 1 is reserved, and nothing listens on it: for the service, this is a database that is stopped.
@@ -273,15 +274,21 @@ def check_defects(milestone, states):
 
 
 def check_oversell(url):
-    """The experiment of M01 must really sell units that do not exist, and leave no table behind."""
+    """The experiment of M01 must sell units that do not exist, the one of M04 must not, and no table stays behind."""
     environment = dict(os.environ, **{VARIABLE: url})
-    printed = subprocess.run([sys.executable, str(OVERSELL)], env=environment, check=True,
-                             stdout=subprocess.PIPE, text=True).stdout
-    expect("M01 experiment sells units that do not exist",
-           int(re.search(r"^sold without stock: +(\d+)$", printed, re.M)[1]) > 0, True)
+
+    def numbers(script):
+        printed = subprocess.run([sys.executable, str(script)], env=environment, check=True,
+                                 stdout=subprocess.PIPE, text=True).stdout
+        return dict(re.findall(r"^([a-z ]+): +(-?\d+)$", printed, re.M))
+
+    expect("M01 experiment sells units that do not exist", int(numbers(OVERSELL)["sold without stock"]) > 0, True)
+    fixed = numbers(FIXED)
+    expect("M04 experiment sells only what exists",
+           (fixed["sales accepted"], fixed["sold without stock"], fixed["balance in the table"]), ("5", "0", "0"))
     table = subprocess.run([sys.executable, "tools/sql.py", "SELECT to_regclass('oversell_experiment') IS NULL AS gone"],
                            cwd=SOURCE / "0.2", env=environment, check=True, stdout=subprocess.PIPE, text=True).stdout
-    expect("M01 experiment leaves no table behind", "True" in table, True)
+    expect("the experiments leave no table behind", "True" in table, True)
 
 
 def main(arguments):

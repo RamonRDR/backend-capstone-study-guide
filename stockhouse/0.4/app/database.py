@@ -17,7 +17,8 @@ class Unavailable(Exception):
 
 def build_engine(url: str) -> Engine:
     # pool_pre_ping replaces a connection that died while the database was away.
-    return create_engine(url, pool_pre_ping=True, connect_args={"connect_timeout": 3})
+    # hide_parameters keeps the values of a failed statement, such as the hash of a password, out of the error.
+    return create_engine(url, pool_pre_ping=True, hide_parameters=True, connect_args={"connect_timeout": 3})
 
 
 @contextmanager
